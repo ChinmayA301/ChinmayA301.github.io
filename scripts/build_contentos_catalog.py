@@ -12,6 +12,13 @@ from urllib.parse import urlsplit
 FIELDS=('title','url','summary','tags','published_at','content_type')
 def digest(data):return 'sha256:'+hashlib.sha256(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 class Article(HTMLParser):
+ # Python 3.13.4+/3.14 (and 2025 security backports) parse <iframe>, <noembed>,
+ # <noframes>, <xmp> and <textarea>/<title> content as raw text, so iframe
+ # fallback markup leaks into content_text and the hash depends on the Python
+ # that built it (local 3.9 vs CI 3.14 -> permanent ContentOS "catalog mismatch:
+ # content_hash"). Pin the pre-2025 behaviour so every interpreter agrees.
+ CDATA_CONTENT_ELEMENTS=('script','style')
+ RCDATA_CONTENT_ELEMENTS=()
  def __init__(self):super().__init__(convert_charrefs=True);self.depth=0;self.skip=0;self.parts=[]
  def handle_starttag(self,tag,attrs):
   attrs=dict(attrs)
