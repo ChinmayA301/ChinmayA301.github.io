@@ -35,13 +35,16 @@
 /* Dashboard mock viewer. */
 .mock-page { color-scheme: dark; }
 .mock-page .container { margin-inline: auto; }
-.mock-page main { padding-block: clamp(3rem, 6vw, 6rem); }
-.mock-nav { padding-block: 1.2rem; border-bottom: 1px solid var(--rule); }
-.mock-nav .container { display: flex; justify-content: space-between; gap: 1rem; }
-.mock-nav a { font-size: .9rem; }
-.mock-page h1 { font: 400 clamp(3rem, 6vw, 5.5rem)/1 'Instrument Serif', Georgia, serif; letter-spacing: -.03em; max-width: 14ch; margin: 0 0 1.5rem; }
-.mock-lead { max-width: 65ch; color: var(--quiet); margin-bottom: 1.75rem; }
-.mock-disclosure { padding: 1rem 1.2rem; background: var(--surface-1); color: var(--paper); font-size: .88rem; border-radius: 8px; }
+.mock-report { margin: 2rem 0 0; }
+
+/* Keep Bootstrap's visible state and the Work toggle's expanded state in sync. */
+.portfolio-work-nav .work-menu:not(.show) { display: none; }
+@media (max-width: 991.98px) {
+    .portfolio-work-nav .navbar-collapse.show { max-height: calc(100dvh - 72px); overflow-y: auto; }
+    .portfolio-work-nav .work-menu { min-width: 0; }
+    .portfolio-work-nav .work-menu-item { white-space: normal; }
+}
+.mock-disclosure { padding-block: .8rem; border-block: 1px solid var(--rule); color: var(--quiet); font-size: .88rem; }
 .mock-disclosure strong { color: var(--rust-bright); }
 .mock-tabs { display: flex; gap: .6rem; flex-wrap: wrap; margin-block: 2rem; }
 .mock-tabs button, .mock-foot button, #retryMock { padding: .7rem 1rem; border: 1px solid var(--rule-strong); border-radius: 8px; color: var(--quiet); background: transparent; font: inherit; font-size: .85rem; min-height: 44px; }
@@ -75,7 +78,6 @@
 .mock-foot { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-top: 1.5rem; }
 .mock-foot p { flex-basis: 100%; max-width: 75ch; font-size: .8rem; color: var(--quiet); margin: 0; }
 .mock-foot a { font-size: .85rem; }
-.mock-page footer { margin-top: 2rem; padding-block: 2rem; color: var(--quiet); font-size: .8rem; }
 @media (max-width: 1000px) {
     .work-grid, #selected-work .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -85,8 +87,6 @@
     .work-intro .section-text { font-size: .95rem; }
     .work-controls { gap: 1rem; padding-block: 1rem; }
     .work-controls .filter-pill { font-size: .68rem; padding-inline: .65rem; }
-    .mock-page main { padding-top: 2rem; }
-    .mock-page h1 { font-size: 2.6rem; }
     .mock-tabs { margin-block: 1.25rem; }
     .work-grid, #selected-work .work-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
     .work-context { font-size: .8rem; }

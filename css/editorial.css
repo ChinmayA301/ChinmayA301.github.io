@@ -7601,3 +7601,69 @@ html[data-theme="light"] .giscus-frame {
 .blog-connected-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.2rem; margin: 1rem 0; padding: 0; list-style: none; }
 
 .blog-newsletter-copy .newsletter-related { margin-top: 1.25rem; font: inherit; font-size: .95rem; line-height: 1.6; }
+
+.portfolio-impact {
+    margin: .6rem 0;
+    color: var(--quiet);
+    font-size: .85rem;
+}
+
+.portfolio-impact strong {
+    color: var(--rust-bright);
+    font-variant-numeric: tabular-nums;
+}
+
+.consultative-greeting {
+    position: absolute;
+    bottom: calc(100% + .6rem);
+    right: 0;
+    padding: .35rem .8rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--paper);
+    font: 600 .9rem/1.4 Inter, sans-serif;
+    pointer-events: none;
+    opacity: 0;
+    animation: consultative-greeting 6s 1.1s ease-out both;
+}
+
+@keyframes consultative-greeting {
+    0% { opacity: 0; transform: translateY(.4rem) scale(.92); }
+    7%, 84% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .consultative-greeting { animation: consultative-greeting-static 6s 1.1s step-end both; }
+    @keyframes consultative-greeting-static {
+        0% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+}
+
+/* Completed homepage scenes keep one readable view for the return trip. */
+.scroll-stories-ready .metrics-story.is-return-compact,
+.scroll-stories-ready .world-story.is-return-compact {
+    height: auto;
+}
+
+.scroll-stories-ready .is-return-compact .metrics-story-sticky {
+    position: relative;
+    inset: auto;
+    height: auto;
+}
+
+.scroll-stories-ready .is-return-compact .world-story-sticky {
+    position: relative;
+    inset: auto;
+}
+
+#skills.is-return-compact,
+#skills.is-return-compact .capability-sticky-stage {
+    min-height: auto;
+}
+
+#skills.is-return-compact .capability-sticky-stage {
+    position: relative;
+}

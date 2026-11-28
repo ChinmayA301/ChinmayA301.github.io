@@ -1,24 +1,24 @@
 [
     {
-        "title": "Graduate Research Assistant — Data Science & AI Strategy",
+        "title": "Graduate Research Assistant — Digital Experience",
         "org": "University of Minnesota CURA / Hennepin County Partnership",
         "time": "May 2025 - Jan 2026",
         "location": "Minneapolis, MN",
         "bullets": [
-            "Authored public-sector AI implementation guidance: readiness criteria, risk registers, success metrics, and human-review gates for county service teams supporting 1.2M+ residents.",
-            "Built resident segmentation research linking accessibility, digital literacy, language access, privacy concerns, and service barriers to AI-evaluation and digital-service priorities.",
-            "Translated stakeholder research and survey evidence into leadership-ready reporting, Power BI artifacts, and responsible-AI implementation recommendations."
+            "Built resident segmentation using census, accessibility, service, survey, and behavioral indicators to guide inclusive digital-service planning for Hennepin County.",
+            "Created segment profiles, issue heatmaps, journey maps, and success measures for research, design, and technical teams.",
+            "Designed AI readiness and public AI knowledge surveys. Used the findings to assess privacy, fairness, human review, and operational feasibility and recommend implementation steps."
         ]
     },
     {
-        "title": "Independent Applied AI Researcher & Engineer",
+        "title": "Founder — Applied AI & Governance",
         "org": "Aegis AI",
         "time": "2025 - Present",
         "location": "Minneapolis, MN / Remote",
         "bullets": [
-            "Developed an extensible AI evaluation engine with configurable claims, model and HTTP target adapters, confidence-interval reporting, baseline comparisons, and reproducible manifests.",
-            "Implemented deployment evidence gates connecting human authorization requirements to measured results, insufficient-evidence outcomes, and tamper-evident evidence bundles.",
-            "Connected readiness assessment and governance requirements to evaluation, source traceability, human review, and implementation planning; public research prototypes are distinguished from customer deployments."
+            "Prototyped AI readiness scoring, risk registers, evaluation gates, audit trails, and decision workflows for compliance-sensitive deployments.",
+            "Built an evaluation engine that compares model and HTTP targets against baselines and produces confidence intervals and reproducible run manifests.",
+            "Researched retrieval reliability, trust provenance, model evaluation, and agent identity for responsible AI deployment."
         ]
     },
     {
@@ -27,29 +27,29 @@
         "time": "Spring 2025",
         "location": "Minneapolis, MN",
         "bullets": [
-            "Benchmarked small-language-model and RAG-chain behavior across Tree-of-Thought, Graph-of-Thought, direct retrieval, and similarity-search strategies.",
-            "Compared ChromaDB, FAISS, Pinecone, LangChain orchestration, and lightweight inference strategies for practical GenAI system design."
+            "Benchmarked direct retrieval, Tree-of-Thought, and Graph-of-Thought context strategies for small language models and retrieval-augmented generation.",
+            "Compared context construction and retrieval behavior using embeddings, similarity search, ChromaDB, FAISS, Pinecone, and LangChain."
         ]
     },
     {
-        "title": "Data Science / ML Intern",
+        "title": "Data Science Intern",
         "org": "MarketMakerCRE",
+        "impact": { "value": "8 hours to 2", "label": "approximate time for a full extraction cycle" },
         "time": "Jul 2024 - Sep 2024",
         "location": "Remote, USA",
         "bullets": [
-            "Built asynchronous Python scraping and ETL pipelines with BeautifulSoup, Selenium, aiohttp, MongoDB, and Azure SQL, reducing commercial-real-estate extraction time from about eight hours to two.",
-            "Applied XGBoost, Random Forest, KMeans, PCA, SHAP, and LIME for property valuation, segmentation, and explainable investor analysis.",
-            "Deployed containerized FastAPI services and Azure-backed workflows for production-facing data acquisition and ML experimentation."
+            "Built asynchronous Python scraping and ETL pipelines with BeautifulSoup, Selenium, aiohttp, MongoDB, and Azure SQL.",
+            "Developed property valuation and segmentation analyses with XGBoost, Random Forest, KMeans, and PCA. Used SHAP and LIME to explain model behavior and documented limitations for investor-facing analysis."
         ]
     },
     {
-        "title": "Data Analyst / Marketing Analytics Intern",
+        "title": "Data Analyst Intern",
         "org": "Confetti AI",
         "time": "May 2024 - Jul 2024",
         "location": "Remote, USA",
         "bullets": [
-            "Ran A/B tests, engagement analysis, and campaign reporting that improved targeted conversion by about 25%.",
-            "Built KPI dashboards and partnered with product and DevOps teams on data-backed personalization and feature-performance analysis."
+            "Analyzed campaign and product engagement, ran A/B tests, and built KPI reporting to refine audience targeting and personalization.",
+            "Worked with product and engineering teams to investigate feature performance, define success measures, and communicate findings through dashboards and recommendations."
         ]
     },
     {
@@ -58,18 +58,19 @@
         "time": "Dec 2021 - Aug 2023",
         "location": "New Delhi, India",
         "bullets": [
-            "Prototyped an internal semantic-search assistant with embeddings and Pinecone, returning source context and confidence cues for review.",
-            "Supported finance and operations through Python/SQL automation, reporting workflows, and dashboard-based decision support."
+            "Prototyped an internal knowledge assistant with embeddings and Pinecone semantic retrieval, returning source context and confidence cues.",
+            "Used Python, SQL, and dashboards to support reporting, accounting, and workflow automation across logistics and professional services.",
+            "Worked with CargoWise-supported freight operations and later earned CargoWise professional certification."
         ]
     },
     {
-        "title": "Business Analytics / IT Solutions Intern",
+        "title": "Business Analytics Intern",
         "org": "Daikin India",
         "time": "Jun 2022 - Jul 2022",
         "location": "Gurugram, India",
         "bullets": [
-            "Built QlikSense sales dashboards and reporting automation to improve sales visibility and decision speed.",
-            "Developed Python/Flask NLP support tooling with semantic-search concepts and explainability cues for internal knowledge access."
+            "Built Qlik Sense sales dashboards and automated recurring reporting on regional sales and operational trends.",
+            "Prototyped Python and Flask tools for internal information retrieval and repetitive workflows."
         ]
     },
     {
@@ -78,8 +79,8 @@
         "time": "Project-based",
         "location": "US / UAE / Turkiye",
         "bullets": [
-            "Built CargoWise-shaped finance dashboards in Power BI, SQL, and Excel/VBA for job margin variance, AR aging, DSO, revenue mix, branch performance, and P&L reconciliation.",
-            "Improved reporting speed by about 40% and reduced manual reconciliation errors by about 20% through cleaner ETL, agreed KPI definitions, and source-tied validation."
+            "Built SQL, Power BI, and Excel/VBA reporting for freight forwarding finance and operations, covering job profitability, receivables aging, and operational trends.",
+            "Defined job-margin, days-sales-outstanding, and revenue KPIs and tied reporting to source-data checks and P&L reconciliation."
         ]
     },
     {
@@ -88,8 +89,8 @@
         "time": "Sep 2023 - May 2026",
         "location": "Minneapolis, MN",
         "bullets": [
-            "Coursework: Machine Learning, Data Mining, Spatial Data Science, Visualization with AI, Database Systems, Categorical and Multivariate Analysis, Bayesian Optimization, and Reinforcement Learning.",
-            "Portfolio emphasis: RAG systems, responsible-AI evaluation, geospatial analytics, BI decision systems, ML benchmarking, and AI governance."
+            "GPA 3.7/4.0. Selected coursework included machine learning, database systems, spatial data science, responsible AI, and sequential decision-making.",
+            "Graduate capstone: Evaluated whether neighborhood deprivation improved diabetes outcome prediction at six, twelve, and twenty-four months. Compared model calibration and subgroup performance and documented limited predictive gain from geography."
         ]
     },
     {
@@ -98,8 +99,8 @@
         "time": "2019 - 2023",
         "location": "Chennai, India",
         "bullets": [
-            "Graduated with GPA 8.98/10; research and project work included face-mask detection, medical image segmentation, and university payment-system design.",
-            "Led product and operations work through Enactus SRM, building early experience in venture execution and cross-functional delivery."
+            "GPA 8.98/10. Research and projects included face-mask detection, medical image segmentation, and university payment-system design.",
+            "Led ReStub through Enactus SRM, exploring how cigarette waste could be used in construction materials with local brickmakers."
         ]
     }
 ]
