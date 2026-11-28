@@ -33,7 +33,7 @@ const LIVE_SHOWCASE_PROJECTS = [
 ];
 
 // Smooth scrolling
-document.querySelectorAll('a[href^="#"]').forEach(a => {
+document.querySelectorAll('a[href^="#"]:not([data-native-anchor])').forEach(a => {
     a.addEventListener("click", (e) => {
         const href = a.getAttribute("href");
         if (href && href.startsWith("#")) {
@@ -315,6 +315,7 @@ async function handleConsultativeAiSubmit(event) {
 
 if (openConsultativeAi) {
     openConsultativeAi.addEventListener("click", () => {
+        openConsultativeAi.querySelector(".consultative-greeting")?.remove();
         resetConsultationUi();
         setConsultModalState(true);
     });
@@ -544,6 +545,11 @@ function projectActions(project) {
     return [primary, secondary].filter(Boolean);
 }
 
+function renderImpact(impact) {
+    if (!impact?.value || !impact.label) return "";
+    return `<p class="portfolio-impact"><strong>${escapeHtml(impact.value)}</strong> ${escapeHtml(impact.label)}</p>`;
+}
+
 function projectTile(project, featured = false) {
     const actions = projectActions(project);
     const primary = actions[0];
@@ -558,6 +564,7 @@ function projectTile(project, featured = false) {
             <p class="work-context">${escapeHtml(project.source || project.status || "Project")}</p>
             <h3>${anchor(primary.url, title)}</h3>
             <p class="work-summary">${escapeHtml(project.summary || compactProjectCopy(project.problem || project.description, 125))}</p>
+            ${renderImpact(project.impact)}
             <p class="work-tools">${(project.tags || []).slice(0, 3).map(escapeHtml).join(" · ")}</p>
             <div class="work-links">${actions.map(action => anchor(action.url, escapeHtml(action.label))).join("")}</div>
         </div>
@@ -1267,6 +1274,7 @@ function renderTimelineItems(items) {
           <h3 class="h5 mb-1">${item.title}</h3>
           <p class="mb-1"><strong>${item.org}</strong> | ${item.time}</p>
           ${item.location ? `<p class="mb-2 small text-muted">${item.location}</p>` : ""}
+          ${renderImpact(item.impact)}
           <ul class="mb-0 small text-muted ps-3">
             ${(item.bullets || []).map(b => `<li>${b}</li>`).join('')}
           </ul>
@@ -1297,6 +1305,7 @@ function setupCapabilityHinges() {
     if (!section || !cards.length) return;
 
     let animationFrame = null;
+    let furthestProgress = 0;
 
     cards.forEach((card, index) => {
         const direction = index % 2 === 0 ? 1 : -1;
@@ -1326,6 +1335,7 @@ function setupCapabilityHinges() {
         const sectionRect = section.getBoundingClientRect();
         const scrollableDistance = Math.max(sectionRect.height - viewportHeight, 1);
         const sceneProgress = Math.max(0, Math.min(-sectionRect.top / scrollableDistance, 1));
+        furthestProgress = section.classList.contains("is-return-compact") ? 1 : Math.max(furthestProgress, sceneProgress);
         const holdBeforeRelease = 0.14;
         const holdAfterRelease = 0.08;
         const sequenceSpan = 1 - holdBeforeRelease - holdAfterRelease;
@@ -1338,7 +1348,7 @@ function setupCapabilityHinges() {
 
         cards.forEach((card, index) => {
             const cardStart = holdBeforeRelease + (index * cardSlot);
-            const rawProgress = Math.max(0, Math.min((sceneProgress - cardStart) / motionSpan, 1));
+            const rawProgress = Math.max(0, Math.min((furthestProgress - cardStart) / motionSpan, 1));
             const smoothProgress = rawProgress * rawProgress * (3 - 2 * rawProgress);
             const swingRaw = Math.min(rawProgress / 0.52, 1);
             const swingProgress = 1 + (2.7 * Math.pow(swingRaw - 1, 3)) + (1.7 * Math.pow(swingRaw - 1, 2));
@@ -2581,7 +2591,8 @@ function setupMetricsStory() {
     function render() {
         const rect = section.getBoundingClientRect();
         const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
-        progress = prefersReducedMotion ? 1 : clamp01(-rect.top / distance);
+        progress = prefersReducedMotion || section.classList.contains("is-return-compact")
+            ? 1 : Math.max(progress, clamp01(-rect.top / distance));
         if (!prefersReducedMotion) {
             sticky.classList.toggle("is-scroll-pinned", rect.top <= 0 && rect.bottom >= window.innerHeight);
             sticky.classList.toggle("is-scroll-complete", rect.bottom < window.innerHeight);
@@ -2699,6 +2710,7 @@ async function initializeWorldStory(section) {
     let borders = null;
     let landDots = null;
     let isVisible = false;
+    let compactView = false;
     let lastFrame = 0;
     let animationFrame = 0;
     let activeCityIndex = 0;
@@ -2781,7 +2793,14 @@ async function initializeWorldStory(section) {
     function updateProgress() {
         const rect = section.getBoundingClientRect();
         const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
-        progress = prefersReducedMotion ? 0.72 : clamp01(-rect.top / distance);
+        const isCompact = section.classList.contains("is-return-compact");
+        if (isCompact && !compactView) {
+            progress = 0.94;
+            compactView = true;
+        }
+        if (!isCompact && !prefersReducedMotion) {
+            progress = Math.max(progress, Math.min(0.94, clamp01(-rect.top / distance)));
+        }
         if (!prefersReducedMotion) {
             sticky.classList.toggle("is-scroll-pinned", rect.top <= 0 && rect.bottom >= window.innerHeight);
             sticky.classList.toggle("is-scroll-complete", rect.bottom < window.innerHeight);
@@ -2970,10 +2989,10 @@ async function initializeWorldStory(section) {
             if (cityIndex < 0) return;
             const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
             const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-            window.scrollTo({
-                top: sectionTop + distance * cities[cityIndex].stop,
-                behavior: prefersReducedMotion ? "auto" : "smooth"
-            });
+            progress = cities[cityIndex].stop;
+            if (!compactView) window.scrollTo({ top: sectionTop + distance * progress, behavior: "instant" });
+            updateProgress();
+            drawGlobe(lastFrame);
         });
     });
     window.addEventListener("resize", handleResize);
@@ -3201,6 +3220,34 @@ setupVentureCapitalBills();
 setupMetricsStory();
 setupWorldStory();
 setupHeroGlobe();
+
+function compactCompletedHomeScenes() {
+    if (prefersReducedMotion) return;
+    const pending = ["evidence-pulse", "skills", "world-story"]
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+    if (!pending.length) return;
+
+    function compact() {
+        const passed = pending.filter(section => section.getBoundingClientRect().bottom <= 0);
+        if (!passed.length) return;
+
+        const scrollTop = window.scrollY;
+        const originalHeight = passed.reduce((total, section) => total + section.offsetHeight, 0);
+        passed.forEach(section => {
+            section.classList.add("is-return-compact");
+            pending.splice(pending.indexOf(section), 1);
+        });
+        const compactHeight = passed.reduce((total, section) => total + section.offsetHeight, 0);
+        // An instant adjustment keeps the content below each completed scene at the same viewport position.
+        window.scrollTo({ top: scrollTop - (originalHeight - compactHeight), behavior: "instant" });
+        if (!pending.length) window.removeEventListener("scroll", compact);
+    }
+
+    window.addEventListener("scroll", compact, { passive: true });
+}
+
+compactCompletedHomeScenes();
 
 // Header background + text color shift on scroll
 const hero = document.querySelector(".hero");

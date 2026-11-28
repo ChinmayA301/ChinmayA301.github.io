@@ -818,6 +818,7 @@
     },
     {
         "title": "Operations Control Tower",
+        "impact": { "value": "6.5×", "label": "higher rate of one- or two-star reviews for late orders in the Olist dataset" },
         "featured": true,
         "featured_order": 3,
         "problem": "Operations teams need consistent table grain, KPI definitions, data-quality checks, and supplier-risk views before a dashboard can guide intervention.",
@@ -863,6 +864,7 @@
     },
     {
         "title": "Healthcare Readmission Risk with Fairness & Calibration",
+        "impact": { "value": "0.44", "label": "age-group false-negative-rate gap measured during evaluation" },
         "featured": false,
         "problem": "A readmission model can look strong in aggregate while remaining poorly calibrated or producing materially different errors across patient groups.",
         "contribution": "Designed the leakage-controlled cohort and evaluation, trained the models, analyzed calibration and subgroup errors, and wrote the model card.",
@@ -896,6 +898,7 @@
     },
     {
         "title": "Tabular ML Benchmark: Human FE vs AutoML",
+        "impact": { "value": "Up to +0.19 AUC", "label": "from preprocessing in the tabular benchmark" },
         "featured": false,
         "problem": "Teams often compare model families without isolating the effects of preprocessing, split design, calibration, runtime, and distribution shift.",
         "contribution": "Designed the config-driven benchmark, fixed the evaluation protocol, ran the cross-domain experiments, and interpreted performance, calibration, runtime, and shift robustness.",
