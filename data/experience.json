@@ -11,17 +11,6 @@
         ]
     },
     {
-        "title": "Founder — Applied AI & Governance",
-        "org": "Aegis AI",
-        "time": "2025 - Present",
-        "location": "Minneapolis, MN / Remote",
-        "bullets": [
-            "Prototyped AI readiness scoring, risk registers, evaluation gates, audit trails, and decision workflows for compliance-sensitive deployments.",
-            "Built an evaluation engine that compares model and HTTP targets against baselines and produces confidence intervals and reproducible run manifests.",
-            "Researched retrieval reliability, trust provenance, model evaluation, and agent identity for responsible AI deployment."
-        ]
-    },
-    {
         "title": "Graduate Research Volunteer",
         "org": "Data Analysis & Management Group, University of Minnesota",
         "time": "Spring 2025",
