@@ -3346,18 +3346,6 @@ const TILE_SECTIONS = [
         y: 66,
         z: 62,
         cluster: "Evidence"
-    },
-    {
-        title: "Resume",
-        description: "Current master resume across data science, analytics, applied AI, and responsible AI.",
-        href: "/assets/Chinmay_Arora_Master_Resume.pdf",
-        newTab: true,
-        metric: "Current PDF",
-        tone: "neutral",
-        x: 10,
-        y: 78,
-        z: 26,
-        cluster: "Profile"
     }
 ];
 
