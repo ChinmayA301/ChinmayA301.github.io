@@ -6,7 +6,7 @@ date: 2026-08-09
 author: "Chinmay Arora"
 description: "A method-first research exploration of whether heterogeneous distributed interaction can preserve unpredictability when individual entropy sources or trust assumptions fail."
 summary: "Software cannot manufacture entropy from deterministic state. A defensible research question is whether committed contributions, independent observations, heterogeneous sources, and public verification can preserve useful unpredictability when some participants or assumptions fail."
-tags: [Cryptography, Distributed Systems, Randomness, Entropy, Security, Research Exploration]
+tags: [Cryptography, Distributed Systems, Randomness, Entropy, Randomness Extraction, Security, Research Exploration]
 categories: [Cryptography, Distributed Systems]
 content_type: "concept_note"
 content_label: "Research Exploration"
@@ -22,8 +22,8 @@ toc: true
 featured: false
 draft: false
 schema_type: "TechArticle"
-keywords: "distributed randomness, min entropy, commit reveal, randomness beacon, selective abort, entropy sources, verifiable delay function"
-last_modified_at: 2026-08-09
+keywords: "distributed randomness, min entropy, commit reveal, randomness beacon, selective abort, entropy sources, verifiable delay function, randomness extraction, dependent sources, quantum side information"
+last_modified_at: 2026-12-07
 ---
 
 ![Operators inspect a distributed randomness experiment across an oscilloscope, sealed commitments, and a network map.](/assets/images/og-interaction-derived-unpredictability.png)
@@ -71,7 +71,7 @@ On a whiteboard beside the network diagram, the word *random* should be replaced
 | Ordinary PRNG | Seed | Reproducible simulation stream | Seed recovery; not designed for adversaries |
 | CSPRNG / DRBG | Secret high-entropy seed | Computational unpredictability and expansion | Weak seed, state compromise, algorithm failure |
 | Physical entropy source | Measured physical process | Fresh empirical entropy under a source model | Sensor tampering, model error, hidden correlation |
-| Commit–reveal | Secret participant contributions | Bias resistance if at least one contribution stays hidden until commitments fix | Last-revealer abort, collusion, weak contributions |
+| Commit–reveal | Secret participant contributions | Enforces when inputs are fixed; output quality depends on the source and combiner assumptions | Last-revealer abort, collusion, weak contributions |
 | Threshold randomness beacon | Distributed secret shares and threshold assumptions | Publicly verifiable output without one holder controlling the key | Threshold compromise, protocol or implementation failure |
 | VDF layer | Sequential computational work | Delayed predictability under a hardness assumption | Faster-than-assumed evaluation or broken construction |
 | Interaction-derived layer | Several of the above plus independent observations | Resilience across a declared set of failures | Shared hidden causes, adaptive corruption, selective abort, overstated independence |
@@ -94,7 +94,7 @@ $$
 R = H(r_1 \oplus r_2 \oplus \cdots \oplus r_m \parallel \text{transcript})
 $$
 
-If at least one $r_i$ is independently unpredictable to the adversary and remains hidden until all adversarial contributions are fixed, the XOR can retain that unpredictability. The hash does not conjure entropy; it compresses and binds the combined material.
+Before the reveal, suppose the other included values are fixed and the honest contribution is independent of them and the adversary’s view. A uniform honest contribution makes the XOR uniform; an honest contribution with only a min-entropy bound need not. In this sketch the final hash binds the transcript. To treat its output as pseudorandom before the reveal instead of just transcript-bound, I would need a random-oracle model and a bound on the adversary’s chance of querying the final input early. Without that model, a near-uniformity claim needs an extractor whose assumptions match the sources and side information, including an independent seed if the extractor requires one.
 
 ```python
 # Illustrative protocol sketch — not production cryptography.
@@ -183,12 +183,14 @@ The testbed needs a reference oracle. For simple commit–reveal rounds, the ora
 
 At a long table, four groups could work without pretending they are solving the same theorem.
 
-1. **Adversarial side information:** Which extractor or combiner remains valid when the attacker holds quantum or correlated information about source families?
+1. **Adversarial side information:** Which existing extractor assumptions can the testbed justify? The quantum Markov model gives a starting point for structured side information, not a guarantee against arbitrary leakage.
 2. **Disjunctive composition:** Can one output carry a meaningful certificate under several alternative trust models?
 3. **Adaptive corruption and abort:** What changes when nodes are compromised after partial reveals, or when quarantine decisions depend on observed data?
 4. **Causal dependence:** How can experiments detect a hidden common cause that makes several sources fail together?
 
 The fourth question belongs as much to causal inference as cryptography. Two sensors on opposite shelves may share a power supply. Two institutions in different cities may consume the same data feed. A network diagram is not evidence of independence.
+
+One way to state the dependence budget is **joint max-divergence**: compare the full joint source distribution with the product of its marginals and bound the largest log probability ratio over joint outcomes. If the threat model includes classical side information, ask whether the corresponding bound still holds after conditioning on it. Pairwise checks can miss a dependency that only appears across three or more sources. Finite traces can expose a shared fault, but without a source model they cannot certify a worst-case bound on rare or unobserved outcomes.
 
 ## An invitation to attack the testbed
 
@@ -247,9 +249,20 @@ This research question remains an independent cryptography and distributed-syste
 - Manuel Blum, [“Coin Flipping by Telephone: A Protocol for Solving Impossible Problems”](https://www.cs.cmu.edu/~mblum/research/pdf/coin/), 1981.
 - drand, [Cryptography documentation](https://docs.drand.love/docs/cryptography/).
 - Boneh, Bonneau, Bünz, and Fisch, [“Verifiable Delay Functions”](https://theory.stanford.edu/~dabo/abstracts/VDF.html), 2018.
+- Eshan Chattopadhyay, Jesse Goodman, Vipul Goyal, and Xin Li, [“Extractors for Adversarial Sources via Extremal Hypergraphs”](https://doi.org/10.1145/3357713.3384339), STOC 2020.
+- Marshall Ball, Oded Goldreich, and Tal Malkin, [“Randomness Extraction from Somewhat Dependent Sources”](https://doi.org/10.4230/LIPIcs.ITCS.2022.12), ITCS 2022.
+- Rotem Arnon-Friedman, Christopher Portmann, and Volkher B. Scholz, [“Quantum-Proof Multi-Source Randomness Extractors in the Markov Model”](https://doi.org/10.4230/LIPIcs.TQC.2016.2), TQC 2016.
 
 ## Related essays
 
 - [Simulation Engineering for AI](/blog/simulation-engineering-ai/) explains why a testbed should expose where a guarantee stops.
 - [A New Protocol Stack for AI Agents](/blog/agent-protocol-stack/) examines coordination and trust between autonomous systems.
 - [Wax Seal Cybersecurity](/blog/wax-seal-cybersecurity/) explores visible provenance and tamper evidence.
+
+## Update (December 2026): connections to extractor theory
+
+Since writing this, I’ve mapped the source-combining question onto the randomness-extraction literature. When enough honest sources are mutually independent and each meets a min-entropy bound, and the failed sources do not depend on them, the source pool fits the locality-zero case of [Chattopadhyay, Goodman, Goyal, and Li’s adversarial-source model](https://doi.org/10.1145/3357713.3384339). Explicit extractors already exist for this case under the paper’s parameter conditions. That is a baseline for the combiner, not a guarantee for the whole protocol.
+
+Back at the rack, the harder question is what joint dependence bound I can defend when supposedly separate sensors share hardware or upstream data. [Ball, Goldreich, and Malkin](https://doi.org/10.4230/LIPIcs.ITCS.2022.12) show that even modest cross-influence can rule out extraction close to uniform in their two-source model, while a condenser can still produce an output whose min-entropy falls short of its bit length by a bounded amount. For quantum side information, [Arnon-Friedman, Portmann, and Scholz](https://doi.org/10.4230/LIPIcs.TQC.2016.2) show that classical multi-source extractors carry over with weaker parameters when the sources and side information satisfy the quantum Markov condition. Neither result certifies a dependency model just because the instruments passed their health checks.
+
+One correction to the commit–reveal sketch: one independent, uniform contribution is enough to make the XOR uniform before reveal. An independent contribution with merely a min-entropy bound is not enough to claim uniformity. The final hash is a computational step under a random-oracle assumption, not a substitute for a source-appropriate extractor when the goal is a statistical guarantee.
