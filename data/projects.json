@@ -79,6 +79,7 @@
         ],
         "featured": false,
         "category": "ai",
+        "topics": ["ai", "fun"],
         "shot": {
             "from": "image",
             "src": "/assets/lab/steplens-remote-battery-demo.jpg"
@@ -144,6 +145,7 @@
         ],
         "featured": false,
         "category": "ai",
+        "topics": ["ai", "de"],
         "shot": {
             "from": "blog",
             "src": "/assets/projects/previews/blog-locstack.jpg",
@@ -206,6 +208,7 @@
         ],
         "featured": false,
         "category": "fun",
+        "topics": ["fun"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/known-india.jpg"
@@ -281,7 +284,8 @@
             "alt": "Live seismic observatory showing revision-pinned error and interval coverage charts",
             "caption": "Live observatory · screenshot from Nov 12, 2026"
         },
-        "category": "dashboards",
+        "category": "de",
+        "topics": ["de", "ml", "dashboards"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/seismic-observatory.png"
@@ -319,7 +323,8 @@
             "research"
         ],
         "featured": false,
-        "category": "research",
+        "category": "ds",
+        "topics": ["ds", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-photon.jpg"
@@ -356,7 +361,8 @@
             "research"
         ],
         "featured": false,
-        "category": "research",
+        "category": "ml",
+        "topics": ["ml", "eval"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-trust-lab.jpg"
@@ -389,7 +395,8 @@
             "bi"
         ],
         "featured": false,
-        "category": "analytics",
+        "category": "dashboards",
+        "topics": ["dashboards", "civic", "ds"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/successful-india.jpg"
@@ -434,6 +441,7 @@
             }
         ],
         "category": "ai",
+        "topics": ["ai"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-viz-dev.jpg",
@@ -471,6 +479,7 @@
             "research"
         ],
         "category": "ai",
+        "topics": ["ai"],
         "shot": {
             "from": "blog",
             "src": "/assets/projects/previews/blog-agent-workflows.jpg"
@@ -509,6 +518,7 @@
         ],
         "featured": false,
         "category": "ai",
+        "topics": ["ai", "de"],
         "shot": {
             "from": "blog",
             "src": "/assets/projects/previews/blog-agent-workflows.jpg"
@@ -549,7 +559,8 @@
             "research"
         ],
         "featured": false,
-        "category": "ai",
+        "category": "eval",
+        "topics": ["eval", "ai"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/aegis-conformance-replay.png"
@@ -602,7 +613,8 @@
             "research"
         ],
         "featured": false,
-        "category": "ai",
+        "category": "eval",
+        "topics": ["eval", "ai"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/aegis.jpg"
@@ -646,6 +658,7 @@
             "research"
         ],
         "category": "ai",
+        "topics": ["ai", "eval"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-polyrag.jpg",
@@ -684,6 +697,7 @@
         "featured": false,
         "group": "skm",
         "category": "sports",
+        "topics": ["sports", "ai"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/transfersignal.jpg"
@@ -822,6 +836,7 @@
         ],
         "featured": false,
         "category": "sports",
+        "topics": ["sports", "dashboards"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-ipl.jpg"
@@ -852,6 +867,7 @@
         ],
         "featured": false,
         "category": "ai",
+        "topics": ["ai"],
         "shot": {
             "from": "repo",
             "repo": "ChinmayA301/job-agents",
@@ -915,6 +931,7 @@
         ],
         "featured": false,
         "category": "ai",
+        "topics": ["ai", "finance"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/decision-intelligence.jpg"
@@ -967,6 +984,7 @@
             "caption": "Looker Studio · executive overview"
         },
         "category": "dashboards",
+        "topics": ["dashboards", "de", "finance"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/operations-overview.png",
@@ -1006,7 +1024,8 @@
         "topics": [
             "research"
         ],
-        "category": "research",
+        "category": "health",
+        "topics": ["health", "ml", "eval"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-readmission.jpg"
@@ -1046,7 +1065,8 @@
             "pipelines",
             "research"
         ],
-        "category": "research",
+        "category": "ml",
+        "topics": ["ml", "ds"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-tabular.jpg"
@@ -1094,6 +1114,7 @@
         ],
         "group": "skm",
         "category": "sports",
+        "topics": ["sports", "ds", "ml"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/skm-player-profile.jpg"
@@ -1130,7 +1151,8 @@
             "research"
         ],
         "featured": false,
-        "category": "research",
+        "category": "health",
+        "topics": ["health", "ml", "geo"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-diabetes.jpg"
@@ -1173,7 +1195,8 @@
             "civic"
         ],
         "featured": false,
-        "category": "research",
+        "category": "civic",
+        "topics": ["civic", "eval", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-public-sector.jpg"
@@ -1215,6 +1238,7 @@
         ],
         "featured": false,
         "category": "ai",
+        "topics": ["ai", "finance"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/finbizinfo.jpg"
@@ -1255,7 +1279,8 @@
             "alt": "Illustrative freight finance dashboard",
             "caption": "Dashboard mock · illustrative data"
         },
-        "category": "analytics",
+        "category": "dashboards",
+        "topics": ["dashboards", "finance"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/freight-mock.svg"
@@ -1296,7 +1321,8 @@
             "bi"
         ],
         "featured": false,
-        "category": "research",
+        "category": "ds",
+        "topics": ["ds"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-career-audit.jpg"
@@ -1338,6 +1364,7 @@
         ],
         "featured": false,
         "category": "security",
+        "topics": ["security", "ds"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-signalgraph.jpg"
@@ -1383,6 +1410,7 @@
         ],
         "featured": false,
         "category": "security",
+        "topics": ["security"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/wax-seal.jpg"
@@ -1454,6 +1482,7 @@
         ],
         "featured": false,
         "category": "fun",
+        "topics": ["fun", "geo"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/geo-visualizer.jpg"
@@ -1491,6 +1520,7 @@
         ],
         "featured": false,
         "category": "fun",
+        "topics": ["fun"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/severance.jpg"
@@ -1527,7 +1557,8 @@
             "alt": "Public requests to spatial grid, k-means clustering, and segment profiles",
             "caption": "Public-data workflow · notebook + Python CLI"
         },
-        "category": "analytics",
+        "category": "civic",
+        "topics": ["civic", "geo", "ds"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/311-workflow.svg"
@@ -1565,7 +1596,8 @@
             "alt": "RVL-CDIP through ResNet18 classification to exported metrics",
             "caption": "Benchmark workflow · notebook + Python CLI"
         },
-        "category": "research",
+        "category": "ml",
+        "topics": ["ml", "civic"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/document-workflow.svg"
@@ -1601,7 +1633,8 @@
             "alt": "Illustrative county service access dashboard",
             "caption": "Dashboard mock · illustrative data"
         },
-        "category": "analytics",
+        "category": "civic",
+        "topics": ["civic", "ds"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/county-mock.svg"
@@ -1639,6 +1672,7 @@
             "caption": "Dashboard mock · illustrative data"
         },
         "category": "ai",
+        "topics": ["ai", "finance"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/luthra-mock.svg"
@@ -1670,6 +1704,7 @@
         "status": "Coursework",
         "featured": false,
         "category": "coursework",
+        "topics": ["coursework", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-ml-fundamentals.jpg"
@@ -1707,6 +1742,7 @@
             "caption": "Related research · optimization experiments"
         },
         "category": "coursework",
+        "topics": ["coursework", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-sequential.jpg"
@@ -1739,7 +1775,8 @@
         "source": "Graduate project archive",
         "status": "Applied pipeline",
         "featured": false,
-        "category": "analytics",
+        "category": "de",
+        "topics": ["de", "finance"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-cre-pipeline.jpg"
@@ -1770,6 +1807,7 @@
         "status": "Coursework",
         "featured": false,
         "category": "coursework",
+        "topics": ["coursework"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-rube-goldberg.jpg"
@@ -1816,6 +1854,7 @@
         },
         "featured_order": 2,
         "category": "dashboards",
+        "topics": ["dashboards", "de", "geo", "civic"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/transit-observatory.png"
@@ -1836,6 +1875,7 @@
             "ai"
         ],
         "category": "ai",
+        "topics": ["ai"],
         "link": "https://brainvomit.blog/context-passport/",
         "links": [
             {

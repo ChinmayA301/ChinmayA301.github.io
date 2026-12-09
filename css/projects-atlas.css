@@ -42,12 +42,18 @@ body.atlas-page ::selection { color: var(--at-accent-ink); background: var(--at-
 /* categories: one quiet warm-to-cool family at equal lightness, so the map reads
    as one world; copper is reserved for focus, the active filter and live links */
 .t-ai { --tone: oklch(0.8 0.07 60); }
-.t-dashboards { --tone: oklch(0.8 0.045 200); }
+.t-ds { --tone: oklch(0.8 0.05 230); }
+.t-de { --tone: oklch(0.79 0.045 195); }
+.t-ml { --tone: oklch(0.79 0.05 280); }
+.t-dashboards { --tone: oklch(0.8 0.045 165); }
+.t-sports { --tone: oklch(0.82 0.06 110); }
+.t-civic { --tone: oklch(0.8 0.04 250); }
+.t-health { --tone: oklch(0.78 0.05 15); }
+.t-finance { --tone: oklch(0.82 0.055 85); }
+.t-geo { --tone: oklch(0.8 0.05 140); }
+.t-eval { --tone: oklch(0.8 0.06 45); }
 .t-security { --tone: oklch(0.76 0.06 30); }
-.t-sports { --tone: oklch(0.82 0.06 95); }
-.t-fun { --tone: oklch(0.78 0.05 350); }
-.t-research { --tone: oklch(0.78 0.04 290); }
-.t-analytics { --tone: oklch(0.8 0.04 245); }
+.t-fun { --tone: oklch(0.78 0.05 345); }
 .t-coursework { --tone: oklch(0.8 0.015 80); }
 
 /* intro */
@@ -872,4 +878,99 @@ a.atlas-frame-view:hover img { transform: scale(1.02); }
     .atlas-intro h1 { font-size: 64px; }
     .atlas-filters { gap: 2px 16px; padding-inline: 0; }
     .atlas-toolbar { padding-inline: 0; }
+}
+
+/* ---- overlap matrix: projects x topics ---- */
+.overlap { padding: clamp(48px, 7vw, 88px) 0 8px; }
+.overlap-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; }
+.overlap-head h2 { margin: 0; color: var(--at-ink); font-family: var(--at-display) !important; font-size: clamp(40px, 5vw, 64px); font-weight: 400 !important; line-height: .95; letter-spacing: -.01em; }
+.overlap-head p { max-width: 34rem; margin: 0; color: var(--at-ink-2); font-size: 15px; line-height: 1.55; }
+
+.overlap-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 26px 0 14px; color: var(--at-muted); font-size: 13px; }
+.overlap-key > span { display: inline-flex; align-items: center; gap: 8px; }
+.overlap-read { margin-left: auto; color: var(--at-ink-2); font-family: var(--at-mono) !important; font-size: 12px !important; }
+
+.overlap-scroll { overflow-x: auto; border-top: 1px solid var(--at-line-strong); scrollbar-color: var(--at-line-strong) transparent; scrollbar-width: thin; }
+.overlap-scroll:focus-visible { outline: 2px solid var(--at-accent); outline-offset: 2px; }
+
+.ov-table { width: calc(100% - 120px); min-width: 760px; margin-right: 120px; border-collapse: collapse; table-layout: fixed; }
+.ov-table th, .ov-table td { padding: 0; border: 0; }
+.ov-table .ov-name { position: sticky; left: 0; z-index: 1; width: 270px; background: var(--at-bg); text-align: left; }
+
+/* topic headers: angled labels; the whole header is the filter control */
+.ov-col { height: 190px; vertical-align: bottom; }
+.ov-col button {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 190px;
+    padding: 0;
+    border: 0;
+    color: var(--at-muted);
+    background: transparent;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+.ov-col button span {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    white-space: nowrap;
+    transform: rotate(-58deg);
+    transform-origin: 0 50%;
+    transition: color .2s;
+}
+.ov-col button:hover, .ov-col.is-on button { color: var(--at-ink); }
+.ov-col.is-on button span { color: var(--at-accent); }
+.ov-table thead tr:first-child th.ov-name { vertical-align: bottom; padding-bottom: 10px; color: var(--at-muted); font-size: 12.5px; font-weight: 500; }
+
+/* per-topic totals: one hue, bars grow up from a shared baseline */
+.ov-totals th, .ov-totals td { height: 64px; border-bottom: 1px solid var(--at-line-strong); vertical-align: bottom; }
+.ov-totals th { padding-bottom: 8px !important; color: var(--at-muted); font-size: 12.5px; font-weight: 500; }
+.ov-total { text-align: center; }
+.ov-bar { display: block; width: 10px; height: calc(var(--v) * 40px); margin: 0 auto; border-radius: 3px 3px 0 0; background: color-mix(in oklch, var(--at-accent) 55%, var(--at-bg)); transition: background-color .2s; }
+.ov-total.is-on .ov-bar { background: var(--at-accent); }
+.ov-n { display: block; padding: 4px 0 6px; color: var(--at-ink-2); font-family: var(--at-mono) !important; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+
+/* rows */
+.ov-table tbody tr { border-bottom: 1px solid var(--at-line); transition: opacity .2s; }
+.ov-table tbody tr.is-first { border-top: 1px solid var(--at-line-strong); }
+.ov-table tbody th button {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 14px 6px 0;
+    overflow: hidden;
+    border: 0;
+    color: var(--at-ink-2);
+    background: transparent;
+    font-size: 13.5px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ov-table tbody td { text-align: center; }
+.ov-table tbody td:has(.ov-dot) { cursor: pointer; }
+.ov-table tbody tr:hover, .ov-table tbody tr.is-hot,
+.ov-table tbody tr:hover th, .ov-table tbody tr.is-hot th { background: var(--at-raise); }
+.ov-table tbody tr:hover th button, .ov-table tbody tr.is-hot th button { color: var(--at-accent); }
+.ov-table tbody tr.is-dimmed { opacity: .28; }
+
+/* column crosshair for the hovered topic */
+.ov-table[data-col="ai"] [data-col="ai"], .ov-table[data-col="ds"] [data-col="ds"], .ov-table[data-col="de"] [data-col="de"],
+.ov-table[data-col="ml"] [data-col="ml"], .ov-table[data-col="dashboards"] [data-col="dashboards"], .ov-table[data-col="sports"] [data-col="sports"],
+.ov-table[data-col="civic"] [data-col="civic"], .ov-table[data-col="health"] [data-col="health"], .ov-table[data-col="finance"] [data-col="finance"],
+.ov-table[data-col="geo"] [data-col="geo"], .ov-table[data-col="eval"] [data-col="eval"], .ov-table[data-col="security"] [data-col="security"],
+.ov-table[data-col="fun"] [data-col="fun"], .ov-table[data-col="coursework"] [data-col="coursework"] { background: rgba(209, 166, 125, 0.07); }
+
+/* marks: filled = main topic, ring = also covers (shape carries the meaning, not colour) */
+.ov-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.ov-dot.is-primary { background: var(--at-accent); box-shadow: 0 0 0 2px var(--at-bg); }
+.ov-dot.is-also { border: 1.5px solid var(--at-ink-2); }
+.ov-table tbody tr:hover .ov-dot.is-also, .ov-table tbody tr.is-hot .ov-dot.is-also { border-color: var(--at-accent); }
+
+@media (max-width: 660px) {
+    .ov-table { min-width: 640px; }
+    .ov-table .ov-name { width: 168px; }
+    .overlap-read { width: 100%; margin-left: 0; }
 }

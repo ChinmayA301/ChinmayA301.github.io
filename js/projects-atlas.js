@@ -5,16 +5,23 @@
     "use strict";
 
     const TOPICS = [
-        { key: "ai", label: "AI implementations" },
-        { key: "dashboards", label: "Dashboards" },
-        { key: "security", label: "Cybersecurity" },
-        { key: "sports", label: "Sports" },
+        { key: "ai", label: "AI & agents" },
+        { key: "ds", label: "Data science" },
+        { key: "de", label: "Data engineering" },
+        { key: "ml", label: "Machine learning" },
+        { key: "dashboards", label: "Dashboards & BI" },
+        { key: "sports", label: "Sports analytics" },
+        { key: "civic", label: "Public sector" },
+        { key: "health", label: "Healthcare" },
+        { key: "finance", label: "Business & finance" },
+        { key: "geo", label: "Geospatial" },
+        { key: "eval", label: "AI evaluation & governance" },
+        { key: "security", label: "Trust & security" },
         { key: "fun", label: "Fun builds" },
-        { key: "research", label: "Models & research" },
-        { key: "analytics", label: "Analytics & public data" },
         { key: "coursework", label: "Coursework" }
     ];
-    const topicOf = key => TOPICS.find(t => t.key === key) || TOPICS[5];
+    const topicOf = key => TOPICS.find(t => t.key === key) || TOPICS[1];
+    const topicList = p => p.topics.map(t => topicOf(t).label).join(" · ");
     const SOURCE_LABEL = { live: "Live site", github: "GitHub", blog: "Blog post", image: "Screenshot", repo: "Private repository" };
 
     // Projects that share a "group" in projects.json collapse into one bubble.
@@ -29,12 +36,18 @@
 
     const GLYPHS = {
         ai: '<path d="m6 7 6 5 6-7m-6 7 6 6M6 17l6-5"/><circle cx="6" cy="7" r="1.6"/><circle cx="6" cy="17" r="1.6"/><circle cx="18" cy="5" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+        ds: '<path d="M4 20V4m0 16h16"/><circle cx="9" cy="14" r="1.4"/><circle cx="12" cy="9" r="1.4"/><circle cx="16" cy="12" r="1.4"/><circle cx="18" cy="6" r="1.4"/>',
+        de: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/>',
+        ml: '<circle cx="5" cy="7" r="1.6"/><circle cx="5" cy="17" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="12" r="1.6"/><path d="m6.5 7.5 4 4m-4-3.6 4-2.4m-4 10 4-4m-4 4.6 4 1.6M13.6 5.6l3.9 5.5m-3.9.9h3.8m-3.8 6.4 3.9-5.5"/>',
         dashboards: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20v-6m4 6v-8m4 8v-4"/>',
-        security: '<path d="M12 3 19 6v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
         sports: '<circle cx="12" cy="12" r="8"/><path d="m12 8 3.2 2.3-1.2 3.7h-4l-1.2-3.7Z"/><path d="M12 8V4m3.2 6.3 3.6-1.3M14 14l2.3 3.2M10 14l-2.3 3.2m.5-6.9L4.6 9"/>',
+        civic: '<path d="M3 10 12 4l9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/>',
+        health: '<path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z"/><path d="M8 12h2l1-2 2 4 1-2h2"/>',
+        finance: '<path d="M4 19h16M6 15v-3m4 3V9m4 6v-5m4 5V6"/><path d="m5 9 4-3 4 2 6-4"/>',
+        geo: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.3 3.6 5 3.6 8s-1.1 5.7-3.6 8c-2.5-2.3-3.6-5-3.6-8s1.1-5.7 3.6-8Z"/>',
+        eval: '<path d="M9 4h6l-1 4H10Z"/><path d="M6 8h12v12H6Z"/><path d="m9 14 2 2 4-4"/>',
+        security: '<path d="M12 3 19 6v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6Z"/><path d="m9 12 2 2 4-4"/>',
         fun: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M7.5 10.5v4m-2-2h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.8" r="1" fill="currentColor"/>',
-        research: '<path d="M9 4h6m-5 0v6l-5 8q-1 2 1 2h12q2 0 1-2l-5-8V4M8 15h8"/>',
-        analytics: '<path d="M4 19h16M6 15v-4m4 4V6m4 9v-6m4 6v-9"/>',
         coursework: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Zm0 15A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/>'
     };
     const ICONS = {
@@ -101,6 +114,10 @@
         return list.sort((a, b) => rank(a) - rank(b));
     }
 
+    function escapeText(v) {
+        return String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
     function hostPath(url) {
         try {
             const u = new URL(url, location.origin);
@@ -151,7 +168,8 @@
         const groupAt = {};
         items.forEach(p => {
             const [name, sub] = splitTitle(p.title);
-            const member = { ...p, name, sub, topic: p.category, topics: [p.category] };
+            const topics = (p.topics && p.topics.length ? p.topics : [p.category]).filter(t => TOPICS.some(x => x.key === t));
+            const member = { ...p, name, sub, topic: topics[0], topics };
             const g = p.group && GROUPS[p.group];
             if (!g) { entries.push(member); return; }
             if (!groupAt[p.group]) {
@@ -188,7 +206,7 @@
 
         const state = { cluster: false, paused: false, filter: null, query: "", hot: null, active: null };
         const params = new URLSearchParams(location.search);
-        const legacy = { bi: "analytics", civic: "analytics", pipelines: "dashboards" };
+        const legacy = { bi: "dashboards", pipelines: "de", analytics: "ds", research: "ml", security: "security" };
         const wanted = legacy[params.get("topic")] || params.get("topic");
         if (usedTopics.some(t => t.key === wanted)) state.filter = wanted;
         state.query = params.get("q") || "";
@@ -220,7 +238,7 @@
             const node = el("div", `atlas-node t-${p.topic}`);
             const b = el("button", "atlas-bubble");
             b.type = "button";
-            b.setAttribute("aria-label", `${p.title}, ${topicOf(p.topic).label}`);
+            b.setAttribute("aria-label", `${p.title}, ${topicList(p)}`);
             b.innerHTML = `<span class="atlas-bubble-motion"><span class="atlas-face">${svg(GLYPHS[p.topic], 24, "atlas-glyph")}</span></span>` +
                 (p.isGroup ? `<span class="atlas-count" aria-hidden="true">${p.members.length}</span>` : "");
             if (p.isGroup) { node.classList.add("is-group"); b.setAttribute("aria-label", `${p.name} group, ${p.members.length} projects`); }
@@ -245,7 +263,7 @@
             b.type = "button";
             b.innerHTML = `<i class="atlas-dot"></i>`;
             const text = el("span", "atlas-row-text");
-            text.append(el("strong", null, p.name), el("span", null, p.isGroup ? `Group · ${p.members.map(m => m.name).join(", ")}` : topicOf(p.topic).label));
+            text.append(el("strong", null, p.name), el("span", null, p.isGroup ? `Group · ${p.members.map(m => m.name).join(", ")}` : topicList(p)));
             b.appendChild(text);
             b.addEventListener("click", () => open(p.index, b));
             b.addEventListener("mouseenter", () => setHot(p.index));
@@ -262,6 +280,93 @@
         list.appendChild(listEmpty);
         listEmpty.querySelector("button").addEventListener("click", () => { state.filter = null; state.query = ""; search.value = ""; apply(); });
 
+        /* --- overlap matrix: projects x topics, shares the map's filter --- */
+        const ov = document.querySelector("[data-overlap]");
+        const ovRows = [];
+        const ovCols = {};
+        if (ov) {
+            const table = ov.querySelector("[data-ov-table]");
+            const read = ov.querySelector("[data-ov-read]");
+            const readDefault = read.textContent;
+            const tIdx = k => usedTopics.findIndex(t => t.key === k);
+            const order = [...projects].sort((a, b) => tIdx(a.topic) - tIdx(b.topic) || b.topics.length - a.topics.length || a.name.localeCompare(b.name));
+            const counts = Object.fromEntries(usedTopics.map(t => [t.key, projects.filter(p => p.topics.includes(t.key)).length]));
+            const max = Math.max(...Object.values(counts));
+            const multi = projects.filter(p => p.topics.length > 1).length;
+            const top = usedTopics.reduce((a, t) => counts[t.key] > counts[a.key] ? t : a, usedTopics[0]);
+            ov.querySelector("[data-ov-summary]").textContent =
+                `${projects.length} entries across ${usedTopics.length} topics. ${multi} sit in more than one; ${top.label} is the widest, with ${counts[top.key]}.`;
+
+            const thead = el("thead");
+            const hr = el("tr");
+            const corner = el("th", "ov-name");
+            corner.scope = "col";
+            corner.textContent = "Project";
+            hr.appendChild(corner);
+            const tr2 = el("tr", "ov-totals");
+            const th2 = el("th", "ov-name");
+            th2.scope = "row";
+            th2.textContent = "Projects per topic";
+            tr2.appendChild(th2);
+            usedTopics.forEach(t => {
+                const th = el("th", `ov-col t-${t.key}`);
+                th.scope = "col";
+                const b = el("button", null);
+                b.type = "button";
+                b.dataset.topic = t.key;
+                b.setAttribute("aria-pressed", "false");
+                b.innerHTML = `<span>${escapeText(t.label)}</span>`;
+                b.addEventListener("click", () => { state.filter = state.filter === t.key ? null : t.key; apply(); });
+                const say = () => { read.textContent = `${t.label}: ${counts[t.key]} project${counts[t.key] === 1 ? "" : "s"}`; table.dataset.col = t.key; };
+                b.addEventListener("mouseenter", say);
+                b.addEventListener("focus", say);
+                b.addEventListener("mouseleave", () => { read.textContent = readDefault; delete table.dataset.col; });
+                b.addEventListener("blur", () => { read.textContent = readDefault; delete table.dataset.col; });
+                th.appendChild(b);
+                hr.appendChild(th);
+                const td = el("td", `ov-total t-${t.key}`);
+                td.innerHTML = `<span class="ov-bar" style="--v:${(counts[t.key] / max).toFixed(3)}"></span><span class="ov-n">${counts[t.key]}</span>`;
+                tr2.appendChild(td);
+                ovCols[t.key] = [th, td];
+            });
+            thead.append(hr, tr2);
+            const tbody = el("tbody");
+            let lastTopic = null;
+            order.forEach(p => {
+                const tr = el("tr", p.topic !== lastTopic ? "is-first" : "");
+                lastTopic = p.topic;
+                const th = el("th", "ov-name");
+                th.scope = "row";
+                const b = el("button", null, p.name);
+                b.type = "button";
+                const say = () => { setHot(p.index); read.textContent = `${p.name}: ${topicList(p)}`; };
+                b.addEventListener("click", () => open(p.index, b));
+                b.addEventListener("mouseenter", say);
+                b.addEventListener("focus", say);
+                b.addEventListener("mouseleave", () => { setHot(null); read.textContent = readDefault; });
+                b.addEventListener("blur", () => { setHot(null); read.textContent = readDefault; });
+                th.appendChild(b);
+                tr.appendChild(th);
+                usedTopics.forEach(t => {
+                    const td = el("td", `t-${t.key}`);
+                    td.dataset.col = t.key;
+                    if (p.topics.includes(t.key)) {
+                        const main = p.topic === t.key;
+                        td.innerHTML = `<i class="ov-dot ${main ? "is-primary" : "is-also"}" role="img" aria-label="${escapeText(t.label)}${main ? ", main topic" : ""}"></i>`;
+                        td.addEventListener("mouseenter", () => { read.textContent = `${p.name} · ${t.label}${main ? " (main topic)" : ""}`; table.dataset.col = t.key; setHot(p.index); });
+                        td.addEventListener("mouseleave", () => { read.textContent = readDefault; delete table.dataset.col; setHot(null); });
+                        td.addEventListener("click", () => open(p.index, b));
+                    }
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+                ovRows[p.index] = tr;
+            });
+            const cap = el("caption", "visually-hidden", "Projects by topic. Each row is a project; a filled mark is its main topic, a ring is another topic it covers.");
+            table.append(cap, thead, tbody);
+            ov.hidden = false;
+        }
+
         const search = root.querySelector("[data-search]");
         root.querySelector("[data-search-icon]").innerHTML = svg(ICONS.search, 18);
         search.value = state.query;
@@ -271,13 +376,18 @@
         function apply() {
             const q = state.query.trim().toLowerCase();
             visible = projects.filter(p => (!state.filter || p.topics.includes(state.filter)) &&
-                [p.title, p.summary, p.description, p.stack, p.status, topicOf(p.topic).label, ...(p.tags || [])].join(" ").toLowerCase().includes(q));
+                [p.title, p.summary, p.description, p.stack, p.status, topicList(p), ...(p.tags || [])].join(" ").toLowerCase().includes(q));
             const match = new Set(visible.map(p => p.index));
             projects.forEach((p, i) => {
                 const on = match.has(i);
                 nodes[i].classList.toggle("is-dimmed", !on);
                 nodes[i].querySelector("button").disabled = !on;
                 rows[i].hidden = !on;
+                if (ovRows[i]) ovRows[i].classList.toggle("is-dimmed", !on);
+            });
+            Object.entries(ovCols).forEach(([k, cells]) => {
+                cells.forEach(c => c.classList.toggle("is-on", k === state.filter));
+                cells[0].querySelector("button").setAttribute("aria-pressed", String(k === state.filter));
             });
             empty.hidden = match.size > 0;
             listEmpty.hidden = match.size > 0;
@@ -292,9 +402,9 @@
         }
 
         function setHot(i) {
-            if (state.hot != null) { nodes[state.hot].classList.remove("is-hot"); rows[state.hot].firstChild.classList.remove("is-hot"); }
+            if (state.hot != null) { nodes[state.hot].classList.remove("is-hot"); rows[state.hot].firstChild.classList.remove("is-hot"); ovRows[state.hot]?.classList.remove("is-hot"); }
             state.hot = i;
-            if (i != null) { nodes[i].classList.add("is-hot"); rows[i].firstChild.classList.add("is-hot"); }
+            if (i != null) { nodes[i].classList.add("is-hot"); rows[i].firstChild.classList.add("is-hot"); ovRows[i]?.classList.add("is-hot"); }
         }
 
         filters.addEventListener("click", e => {
@@ -434,7 +544,7 @@
             state.active = i;
             const inner = dialog.querySelector(".atlas-detail-inner");
             inner.className = `atlas-detail-inner t-${p.topic}`;
-            dialog.querySelector("[data-d-meta]").innerHTML = `<i class="atlas-dot"></i>${topicOf(p.topic).label}`;
+            dialog.querySelector("[data-d-meta]").innerHTML = `<i class="atlas-dot"></i>${escapeText(topicList(p))}`;
             dialog.querySelector("[data-d-title]").textContent = p.name;
             const sub = dialog.querySelector("[data-d-sub]");
             sub.textContent = p.sub;
