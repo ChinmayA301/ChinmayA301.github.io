@@ -263,3 +263,278 @@
     window.addEventListener("load", pinScroll);
     requestAnimationFrame(pinScroll);
 })();
+
+/* Other explorations: a live row of tiles drifting along a shallow arc.
+   Hover, focus or drag stops it; a tap expands one tile into a card.
+   Without JS the underlying list stays visible as a plain ledger. */
+(() => {
+    "use strict";
+
+    const marquee = document.querySelector("[data-marquee]");
+    if (!marquee) return;
+    const list = marquee.querySelector(".explore-list");
+    const items = Array.from(list.querySelectorAll(".explore-item"));
+    if (!items.length) return;
+
+    const screen = marquee.closest(".lab-screen");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const SPEED = reduceMotion ? 0 : 38; // px per second
+
+    const data = items.map(li => ({
+        title: li.querySelector("h3").textContent.trim(),
+        body: li.querySelector("p:not(.explore-links)").textContent.trim(),
+        links: Array.from(li.querySelectorAll(".explore-links a")).map(a => ({
+            href: a.getAttribute("href"),
+            label: a.textContent.trim(),
+            external: a.target === "_blank"
+        }))
+    }));
+
+    const track = document.createElement("div");
+    track.className = "explore-track";
+    track.setAttribute("role", "list");
+
+    const tiles = data.map((d, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "explore-tile";
+        b.setAttribute("role", "listitem");
+        b.style.setProperty("--tile-l", (0.24 + (i % 4) * 0.018).toFixed(3));
+        const h = document.createElement("span");
+        h.className = "explore-tile-title";
+        h.textContent = d.title;
+        const meta = document.createElement("span");
+        meta.className = "explore-tile-meta";
+        const kinds = d.links.map(l => l.label).filter(l => l !== "Request a walkthrough");
+        meta.textContent = kinds.length ? kinds.join(" and ") : "Notes only";
+        b.append(h, meta);
+        b.addEventListener("click", () => { if (!dragMoved) open(i, b); });
+        b.addEventListener("focus", () => bringIntoView(i));
+        track.appendChild(b);
+        return b;
+    });
+
+    const overlay = document.createElement("div");
+    overlay.className = "explore-overlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+        '<div class="explore-backdrop" data-close></div>' +
+        '<article class="explore-card" role="dialog" aria-modal="false" aria-labelledby="explore-card-title">' +
+        '<button type="button" class="explore-close" data-close aria-label="Close"></button>' +
+        '<h3 id="explore-card-title"></h3><p class="explore-card-body"></p>' +
+        '<p class="explore-card-links"></p></article>';
+
+    marquee.append(track, overlay);
+    marquee.classList.add("is-enhanced");
+
+    const card = overlay.querySelector(".explore-card");
+    const cardTitle = card.querySelector("h3");
+    const cardBody = card.querySelector(".explore-card-body");
+    const cardLinks = card.querySelector(".explore-card-links");
+
+    /* ---------- Layout ---------- */
+
+    let tileW = 240;
+    let gap = 18;
+    let step = tileW + gap;
+    let total = step * tiles.length;
+    let viewW = marquee.clientWidth;
+    let baseY = 0;
+    let offset = 0;
+
+    function measure() {
+        viewW = marquee.clientWidth;
+        tileW = tiles[0].offsetWidth || 240;
+        gap = Math.max(12, Math.round(tileW * 0.08));
+        step = tileW + gap;
+        total = step * tiles.length;
+        const arc = Math.min(90, viewW * 0.07);
+        const tileH = tiles[0].offsetHeight || 180;
+        baseY = Math.max(0, (marquee.clientHeight - tileH - arc * 0.6) / 2);
+    }
+
+    function layout() {
+        const center = viewW / 2;
+        const arc = Math.min(90, viewW * 0.07);
+        tiles.forEach((tile, i) => {
+            let x = (i * step - offset) % total;
+            if (x < 0) x += total;
+            x -= step; // let tiles enter from just off the left edge
+            const cx = x + tileW / 2;
+            const d = (cx - center) / (viewW / 2);
+            const y = baseY + d * d * arc;
+            const r = d * 9;
+            tile.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg)`;
+            tile.style.opacity = Math.abs(d) > 1.25 ? "0" : "1";
+        });
+    }
+
+    /* ---------- Motion ---------- */
+
+    let hovering = false;
+    let focused = false;
+    let dragging = false;
+    let isOpen = false;
+    let last = 0;
+    let glideTo = null;
+
+    function running() {
+        return screen.classList.contains("is-active") && !document.hidden;
+    }
+
+    function frame(now) {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+        last = now;
+        if (running()) {
+            if (glideTo !== null) {
+                const diff = glideTo - offset;
+                offset += diff * Math.min(1, dt * 8);
+                if (Math.abs(diff) < 0.5) { offset = glideTo; glideTo = null; }
+            } else if (!hovering && !focused && !dragging && !isOpen) {
+                offset += SPEED * dt;
+            }
+            offset = ((offset % total) + total) % total;
+            layout();
+        }
+        requestAnimationFrame(frame);
+    }
+
+    function bringIntoView(i) {
+        focused = true;
+        // place tile i in the middle of the row
+        let target = i * step - step - (viewW / 2 - tileW / 2);
+        target = ((target % total) + total) % total;
+        // take the short way round
+        let diff = target - offset;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+        glideTo = offset + diff;
+    }
+
+    track.addEventListener("focusout", event => {
+        if (!track.contains(event.relatedTarget)) focused = false;
+    });
+    marquee.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hovering = true; });
+    marquee.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hovering = false; });
+
+    /* ---------- Drag / wheel ---------- */
+
+    let dragStartX = 0;
+    let dragStartOffset = 0;
+    let dragMoved = false;
+
+    track.addEventListener("pointerdown", event => {
+        if (event.button !== 0) return;
+        dragging = true;
+        dragMoved = false;
+        glideTo = null;
+        dragStartX = event.clientX;
+        dragStartOffset = offset;
+    });
+
+    window.addEventListener("pointermove", event => {
+        if (!dragging) return;
+        const dx = event.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dragMoved = true;
+        if (dragMoved) offset = dragStartOffset - dx;
+    });
+
+    function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        // keep the click from firing as "open" right after a drag
+        if (dragMoved) setTimeout(() => { dragMoved = false; }, 0);
+    }
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    marquee.addEventListener("wheel", event => {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+            glideTo = null;
+            offset += event.deltaX;
+        }
+    }, { passive: true });
+
+    /* ---------- Expand / close ---------- */
+
+    let opener = null;
+
+    function open(i, tile) {
+        const d = data[i];
+        cardTitle.textContent = d.title;
+        cardBody.textContent = d.body;
+        cardLinks.replaceChildren(...d.links.map(l => {
+            const a = document.createElement("a");
+            a.href = l.href;
+            a.textContent = l.label;
+            a.className = "lab-btn";
+            if (l.external) { a.target = "_blank"; a.rel = "noopener"; }
+            return a;
+        }));
+        cardLinks.hidden = !d.links.length;
+
+        isOpen = true;
+        opener = tile;
+        overlay.hidden = false;
+
+        // grow the card out of the tile it came from
+        const m = marquee.getBoundingClientRect();
+        const t = tile.getBoundingClientRect();
+        const c = card.getBoundingClientRect();
+        const sx = t.width / c.width;
+        const sy = t.height / c.height;
+        const dx = t.left + t.width / 2 - (c.left + c.width / 2);
+        const dy = t.top + t.height / 2 - (c.top + c.height / 2);
+        card.style.transition = "none";
+        card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+        card.style.opacity = "0.4";
+        tile.classList.add("is-source");
+        void card.offsetWidth;
+        card.style.transition = reduceMotion ? "none" : "";
+        card.style.transform = "";
+        card.style.opacity = "";
+        overlay.classList.add("is-open");
+        void m;
+        card.querySelector(".explore-close").focus({ preventScroll: true });
+    }
+
+    function close() {
+        if (!isOpen) return;
+        isOpen = false;
+        overlay.classList.remove("is-open");
+        tiles.forEach(t => t.classList.remove("is-source"));
+        overlay.hidden = true;
+        if (opener) opener.focus({ preventScroll: true });
+        opener = null;
+    }
+
+    overlay.addEventListener("click", event => {
+        if (event.target.closest("[data-close]")) close();
+    });
+
+    marquee.addEventListener("keydown", event => {
+        if (event.key === "Escape" && isOpen) {
+            event.preventDefault();
+            event.stopPropagation();
+            close();
+            return;
+        }
+        if (!isOpen && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+            const i = tiles.indexOf(document.activeElement);
+            if (i < 0) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const n = (i + (event.key === "ArrowRight" ? 1 : -1) + tiles.length) % tiles.length;
+            tiles[n].focus({ preventScroll: true });
+        }
+    });
+
+    // closing the screen (paging away) also closes the card
+    new MutationObserver(() => { if (!screen.classList.contains("is-active")) close(); })
+        .observe(screen, { attributes: true, attributeFilter: ["class"] });
+
+    window.addEventListener("resize", () => { measure(); layout(); });
+    measure();
+    layout();
+    requestAnimationFrame(frame);
+})();
