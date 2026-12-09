@@ -280,93 +280,6 @@
         list.appendChild(listEmpty);
         listEmpty.querySelector("button").addEventListener("click", () => { state.filter = null; state.query = ""; search.value = ""; apply(); });
 
-        /* --- overlap matrix: projects x topics, shares the map's filter --- */
-        const ov = document.querySelector("[data-overlap]");
-        const ovRows = [];
-        const ovCols = {};
-        if (ov) {
-            const table = ov.querySelector("[data-ov-table]");
-            const read = ov.querySelector("[data-ov-read]");
-            const readDefault = read.textContent;
-            const tIdx = k => usedTopics.findIndex(t => t.key === k);
-            const order = [...projects].sort((a, b) => tIdx(a.topic) - tIdx(b.topic) || b.topics.length - a.topics.length || a.name.localeCompare(b.name));
-            const counts = Object.fromEntries(usedTopics.map(t => [t.key, projects.filter(p => p.topics.includes(t.key)).length]));
-            const max = Math.max(...Object.values(counts));
-            const multi = projects.filter(p => p.topics.length > 1).length;
-            const top = usedTopics.reduce((a, t) => counts[t.key] > counts[a.key] ? t : a, usedTopics[0]);
-            ov.querySelector("[data-ov-summary]").textContent =
-                `${projects.length} entries across ${usedTopics.length} topics. ${multi} sit in more than one; ${top.label} is the widest, with ${counts[top.key]}.`;
-
-            const thead = el("thead");
-            const hr = el("tr");
-            const corner = el("th", "ov-name");
-            corner.scope = "col";
-            corner.textContent = "Project";
-            hr.appendChild(corner);
-            const tr2 = el("tr", "ov-totals");
-            const th2 = el("th", "ov-name");
-            th2.scope = "row";
-            th2.textContent = "Projects per topic";
-            tr2.appendChild(th2);
-            usedTopics.forEach(t => {
-                const th = el("th", `ov-col t-${t.key}`);
-                th.scope = "col";
-                const b = el("button", null);
-                b.type = "button";
-                b.dataset.topic = t.key;
-                b.setAttribute("aria-pressed", "false");
-                b.innerHTML = `<span>${escapeText(t.label)}</span>`;
-                b.addEventListener("click", () => { state.filter = state.filter === t.key ? null : t.key; apply(); });
-                const say = () => { read.textContent = `${t.label}: ${counts[t.key]} project${counts[t.key] === 1 ? "" : "s"}`; table.dataset.col = t.key; };
-                b.addEventListener("mouseenter", say);
-                b.addEventListener("focus", say);
-                b.addEventListener("mouseleave", () => { read.textContent = readDefault; delete table.dataset.col; });
-                b.addEventListener("blur", () => { read.textContent = readDefault; delete table.dataset.col; });
-                th.appendChild(b);
-                hr.appendChild(th);
-                const td = el("td", `ov-total t-${t.key}`);
-                td.innerHTML = `<span class="ov-bar" style="--v:${(counts[t.key] / max).toFixed(3)}"></span><span class="ov-n">${counts[t.key]}</span>`;
-                tr2.appendChild(td);
-                ovCols[t.key] = [th, td];
-            });
-            thead.append(hr, tr2);
-            const tbody = el("tbody");
-            let lastTopic = null;
-            order.forEach(p => {
-                const tr = el("tr", p.topic !== lastTopic ? "is-first" : "");
-                lastTopic = p.topic;
-                const th = el("th", "ov-name");
-                th.scope = "row";
-                const b = el("button", null, p.name);
-                b.type = "button";
-                const say = () => { setHot(p.index); read.textContent = `${p.name}: ${topicList(p)}`; };
-                b.addEventListener("click", () => open(p.index, b));
-                b.addEventListener("mouseenter", say);
-                b.addEventListener("focus", say);
-                b.addEventListener("mouseleave", () => { setHot(null); read.textContent = readDefault; });
-                b.addEventListener("blur", () => { setHot(null); read.textContent = readDefault; });
-                th.appendChild(b);
-                tr.appendChild(th);
-                usedTopics.forEach(t => {
-                    const td = el("td", `t-${t.key}`);
-                    td.dataset.col = t.key;
-                    if (p.topics.includes(t.key)) {
-                        const main = p.topic === t.key;
-                        td.innerHTML = `<i class="ov-dot ${main ? "is-primary" : "is-also"}" role="img" aria-label="${escapeText(t.label)}${main ? ", main topic" : ""}"></i>`;
-                        td.addEventListener("mouseenter", () => { read.textContent = `${p.name} · ${t.label}${main ? " (main topic)" : ""}`; table.dataset.col = t.key; setHot(p.index); });
-                        td.addEventListener("mouseleave", () => { read.textContent = readDefault; delete table.dataset.col; setHot(null); });
-                        td.addEventListener("click", () => open(p.index, b));
-                    }
-                    tr.appendChild(td);
-                });
-                tbody.appendChild(tr);
-                ovRows[p.index] = tr;
-            });
-            const cap = el("caption", "visually-hidden", "Projects by topic. Each row is a project; a filled mark is its main topic, a ring is another topic it covers.");
-            table.append(cap, thead, tbody);
-            ov.hidden = false;
-        }
-
         const search = root.querySelector("[data-search]");
         root.querySelector("[data-search-icon]").innerHTML = svg(ICONS.search, 18);
         search.value = state.query;
@@ -383,11 +296,6 @@
                 nodes[i].classList.toggle("is-dimmed", !on);
                 nodes[i].querySelector("button").disabled = !on;
                 rows[i].hidden = !on;
-                if (ovRows[i]) ovRows[i].classList.toggle("is-dimmed", !on);
-            });
-            Object.entries(ovCols).forEach(([k, cells]) => {
-                cells.forEach(c => c.classList.toggle("is-on", k === state.filter));
-                cells[0].querySelector("button").setAttribute("aria-pressed", String(k === state.filter));
             });
             empty.hidden = match.size > 0;
             listEmpty.hidden = match.size > 0;
@@ -402,9 +310,9 @@
         }
 
         function setHot(i) {
-            if (state.hot != null) { nodes[state.hot].classList.remove("is-hot"); rows[state.hot].firstChild.classList.remove("is-hot"); ovRows[state.hot]?.classList.remove("is-hot"); }
+            if (state.hot != null) { nodes[state.hot].classList.remove("is-hot"); rows[state.hot].firstChild.classList.remove("is-hot"); }
             state.hot = i;
-            if (i != null) { nodes[i].classList.add("is-hot"); rows[i].firstChild.classList.add("is-hot"); ovRows[i]?.classList.add("is-hot"); }
+            if (i != null) { nodes[i].classList.add("is-hot"); rows[i].firstChild.classList.add("is-hot"); }
         }
 
         filters.addEventListener("click", e => {
