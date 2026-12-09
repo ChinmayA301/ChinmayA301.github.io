@@ -325,23 +325,18 @@
     overlay.hidden = true;
     overlay.innerHTML =
         '<div class="explore-backdrop" data-close></div>' +
-        '<article class="explore-card" role="dialog" aria-modal="false" aria-labelledby="explore-card-title">' +
+        '<article class="explore-card" role="dialog" aria-modal="false">' +
         '<img class="explore-card-img" alt="" />' +
         '<button type="button" class="explore-close" data-close aria-label="Close"></button>' +
-        '<div class="explore-card-text"><h3 id="explore-card-title"></h3>' +
-        '<p class="explore-card-problem"><span>Problem</span> <span class="explore-card-problem-text"></span></p>' +
-        '<p class="explore-card-body"></p>' +
+        '<div class="explore-card-text"><p class="explore-card-problem"></p>' +
         '<p class="explore-card-links"></p></div></article>';
 
     marquee.append(track, overlay);
     marquee.classList.add("is-enhanced");
 
     const card = overlay.querySelector(".explore-card");
-    const cardTitle = card.querySelector("h3");
-    const cardBody = card.querySelector(".explore-card-body");
     const cardImg = card.querySelector(".explore-card-img");
     const cardProblem = card.querySelector(".explore-card-problem");
-    const cardProblemText = card.querySelector(".explore-card-problem-text");
     const cardLinks = card.querySelector(".explore-card-links");
 
     /* ---------- Layout ---------- */
@@ -473,10 +468,9 @@
 
     function open(i, tile) {
         const d = data[i];
-        cardTitle.textContent = d.title;
-        cardBody.textContent = d.body;
-        cardProblemText.textContent = d.problem;
-        cardProblem.hidden = !d.problem;
+        // only the problem statement; the tile already showed the name
+        card.setAttribute("aria-label", d.title);
+        cardProblem.textContent = d.problem || d.body;
         cardImg.hidden = !d.image;
         if (d.image) cardImg.src = d.image;
         cardLinks.replaceChildren(...d.links.map(l => {
