@@ -944,3 +944,93 @@ a.partner-chip:focus-visible {
         animation: none !important;
     }
 }
+
+/* ---------- Full-bleed project tiles (fill the page below the header) ---------- */
+
+body.lab-deck-page { --lab-nav-h: 73px; }
+
+.lab-project {
+    padding: var(--lab-nav-h) 0 0;
+    justify-content: stretch;
+}
+
+.lab-project .deck {
+    max-width: none;
+    height: 100%;
+}
+
+.lab-project .deck-viewport,
+.lab-project .deck-slide {
+    border-radius: 0;
+}
+
+.lab-project .deck-slide {
+    border: 0;
+    border-top: 1px solid var(--lab-rule);
+    padding: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 6vw, 6rem) clamp(5rem, 11vh, 6.5rem);
+    transform: none;
+}
+
+/* Controls float inside the tile as one translucent pill */
+.lab-project .deck-controls {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1rem, 3vh, 1.75rem);
+    z-index: 5;
+    gap: .75rem;
+    padding: .35rem;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    transform: translateX(-50%);
+}
+
+.lab-project .deck-arrow {
+    border-color: transparent;
+    background: rgba(255, 255, 255, .07);
+}
+
+.lab-project .deck-arrow:hover:not(:disabled),
+.lab-project .deck-arrow:focus-visible {
+    border-color: rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .14);
+}
+
+/* Translucent buttons inside tiles */
+.lab-project .lab-btn {
+    border-color: rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+.lab-project .lab-btn:hover,
+.lab-project .lab-btn:focus-visible {
+    border-color: rgba(255, 255, 255, .3);
+    background: rgba(255, 255, 255, .12);
+}
+
+.lab-project .lab-btn-primary {
+    border-color: rgba(209, 166, 125, .5);
+    color: var(--lab-ink);
+    background: rgba(209, 166, 125, .16);
+}
+
+.lab-project .lab-btn-primary:hover,
+.lab-project .lab-btn-primary:focus-visible {
+    color: var(--lab-ink);
+    border-color: rgba(209, 166, 125, .75);
+    background: rgba(209, 166, 125, .26);
+}
+
+@media (max-width: 991.98px) {
+    .lab-project .deck-slide { padding: 1.25rem 1.25rem 5rem; }
+}
+
+@media (max-width: 575.98px) {
+    .lab-project { padding-left: 0; padding-right: 0; padding-bottom: 0; }
+    .lab-project .deck-slide { padding: 1.1rem 1rem 4.75rem; }
+    .lab-project .deck-arrow { width: 2.3rem; height: 2.3rem; }
+}
