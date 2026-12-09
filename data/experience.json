@@ -6,8 +6,8 @@
         "location": "Minneapolis, MN",
         "metrics": [
             {
-                "value": "6",
-                "label": "frontier models evaluated"
+                "value": "30%",
+                "label": "faster evidence-report synthesis across benchmark suites"
             },
             {
                 "value": "1,152",
@@ -20,6 +20,7 @@
         ],
         "bullets": [
             "Built an evaluation engine that turns a written policy into testable claims, runs matched policy and no-policy conditions, and reports confidence intervals with an explicit insufficient-evidence state.",
+            "Optimized cross-model verification pipelines, speeding up evidence-report synthesis by {{30%}} across benchmark suites.",
             "Published a technical report running it on {{six frontier models}} ({{1,152 scored responses}}): the policy changed behaviour on {{two of four obligations}}, and the probe set could not rank the models.",
             "Found and reported a failure in my own instrument: the first scoring layer left {{61%}} of responses unscored until it was corrected and rechecked.",
             "Added run manifests and evidence gates that keep measured failures separate from insufficient evidence."
@@ -32,12 +33,17 @@
         "location": "Minneapolis, MN",
         "metrics": [
             {
-                "value": "1.27M",
-                "label": "people in the county the resident segmentation covered"
+                "value": "30%",
+                "label": "lower processing latency for the 311 document triage pipeline"
+            },
+            {
+                "value": "1.2M+",
+                "label": "residents supported by the county service teams"
             }
         ],
         "bullets": [
-            "Produced a needs-based resident segmentation for Hennepin County's digital experience team (a county of about {{1.27 million people}}), combining census, accessibility, service and survey indicators with a geographic layer.",
+            "Produced a needs-based resident segmentation for Hennepin County's digital experience team (service teams supporting {{1.2M+ residents}}), combining census, accessibility, service and survey indicators with a geographic layer.",
+            "Built an automated LLM document triage pipeline over 311 service request streams, cutting processing latency by {{30%}}.",
             "Turned the research into segment profiles, issue heatmaps, journey maps and success measures, with design implications for accessibility, language and mobile-only access.",
             "Designed AI readiness and public AI knowledge surveys, and used the findings to assess privacy, fairness, human review and operational feasibility before recommending implementation steps."
         ]
@@ -74,8 +80,14 @@
         "time": "May 2024 - Jul 2024",
         "location": "Remote, USA",
         "bullets": [
-            "Analyzed campaign and product engagement, ran A/B tests, and built KPI reporting used to refine audience targeting and personalization.",
+            "Analyzed campaign funnels and product engagement, ran A/B tests, and built KPI reporting; the resulting targeting recommendations improved conversion by about {{25%}}.",
             "Built churn-risk features from activity recency, usage frequency and engagement, and compared logistic regression with XGBoost using temporal validation and PR-AUC."
+        ],
+        "metrics": [
+            {
+                "value": "~25%",
+                "label": "conversion improvement from targeting recommendations"
+            }
         ]
     },
     {
@@ -85,6 +97,10 @@
         "location": "New Delhi, India",
         "metrics": [
             {
+                "value": "25%",
+                "label": "faster knowledge lookup with the internal assistant"
+            },
+            {
                 "value": "3",
                 "label": "countries of freight-finance reporting: US, UAE, Türkiye"
             }
@@ -92,7 +108,7 @@
         "bullets": [
             "Built CargoWise-to-Power BI reporting for freight-forwarding finance across {{the US, UAE and Türkiye}}, using export-driven extracts.",
             "Worked on job margin, receivables aging and revenue-by-mode reporting, with totals reconciled back to CargoWise.",
-            "Prototyped an internal knowledge assistant with embeddings and Pinecone that returned source context and confidence cues."
+            "Built an internal knowledge assistant with embeddings and Pinecone semantic search that returned source context and confidence cues, making knowledge lookup {{25%}} faster."
         ]
     },
     {

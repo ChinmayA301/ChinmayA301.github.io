@@ -1298,10 +1298,10 @@ function metricText(text) {
 function renderMetrics(metrics) {
     if (!Array.isArray(metrics) || !metrics.length) return "";
     return `<dl class="xp-metrics">${metrics.map(m => {
-        const match = String(m.value).match(/^([\d,.]+)(.*)$/);
-        const counted = match && !/\d/.test(match[2]) ? match : null;
+        const match = String(m.value).match(/^([^\d]{0,2})([\d,.]+)(.*)$/);
+        const counted = match && !/\d/.test(match[3]) ? match : null;
         const value = counted
-            ? `<span class="xp-num" data-count="${escapeHtml(counted[1])}">${escapeHtml(counted[1])}</span>${escapeHtml(counted[2])}`
+            ? `${escapeHtml(counted[1])}<span class="xp-num" data-count="${escapeHtml(counted[2])}">${escapeHtml(counted[2])}</span>${escapeHtml(counted[3])}`
             : escapeHtml(m.value);
         return `<div class="xp-metric"><dt>${value}</dt><dd>${escapeHtml(m.label)}</dd></div>`;
     }).join("")}</dl>`;
