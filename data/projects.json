@@ -51,8 +51,14 @@
         ],
         "topics": [
             "ai",
-            "research"
-        ]
+            "de"
+        ],
+        "category": "ai",
+        "repo_note": "Private repository",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/previews/semantic-studio.jpg"
+        }
     },
     {
         "title": "StepLens — Camera-Guided Task Assistance",
@@ -75,11 +81,10 @@
         ],
         "topics": [
             "ai",
-            "research"
+            "fun"
         ],
         "featured": false,
         "category": "ai",
-        "topics": ["ai", "fun"],
         "shot": {
             "from": "image",
             "src": "/assets/lab/steplens-remote-battery-demo.jpg"
@@ -141,11 +146,10 @@
         ],
         "topics": [
             "ai",
-            "bi"
+            "de"
         ],
         "featured": false,
         "category": "ai",
-        "topics": ["ai", "de"],
         "shot": {
             "from": "blog",
             "src": "/assets/projects/previews/blog-locstack.jpg",
@@ -203,12 +207,10 @@
             }
         ],
         "topics": [
-            "ai",
-            "bi"
+            "fun"
         ],
         "featured": false,
         "category": "fun",
-        "topics": ["fun"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/known-india.jpg"
@@ -273,9 +275,9 @@
         ],
         "summary": "USGS → DuckDB → validation → calibrated scoring, with a live observatory for report quality and pipeline execution.",
         "topics": [
-            "dashboards",
-            "pipelines",
-            "research"
+            "de",
+            "ml",
+            "dashboards"
         ],
         "featured": true,
         "featured_order": 1,
@@ -285,7 +287,6 @@
             "caption": "Live observatory · screenshot from Nov 12, 2026"
         },
         "category": "de",
-        "topics": ["de", "ml", "dashboards"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/seismic-observatory.png"
@@ -319,12 +320,11 @@
         ],
         "summary": "Audit signal quality and model behavior under photon-limited imaging.",
         "topics": [
-            "ai",
-            "research"
+            "ds",
+            "ml"
         ],
         "featured": false,
         "category": "ds",
-        "topics": ["ds", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-photon.jpg"
@@ -358,11 +358,11 @@
         ],
         "summary": "Compare model behavior across benchmark regimes.",
         "topics": [
-            "research"
+            "ml",
+            "eval"
         ],
         "featured": false,
         "category": "ml",
-        "topics": ["ml", "eval"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-trust-lab.jpg"
@@ -391,12 +391,12 @@
         ],
         "summary": "Explore education and enforcement claims through reproducible public-data audits.",
         "topics": [
-            "research",
-            "bi"
+            "dashboards",
+            "civic",
+            "ds"
         ],
         "featured": false,
         "category": "dashboards",
-        "topics": ["dashboards", "civic", "ds"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/successful-india.jpg"
@@ -424,9 +424,7 @@
         ],
         "summary": "Edit an operations graph and replay decisions against synthetic shipment history.",
         "topics": [
-            "ai",
-            "research",
-            "bi"
+            "ai"
         ],
         "featured": false,
         "link": "https://github.com/ChinmayA301/viz-dev",
@@ -441,7 +439,6 @@
             }
         ],
         "category": "ai",
-        "topics": ["ai"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-viz-dev.jpg",
@@ -475,11 +472,9 @@
             }
         ],
         "topics": [
-            "ai",
-            "research"
+            "ai"
         ],
         "category": "ai",
-        "topics": ["ai"],
         "shot": {
             "from": "blog",
             "src": "/assets/projects/previews/blog-agent-workflows.jpg"
@@ -513,12 +508,10 @@
         ],
         "topics": [
             "ai",
-            "research",
-            "bi"
+            "de"
         ],
         "featured": false,
         "category": "ai",
-        "topics": ["ai", "de"],
         "shot": {
             "from": "blog",
             "src": "/assets/projects/previews/blog-agent-workflows.jpg"
@@ -555,12 +548,11 @@
             }
         ],
         "topics": [
-            "ai",
-            "research"
+            "eval",
+            "ai"
         ],
         "featured": false,
         "category": "eval",
-        "topics": ["eval", "ai"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/aegis-conformance-replay.png"
@@ -609,12 +601,11 @@
             }
         ],
         "topics": [
-            "ai",
-            "research"
+            "eval",
+            "ai"
         ],
         "featured": false,
         "category": "eval",
-        "topics": ["eval", "ai"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/aegis.jpg"
@@ -655,10 +646,9 @@
         "summary": "Compare retrieval and model responses in a governance-focused RAG workspace.",
         "topics": [
             "ai",
-            "research"
+            "eval"
         ],
         "category": "ai",
-        "topics": ["ai", "eval"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-polyrag.jpg",
@@ -692,12 +682,12 @@
             }
         ],
         "topics": [
-            "sports"
+            "sports",
+            "ai"
         ],
         "featured": false,
         "group": "skm",
         "category": "sports",
-        "topics": ["sports", "ai"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/transfersignal.jpg"
@@ -832,11 +822,11 @@
             }
         ],
         "topics": [
-            "sports"
+            "sports",
+            "dashboards"
         ],
         "featured": false,
         "category": "sports",
-        "topics": ["sports", "dashboards"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-ipl.jpg"
@@ -862,12 +852,10 @@
             "Workflow Automation"
         ],
         "topics": [
-            "ai",
-            "bi"
+            "ai"
         ],
         "featured": false,
         "category": "ai",
-        "topics": ["ai"],
         "shot": {
             "from": "repo",
             "repo": "ChinmayA301/job-agents",
@@ -927,11 +915,10 @@
         ],
         "topics": [
             "ai",
-            "bi"
+            "finance"
         ],
         "featured": false,
         "category": "ai",
-        "topics": ["ai", "finance"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/decision-intelligence.jpg"
@@ -974,9 +961,8 @@
         "summary": "Five Looker Studio views turn marketplace orders into supplier, delivery, and product decisions.",
         "topics": [
             "dashboards",
-            "pipelines",
-            "research",
-            "bi"
+            "de",
+            "finance"
         ],
         "preview": {
             "src": "/assets/projects/operations-overview.png",
@@ -984,7 +970,6 @@
             "caption": "Looker Studio · executive overview"
         },
         "category": "dashboards",
-        "topics": ["dashboards", "de", "finance"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/operations-overview.png",
@@ -1022,10 +1007,11 @@
         ],
         "summary": "Compare risk predictions across calibration, fairness, and geography.",
         "topics": [
-            "research"
+            "health",
+            "ml",
+            "eval"
         ],
         "category": "health",
-        "topics": ["health", "ml", "eval"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-readmission.jpg"
@@ -1062,11 +1048,10 @@
         ],
         "summary": "Human feature engineering versus AutoML and agentic baselines.",
         "topics": [
-            "pipelines",
-            "research"
+            "ml",
+            "ds"
         ],
         "category": "ml",
-        "topics": ["ml", "ds"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-tabular.jpg"
@@ -1110,11 +1095,12 @@
         ],
         "summary": "Explore football event data, team styles, and tactical comparisons.",
         "topics": [
-            "sports"
+            "sports",
+            "ds",
+            "ml"
         ],
         "group": "skm",
         "category": "sports",
-        "topics": ["sports", "ds", "ml"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/skm-player-profile.jpg"
@@ -1148,11 +1134,12 @@
         ],
         "summary": "Does neighborhood deprivation improve future diabetes-risk predictions?",
         "topics": [
-            "research"
+            "health",
+            "ml",
+            "geo"
         ],
         "featured": false,
         "category": "health",
-        "topics": ["health", "ml", "geo"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-diabetes.jpg"
@@ -1190,13 +1177,12 @@
         ],
         "summary": "A county AI decision framework connecting workflow baselines, evaluation, and resident equity.",
         "topics": [
-            "research",
-            "bi",
-            "civic"
+            "civic",
+            "eval",
+            "ml"
         ],
         "featured": false,
         "category": "civic",
-        "topics": ["civic", "eval", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-public-sector.jpg"
@@ -1234,11 +1220,10 @@
         "summary": "Extract financial ratios, risk flags, and source-backed answers from noisy PDFs.",
         "topics": [
             "ai",
-            "bi"
+            "finance"
         ],
         "featured": false,
         "category": "ai",
-        "topics": ["ai", "finance"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/finbizinfo.jpg"
@@ -1264,7 +1249,8 @@
         ],
         "summary": "Power BI views for job margins, receivables, DSO, and source-report reconciliation.",
         "topics": [
-            "bi"
+            "dashboards",
+            "finance"
         ],
         "featured": false,
         "link": "/experience/#freight-finance",
@@ -1280,7 +1266,6 @@
             "caption": "Dashboard mock · illustrative data"
         },
         "category": "dashboards",
-        "topics": ["dashboards", "finance"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/freight-mock.svg"
@@ -1317,12 +1302,10 @@
         ],
         "summary": "Public job-posting analysis of how the data-science skill bundle is changing.",
         "topics": [
-            "research",
-            "bi"
+            "ds"
         ],
         "featured": false,
         "category": "ds",
-        "topics": ["ds"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-career-audit.jpg"
@@ -1359,12 +1342,11 @@
         ],
         "summary": "Graph and anomaly signals for assessing open-source credibility.",
         "topics": [
-            "ai",
-            "bi"
+            "security",
+            "ds"
         ],
         "featured": false,
         "category": "security",
-        "topics": ["security", "ds"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-signalgraph.jpg"
@@ -1405,12 +1387,10 @@
         ],
         "summary": "Sign, verify, and display provenance for digital artifacts.",
         "topics": [
-            "ai",
-            "research"
+            "security"
         ],
         "featured": false,
         "category": "security",
-        "topics": ["security"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/wax-seal.jpg"
@@ -1430,22 +1410,24 @@
             "Game Simulation",
             "Sports Analytics"
         ],
-        "link": "https://group-of-death.vercel.app/",
+        "link": "https://group-of-death-phi.vercel.app",
         "links": [
             {
                 "label": "Live Demo",
-                "url": "https://group-of-death.vercel.app/"
-            },
-            {
-                "label": "GitHub",
-                "url": "https://github.com/ChinmayA301/group-of-death"
+                "url": "https://group-of-death-phi.vercel.app"
             }
         ],
         "topics": [
+            "fun",
             "sports"
         ],
         "featured": false,
-        "hidden": "site down, repo private"
+        "category": "fun",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/group-of-death.jpg",
+            "url": "https://group-of-death-phi.vercel.app"
+        }
     },
     {
         "title": "Geo Visualizer for the Indian Subcontinent",
@@ -1476,13 +1458,11 @@
             }
         ],
         "topics": [
-            "research",
-            "bi",
-            "civic"
+            "fun",
+            "geo"
         ],
         "featured": false,
         "category": "fun",
-        "topics": ["fun", "geo"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/geo-visualizer.jpg"
@@ -1516,11 +1496,10 @@
             }
         ],
         "topics": [
-            "bi"
+            "fun"
         ],
         "featured": false,
         "category": "fun",
-        "topics": ["fun"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/severance.jpg"
@@ -1536,9 +1515,9 @@
             "Spatial analytics"
         ],
         "topics": [
-            "pipelines",
             "civic",
-            "research"
+            "geo",
+            "ds"
         ],
         "paths": [
             "analytics"
@@ -1558,7 +1537,6 @@
             "caption": "Public-data workflow · notebook + Python CLI"
         },
         "category": "civic",
-        "topics": ["civic", "geo", "ds"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/311-workflow.svg"
@@ -1574,9 +1552,8 @@
             "RVL-CDIP"
         ],
         "topics": [
-            "pipelines",
-            "ai",
-            "research"
+            "ml",
+            "civic"
         ],
         "paths": [
             "applied-ai",
@@ -1597,7 +1574,6 @@
             "caption": "Benchmark workflow · notebook + Python CLI"
         },
         "category": "ml",
-        "topics": ["ml", "civic"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/document-workflow.svg"
@@ -1614,7 +1590,7 @@
         ],
         "topics": [
             "civic",
-            "bi"
+            "ds"
         ],
         "paths": [
             "analytics",
@@ -1634,7 +1610,6 @@
             "caption": "Dashboard mock · illustrative data"
         },
         "category": "civic",
-        "topics": ["civic", "ds"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/county-mock.svg"
@@ -1651,7 +1626,7 @@
         ],
         "topics": [
             "ai",
-            "bi"
+            "finance"
         ],
         "paths": [
             "applied-ai",
@@ -1672,7 +1647,6 @@
             "caption": "Dashboard mock · illustrative data"
         },
         "category": "ai",
-        "topics": ["ai", "finance"],
         "shot": {
             "from": "image",
             "src": "/assets/projects/luthra-mock.svg"
@@ -1687,8 +1661,8 @@
             "Machine learning"
         ],
         "topics": [
-            "research",
-            "coursework"
+            "coursework",
+            "ml"
         ],
         "paths": [
             "data-science"
@@ -1704,7 +1678,6 @@
         "status": "Coursework",
         "featured": false,
         "category": "coursework",
-        "topics": ["coursework", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-ml-fundamentals.jpg"
@@ -1720,8 +1693,8 @@
             "Streamlit"
         ],
         "topics": [
-            "research",
-            "coursework"
+            "coursework",
+            "ml"
         ],
         "paths": [
             "data-science"
@@ -1742,7 +1715,6 @@
             "caption": "Related research · optimization experiments"
         },
         "category": "coursework",
-        "topics": ["coursework", "ml"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-sequential.jpg"
@@ -1758,9 +1730,8 @@
             "CSV/PDF"
         ],
         "topics": [
-            "pipelines",
-            "bi",
-            "coursework"
+            "de",
+            "finance"
         ],
         "paths": [
             "analytics"
@@ -1776,7 +1747,6 @@
         "status": "Applied pipeline",
         "featured": false,
         "category": "de",
-        "topics": ["de", "finance"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-cre-pipeline.jpg"
@@ -1807,7 +1777,6 @@
         "status": "Coursework",
         "featured": false,
         "category": "coursework",
-        "topics": ["coursework"],
         "shot": {
             "from": "github",
             "src": "/assets/projects/previews/gh-rube-goldberg.jpg"
@@ -1824,9 +1793,9 @@
         ],
         "topics": [
             "dashboards",
-            "pipelines",
-            "civic",
-            "research"
+            "de",
+            "geo",
+            "civic"
         ],
         "tags": [
             "GTFS Realtime",
@@ -1854,7 +1823,6 @@
         },
         "featured_order": 2,
         "category": "dashboards",
-        "topics": ["dashboards", "de", "geo", "civic"],
         "shot": {
             "from": "live",
             "src": "/assets/projects/transit-observatory.png"
@@ -1875,7 +1843,6 @@
             "ai"
         ],
         "category": "ai",
-        "topics": ["ai"],
         "link": "https://brainvomit.blog/context-passport/",
         "links": [
             {
@@ -1888,5 +1855,38 @@
             "src": "/assets/projects/previews/blog-context-passport.jpg"
         },
         "featured": false
+    },
+    {
+        "title": "Manufactured Virality — Attacker vs Detector Study",
+        "description": "Simulated study of manufactured virality on GitHub-style star networks: an attacker optimises fake promotion while a detector tries to flag it, with results reported on public interaction data.",
+        "stack": "Python, network simulation, Bayesian optimization, anomaly detection",
+        "status": "Public repository and write-up",
+        "link": "https://github.com/ChinmayA301/manufactured-virality",
+        "links": [
+            {
+                "label": "GitHub",
+                "url": "https://github.com/ChinmayA301/manufactured-virality"
+            },
+            {
+                "label": "Write-up",
+                "url": "https://brainvomit.blog/manufactured-virality/"
+            }
+        ],
+        "tags": [
+            "Network Science",
+            "Bayesian Optimization",
+            "Trust & Safety"
+        ],
+        "category": "ds",
+        "topics": [
+            "ds",
+            "security",
+            "ml"
+        ],
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/previews/manufactured-virality.jpg",
+            "url": "https://github.com/ChinmayA301/manufactured-virality"
+        }
     }
 ]
