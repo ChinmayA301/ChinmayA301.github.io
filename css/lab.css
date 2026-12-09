@@ -1034,3 +1034,17 @@ body.lab-deck-page { --lab-nav-h: 73px; }
     .lab-project .deck-slide { padding: 1.1rem 1rem 4.75rem; }
     .lab-project .deck-arrow { width: 2.3rem; height: 2.3rem; }
 }
+
+/* Dots only: no arrow buttons, no pill behind the controls */
+.lab-project .deck-controls {
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.lab-project .deck-arrow { display: none; }
+
+.lab-project .deck-dot { width: .55rem; height: .55rem; }
+.lab-project .deck-dot[aria-selected="true"] { width: 1.6rem; }
