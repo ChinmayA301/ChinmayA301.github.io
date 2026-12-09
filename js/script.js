@@ -171,21 +171,25 @@ let consultStatusTimer = null;
 
 function setConsultModalState(isOpen) {
     if (!consultativeAiModal) return;
-    consultativeAiModal.classList.toggle("hidden", !isOpen);
-    consultativeAiModal.classList.toggle("flex", isOpen);
+    consultativeAiModal.classList.toggle("is-open", isOpen);
     consultativeAiModal.setAttribute("aria-hidden", String(!isOpen));
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    openConsultativeAi?.setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("cai-locked", isOpen);
+    if (isOpen) {
+        window.setTimeout(() => document.getElementById("consultVisitorName")?.focus({ preventScroll: true }), 320);
+    } else if (consultativeAiModal.contains(document.activeElement)) {
+        openConsultativeAi?.focus();
+    }
 }
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && consultativeAiModal?.classList.contains("is-open")) setConsultModalState(false);
+});
 
 function appendConsultStatus(message, tone = "neutral") {
     if (!consultStatusLog) return;
-    const palette = {
-        neutral: "text-slate-300 border-white/8 bg-white/[0.03]",
-        success: "text-emerald-200 border-emerald-400/20 bg-emerald-400/10",
-        error: "text-rose-200 border-rose-400/20 bg-rose-400/10"
-    };
     const row = document.createElement("div");
-    row.className = `mb-2 rounded-2xl border px-3 py-2 ${palette[tone] || palette.neutral}`;
+    row.className = `cai-step is-${tone}`;
     row.textContent = message;
     consultStatusLog.appendChild(row);
     consultStatusLog.scrollTop = consultStatusLog.scrollHeight;
@@ -196,7 +200,7 @@ function resetConsultationUi() {
         consultStatusLog.innerHTML = "";
     }
     if (consultationResult) {
-        consultationResult.innerHTML = `<p class="m-0 text-slate-400">Your personalized pitch and matched portfolio evidence will appear here.</p>`;
+        consultationResult.innerHTML = `<p class="cai-placeholder">Your pitch and the matched portfolio evidence appear here.</p>`;
     }
 }
 
@@ -235,24 +239,20 @@ function renderConsultationResult(payload) {
     if (!consultationResult) return;
     const matches = (payload.portfolio_matches || []).slice(0, 5);
     consultationResult.innerHTML = `
-        <div class="space-y-4">
-            <div class="rounded-[20px] border border-sky-300/15 bg-sky-300/10 p-4">
-                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-sky-100">Pitch</p>
-                <p class="m-0 text-sm leading-7 text-slate-100">${escapeHtml(payload.pitch || "No pitch returned.")}</p>
-            </div>
-            <div>
-                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">Priority-Matched Evidence</p>
-                <div class="space-y-2">
-                    ${matches.map(match => `
-                        <a class="block rounded-[18px] border border-white/10 bg-white/[0.04] p-3 text-slate-200 no-underline transition hover:bg-white/[0.08]" href="${escapeHtml(match.url || "/")}" target="_blank" rel="noopener">
-                            <p class="mb-1 text-[11px] uppercase tracking-[0.2em] text-slate-400">${escapeHtml(match.source || "portfolio")}</p>
-                            <p class="mb-1 text-sm font-semibold text-white">${escapeHtml(match.title || "Portfolio Match")}</p>
-                            <p class="mb-1 text-sm text-slate-300">${escapeHtml(match.summary || "")}</p>
-                            <p class="m-0 text-xs text-sky-100/80">${escapeHtml(match.match_reason || "Selected for its relevance to the identified priorities.")}</p>
-                        </a>
-                    `).join("") || `<p class="m-0 text-slate-400">No supporting matches returned.</p>`}
-                </div>
-            </div>
+        <div class="cai-pitch">
+            <h4>Pitch</h4>
+            <p>${escapeHtml(payload.pitch || "No pitch returned.")}</p>
+        </div>
+        <h4 class="cai-matches-title">Matched evidence</h4>
+        <div class="cai-matches">
+            ${matches.map(match => `
+                <a class="cai-match" href="${escapeHtml(match.url || "/")}" target="_blank" rel="noopener">
+                    <small>${escapeHtml(match.source || "portfolio")}</small>
+                    <strong>${escapeHtml(match.title || "Portfolio match")}</strong>
+                    <span>${escapeHtml(match.summary || "")}</span>
+                    <em>${escapeHtml(match.match_reason || "Selected for its relevance to the identified priorities.")}</em>
+                </a>
+            `).join("") || `<p class="cai-placeholder">No supporting matches returned.</p>`}
         </div>
     `;
 }
@@ -302,7 +302,7 @@ async function handleConsultativeAiSubmit(event) {
             : (error.message || "The consultation request failed.");
         appendConsultStatus(message, "error");
         if (consultationResult) {
-            consultationResult.innerHTML = `<p class="m-0 text-rose-200">${message}</p>`;
+            consultationResult.innerHTML = `<p class="cai-error">${message}</p>`;
         }
     } finally {
         if (timeoutId) {

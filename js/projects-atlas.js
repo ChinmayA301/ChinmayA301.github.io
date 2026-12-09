@@ -177,8 +177,7 @@
 
         const usedTopics = TOPICS.filter(t => projects.some(p => p.topics.includes(t.key)));
         const total = projects.reduce((n, p) => n + (p.isGroup ? p.members.length : 1), 0);
-        document.querySelector("[data-stat-projects]").textContent = total;
-        document.querySelector("[data-stat-topics]").textContent = String(usedTopics.length).padStart(2, "0");
+
 
         // neighbour links: 3 nearest per project
         const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * .67);
@@ -244,7 +243,7 @@
             const li = el("li");
             const b = el("button", `atlas-row t-${p.topic}`);
             b.type = "button";
-            b.innerHTML = `<span class="atlas-num">${num(p.index)}</span><i class="atlas-dot"></i>`;
+            b.innerHTML = `<i class="atlas-dot"></i>`;
             const text = el("span", "atlas-row-text");
             text.append(el("strong", null, p.name), el("span", null, p.isGroup ? `Group · ${p.members.map(m => m.name).join(", ")}` : topicOf(p.topic).label));
             b.appendChild(text);
@@ -284,7 +283,7 @@
             listEmpty.hidden = match.size > 0;
             filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.topic || null) === state.filter)));
             root.querySelector("[data-count]").innerHTML = `<b>${visible.length} of ${projects.length}</b> projects shown`;
-            root.querySelector("[data-badge]").textContent = String(visible.length).padStart(2, "0");
+            root.querySelector("[data-badge]").textContent = String(visible.length);
             draw();
             const next = new URL(location.href);
             if (state.filter) next.searchParams.set("topic", state.filter); else next.searchParams.delete("topic");
