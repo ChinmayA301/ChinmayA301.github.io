@@ -26,7 +26,8 @@
         "topics": [
             "ai"
         ],
-        "featured": false
+        "featured": false,
+        "hidden": "repo returns 404"
     },
     {
         "title": "Semantic Studio — Executable Workflow Workspace",
@@ -76,7 +77,18 @@
             "ai",
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "image",
+            "src": "/assets/lab/steplens-remote-battery-demo.jpg"
+        },
+        "links": [
+            {
+                "label": "Lab deck",
+                "url": "/ideas/#steplens"
+            }
+        ]
     },
     {
         "title": "Intermission — Video Attention Switch",
@@ -130,7 +142,13 @@
             "ai",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "blog",
+            "src": "/assets/projects/previews/blog-locstack.jpg",
+            "url": "https://brainvomit.blog/ai-localisation-for-media/"
+        }
     },
     {
         "title": "Text to Visual Breakdown",
@@ -176,13 +194,22 @@
             {
                 "label": "Live Prototype",
                 "url": "https://known-india-discovery.chinmayarora2001.chatgpt.site"
+            },
+            {
+                "label": "Lab deck",
+                "url": "/ideas/#known-india"
             }
         ],
         "topics": [
             "ai",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "fun",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/known-india.jpg"
+        }
     },
     {
         "title": "THE COMPANY — Immersive Fashion Exhibition",
@@ -253,6 +280,11 @@
             "src": "/assets/projects/seismic-observatory.png",
             "alt": "Live seismic observatory showing revision-pinned error and interval coverage charts",
             "caption": "Live observatory · screenshot from Nov 12, 2026"
+        },
+        "category": "dashboards",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/seismic-observatory.png"
         }
     },
     {
@@ -286,7 +318,12 @@
             "ai",
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-photon.jpg"
+        }
     },
     {
         "title": "Algorithmic Trust Lab — Regime Benchmarking",
@@ -318,7 +355,12 @@
         "topics": [
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-trust-lab.jpg"
+        }
     },
     {
         "title": "Successful India — Companion Data Lab",
@@ -346,7 +388,12 @@
             "research",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "analytics",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/successful-india.jpg"
+        }
     },
     {
         "title": "Visual Operations OS — Workflow Simulation",
@@ -385,7 +432,13 @@
                 "label": "Live demo",
                 "url": "https://visual-ops-os.fly.dev"
             }
-        ]
+        ],
+        "category": "ai",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-viz-dev.jpg",
+            "url": "https://github.com/ChinmayA301/viz-dev"
+        }
     },
     {
         "title": "Venture Command — Agent Workflow Workstation",
@@ -416,7 +469,12 @@
         "topics": [
             "ai",
             "research"
-        ]
+        ],
+        "category": "ai",
+        "shot": {
+            "from": "blog",
+            "src": "/assets/projects/previews/blog-agent-workflows.jpg"
+        }
     },
     {
         "title": "ContentOS — Evidence and Editorial Workflows",
@@ -449,7 +507,12 @@
             "research",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "blog",
+            "src": "/assets/projects/previews/blog-agent-workflows.jpg"
+        }
     },
     {
         "title": "Aegis Conformance — AI Evaluation and Evidence Engine",
@@ -485,7 +548,12 @@
             "ai",
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/aegis-conformance-replay.png"
+        }
     },
     {
         "title": "Aegis AI Governance & Readiness Platform",
@@ -533,7 +601,12 @@
             "ai",
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/aegis.jpg"
+        }
     },
     {
         "title": "PolyRAG: Multi-Model Governance RAG",
@@ -571,7 +644,13 @@
         "topics": [
             "ai",
             "research"
-        ]
+        ],
+        "category": "ai",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-polyrag.jpg",
+            "url": "https://github.com/ChinmayA301/PolyRAG"
+        }
     },
     {
         "title": "TransferSignal",
@@ -603,7 +682,12 @@
             "sports"
         ],
         "featured": false,
-        "group": "skm"
+        "group": "skm",
+        "category": "sports",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/transfersignal.jpg"
+        }
     },
     {
         "title": "Stock Analyzer",
@@ -635,7 +719,8 @@
             "research",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "hidden": "site does not load"
     },
     {
         "title": "Multi-Agent AI-Native ERP for Compliance Mapping",
@@ -735,10 +820,15 @@
         "topics": [
             "sports"
         ],
-        "featured": false
+        "featured": false,
+        "category": "sports",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-ipl.jpg"
+        }
     },
     {
-        "title": "Opportunity Research & Outreach Agent",
+        "title": "Job Agents — Application Prep and Contact Research",
         "description": "AI-assisted workflows for job discovery, contact research, venture mapping, application preparation, outreach drafting, and prospect research. Related venture-ops tooling provides daily briefings, project tracking, and draft-and-approve communications.",
         "role": "AI Automation Consultant / Product Builder",
         "result": "Organized opportunity research and communications into reviewable stages. Application preparation and outreach drafts are distinguished from verified submission or sending; adoption and productivity improvements have not been measured.",
@@ -760,7 +850,14 @@
             "ai",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "repo",
+            "repo": "ChinmayA301/job-agents",
+            "desc": "Personal job-search agents: application prep and form filling, plus a verified contact finder. Nothing is sent without a person clicking Submit."
+        },
+        "repo_note": "Private repository"
     },
     {
         "title": "AI Governance Setup for Regulated Teams",
@@ -816,7 +913,12 @@
             "ai",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/decision-intelligence.jpg"
+        }
     },
     {
         "title": "Operations Control Tower",
@@ -863,6 +965,12 @@
             "src": "/assets/projects/operations-overview.png",
             "alt": "Executive Overview page of the Supply Chain Control Tower Looker Studio report",
             "caption": "Looker Studio · executive overview"
+        },
+        "category": "dashboards",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/operations-overview.png",
+            "url": "https://datastudio.google.com/reporting/b0b5e8fa-2c0c-4d5a-be35-3e319b6cb28e"
         }
     },
     {
@@ -897,7 +1005,12 @@
         "summary": "Compare risk predictions across calibration, fairness, and geography.",
         "topics": [
             "research"
-        ]
+        ],
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-readmission.jpg"
+        }
     },
     {
         "title": "Tabular ML Benchmark: Human FE vs AutoML",
@@ -932,7 +1045,12 @@
         "topics": [
             "pipelines",
             "research"
-        ]
+        ],
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-tabular.jpg"
+        }
     },
     {
         "title": "SKM Football Analytics",
@@ -974,7 +1092,12 @@
         "topics": [
             "sports"
         ],
-        "group": "skm"
+        "group": "skm",
+        "category": "sports",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/skm-player-profile.jpg"
+        }
     },
     {
         "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
@@ -1006,7 +1129,12 @@
         "topics": [
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-diabetes.jpg"
+        }
     },
     {
         "title": "Public-Sector AI Readiness & Efficiency Evaluation",
@@ -1044,7 +1172,12 @@
             "bi",
             "civic"
         ],
-        "featured": false
+        "featured": false,
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-public-sector.jpg"
+        }
     },
     {
         "title": "Financial Document Intelligence (FinBizInfo)",
@@ -1080,7 +1213,12 @@
             "ai",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/finbizinfo.jpg"
+        }
     },
     {
         "title": "Freight Forwarding Finance BI",
@@ -1116,6 +1254,11 @@
             "src": "/assets/projects/freight-mock.svg",
             "alt": "Illustrative freight finance dashboard",
             "caption": "Dashboard mock · illustrative data"
+        },
+        "category": "analytics",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/freight-mock.svg"
         }
     },
     {
@@ -1152,7 +1295,12 @@
             "research",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "research",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-career-audit.jpg"
+        }
     },
     {
         "title": "SignalGraph",
@@ -1188,7 +1336,12 @@
             "ai",
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "security",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-signalgraph.jpg"
+        }
     },
     {
         "title": "Wax Seal Trust Provenance",
@@ -1228,7 +1381,12 @@
             "ai",
             "research"
         ],
-        "featured": false
+        "featured": false,
+        "category": "security",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/wax-seal.jpg"
+        }
     },
     {
         "title": "Group of Death",
@@ -1258,7 +1416,8 @@
         "topics": [
             "sports"
         ],
-        "featured": false
+        "featured": false,
+        "hidden": "site down, repo private"
     },
     {
         "title": "Geo Visualizer for the Indian Subcontinent",
@@ -1293,7 +1452,12 @@
             "bi",
             "civic"
         ],
-        "featured": false
+        "featured": false,
+        "category": "fun",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/geo-visualizer.jpg"
+        }
     },
     {
         "title": "Severance-Style Segmentation Interface",
@@ -1325,7 +1489,12 @@
         "topics": [
             "bi"
         ],
-        "featured": false
+        "featured": false,
+        "category": "fun",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/severance.jpg"
+        }
     },
     {
         "title": "Minneapolis 311 — Service Demand Segmentation",
@@ -1359,6 +1528,11 @@
             "src": "/assets/projects/311-workflow.svg",
             "alt": "Public requests to spatial grid, k-means clustering, and segment profiles",
             "caption": "Public-data workflow · notebook + Python CLI"
+        },
+        "category": "analytics",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/311-workflow.svg"
         }
     },
     {
@@ -1394,6 +1568,11 @@
             "src": "/assets/projects/document-workflow.svg",
             "alt": "RVL-CDIP through ResNet18 classification to exported metrics",
             "caption": "Benchmark workflow · notebook + Python CLI"
+        },
+        "category": "research",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/document-workflow.svg"
         }
     },
     {
@@ -1427,7 +1606,12 @@
             "caption": "Dashboard mock · illustrative data"
         },
         "featured": true,
-        "featured_order": 4
+        "featured_order": 4,
+        "category": "analytics",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/county-mock.svg"
+        }
     },
     {
         "title": "Luthra — Internal Search & Reporting",
@@ -1461,6 +1645,11 @@
             "src": "/assets/projects/luthra-mock.svg",
             "alt": "Illustrative internal search and reporting dashboard",
             "caption": "Dashboard mock · illustrative data"
+        },
+        "category": "ai",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/luthra-mock.svg"
         }
     },
     {
@@ -1487,7 +1676,12 @@
         ],
         "source": "Graduate coursework",
         "status": "Coursework",
-        "featured": false
+        "featured": false,
+        "category": "coursework",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-ml-fundamentals.jpg"
+        }
     },
     {
         "title": "Sequential Decisions — Optimization & Graph Experiments",
@@ -1519,6 +1713,11 @@
             "src": "/assets/blog/bo_vs_random_best_so_far_ci.png",
             "alt": "Bayesian optimization comparison research figure",
             "caption": "Related research · optimization experiments"
+        },
+        "category": "coursework",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-sequential.jpg"
         }
     },
     {
@@ -1547,7 +1746,12 @@
         ],
         "source": "Graduate project archive",
         "status": "Applied pipeline",
-        "featured": false
+        "featured": false,
+        "category": "analytics",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-cre-pipeline.jpg"
+        }
     },
     {
         "title": "Rube Goldberg Machine — Data Structures",
@@ -1572,7 +1776,12 @@
         ],
         "source": "Undergraduate coursework",
         "status": "Coursework",
-        "featured": false
+        "featured": false,
+        "category": "coursework",
+        "shot": {
+            "from": "github",
+            "src": "/assets/projects/previews/gh-rube-goldberg.jpg"
+        }
     },
     {
         "title": "Twin Cities Transit Reliability Lab",
@@ -1613,6 +1822,39 @@
             "alt": "Live transit lab showing real delay estimate history and timestamped vehicle positions",
             "caption": "Real feed snapshot · Nov 12, 2026"
         },
-        "featured_order": 2
+        "featured_order": 2,
+        "category": "dashboards",
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/transit-observatory.png"
+        }
+    },
+    {
+        "title": "Context Passport — Portable AI Memory",
+        "description": "A user-owned layer for carrying project state across ChatGPT, Gemini, Claude and other tools, with provenance, diffs, privacy scopes and token-budgeted context packs.",
+        "summary": "User-owned project memory that moves between AI assistants, with provenance, diffs and privacy scopes.",
+        "status": "Personal tool and concept note",
+        "tags": [
+            "AI Memory",
+            "Context Engineering",
+            "Agents",
+            "Knowledge Management"
+        ],
+        "topics": [
+            "ai"
+        ],
+        "category": "ai",
+        "link": "https://brainvomit.blog/context-passport/",
+        "links": [
+            {
+                "label": "Blog",
+                "url": "https://brainvomit.blog/context-passport/"
+            }
+        ],
+        "shot": {
+            "from": "blog",
+            "src": "/assets/projects/previews/blog-context-passport.jpg"
+        },
+        "featured": false
     }
 ]
