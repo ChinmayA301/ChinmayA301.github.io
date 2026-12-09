@@ -1522,8 +1522,6 @@
         ],
         "status": "Exploratory analysis",
         "source": "Graduate project archive",
-        "featured": true,
-        "featured_order": 5,
         "preview": {
             "src": "/assets/projects/311-workflow.svg",
             "alt": "Public requests to spatial grid, k-means clustering, and segment profiles",
@@ -1562,8 +1560,6 @@
         ],
         "status": "Public-data benchmark",
         "source": "Graduate project archive",
-        "featured": true,
-        "featured_order": 6,
         "preview": {
             "src": "/assets/projects/document-workflow.svg",
             "alt": "RVL-CDIP through ResNet18 classification to exported metrics",
@@ -1605,8 +1601,6 @@
             "alt": "Illustrative county service access dashboard",
             "caption": "Dashboard mock · illustrative data"
         },
-        "featured": true,
-        "featured_order": 4,
         "category": "analytics",
         "shot": {
             "from": "image",
@@ -1639,8 +1633,6 @@
         ],
         "status": "Internal work",
         "privacy": "Internal work; client data and dashboards are not public.",
-        "featured": true,
-        "featured_order": 7,
         "preview": {
             "src": "/assets/projects/luthra-mock.svg",
             "alt": "Illustrative internal search and reporting dashboard",

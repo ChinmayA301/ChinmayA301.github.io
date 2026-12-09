@@ -7059,6 +7059,22 @@ html[data-theme="light"] .giscus-frame {
     transition: opacity 650ms cubic-bezier(.16, 1, .3, 1), filter 650ms cubic-bezier(.16, 1, .3, 1);
 }
 
+.live-project-shot {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    opacity: 0.8;
+    filter: saturate(0.72) contrast(1.04);
+    transition: opacity 650ms cubic-bezier(.16, 1, .3, 1), filter 650ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.live-project-card:hover .live-project-shot,
+.live-project-card:focus-within .live-project-shot { opacity: 0.94; filter: saturate(0.95) contrast(1.02); }
+
 .live-project-preview-shade {
     position: absolute;
     z-index: 3;

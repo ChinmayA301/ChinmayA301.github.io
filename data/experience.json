@@ -1,13 +1,45 @@
 [
     {
-        "title": "Graduate Research Assistant — Digital Experience",
-        "org": "University of Minnesota CURA / Hennepin County Partnership",
+        "title": "Independent AI Evaluation Research",
+        "org": "Aegis AI",
+        "time": "Mar 2026 - Present",
+        "location": "Minneapolis, MN",
+        "metrics": [
+            {
+                "value": "6",
+                "label": "frontier models evaluated"
+            },
+            {
+                "value": "1,152",
+                "label": "scored responses in the published report"
+            },
+            {
+                "value": "2 of 4",
+                "label": "policy obligations where the policy changed behaviour"
+            }
+        ],
+        "bullets": [
+            "Built an evaluation engine that turns a written policy into testable claims, runs matched policy and no-policy conditions, and reports confidence intervals with an explicit insufficient-evidence state.",
+            "Published a technical report running it on {{six frontier models}} ({{1,152 scored responses}}): the policy changed behaviour on {{two of four obligations}}, and the probe set could not rank the models.",
+            "Found and reported a failure in my own instrument: the first scoring layer left {{61%}} of responses unscored until it was corrected and rechecked.",
+            "Added run manifests and evidence gates that keep measured failures separate from insufficient evidence."
+        ]
+    },
+    {
+        "title": "Graduate Research Assistant — Data Science and AI Strategy",
+        "org": "UMN CURA / Hennepin County Digital Experience",
         "time": "May 2025 - Jan 2026",
         "location": "Minneapolis, MN",
+        "metrics": [
+            {
+                "value": "1.27M",
+                "label": "people in the county the resident segmentation covered"
+            }
+        ],
         "bullets": [
-            "Built resident segmentation using census, accessibility, service, survey, and behavioral indicators to guide inclusive digital-service planning for Hennepin County.",
-            "Created segment profiles, issue heatmaps, journey maps, and success measures for research, design, and technical teams.",
-            "Designed AI readiness and public AI knowledge surveys. Used the findings to assess privacy, fairness, human review, and operational feasibility and recommend implementation steps."
+            "Produced a needs-based resident segmentation for Hennepin County's digital experience team (a county of about {{1.27 million people}}), combining census, accessibility, service and survey indicators with a geographic layer.",
+            "Turned the research into segment profiles, issue heatmaps, journey maps and success measures, with design implications for accessibility, language and mobile-only access.",
+            "Designed AI readiness and public AI knowledge surveys, and used the findings to assess privacy, fairness, human review and operational feasibility before recommending implementation steps."
         ]
     },
     {
@@ -16,19 +48,24 @@
         "time": "Spring 2025",
         "location": "Minneapolis, MN",
         "bullets": [
-            "Benchmarked direct retrieval, Tree-of-Thought, and Graph-of-Thought context strategies for small language models and retrieval-augmented generation.",
-            "Compared context construction and retrieval behavior using embeddings, similarity search, ChromaDB, FAISS, Pinecone, and LangChain."
+            "Benchmarked direct, Tree-of-Thought and Graph-of-Thought retrieval strategies for small language models and retrieval-augmented generation.",
+            "Compared context construction and retrieval behaviour across {{3 vector stores}} (ChromaDB, FAISS, Pinecone) with LangChain."
         ]
     },
     {
         "title": "Data Science Intern",
         "org": "MarketMakerCRE",
-        "impact": { "value": "8 hours to 2", "label": "approximate time for a full extraction cycle" },
         "time": "Jul 2024 - Sep 2024",
         "location": "Remote, USA",
+        "metrics": [
+            {
+                "value": "8h → 2h",
+                "label": "approximate time for a full extraction cycle"
+            }
+        ],
         "bullets": [
-            "Built asynchronous Python scraping and ETL pipelines with BeautifulSoup, Selenium, aiohttp, MongoDB, and Azure SQL.",
-            "Developed property valuation and segmentation analyses with XGBoost, Random Forest, KMeans, and PCA. Used SHAP and LIME to explain model behavior and documented limitations for investor-facing analysis."
+            "Built asynchronous Python scraping and ETL pipelines with BeautifulSoup, Selenium, aiohttp, MongoDB and Azure SQL, cutting a full extraction cycle from roughly {{8 hours to 2}}.",
+            "Built property valuation and segmentation analyses with XGBoost, Random Forest, KMeans and PCA, explained them with SHAP and LIME, and documented model limits for investor-facing analysis."
         ]
     },
     {
@@ -37,8 +74,8 @@
         "time": "May 2024 - Jul 2024",
         "location": "Remote, USA",
         "bullets": [
-            "Analyzed campaign and product engagement, ran A/B tests, and built KPI reporting to refine audience targeting and personalization.",
-            "Worked with product and engineering teams to investigate feature performance, define success measures, and communicate findings through dashboards and recommendations."
+            "Analyzed campaign and product engagement, ran A/B tests, and built KPI reporting used to refine audience targeting and personalization.",
+            "Built churn-risk features from activity recency, usage frequency and engagement, and compared logistic regression with XGBoost using temporal validation and PR-AUC."
         ]
     },
     {
@@ -46,10 +83,16 @@
         "org": "Luthra Corporate Advisors",
         "time": "Dec 2021 - Aug 2023",
         "location": "New Delhi, India",
+        "metrics": [
+            {
+                "value": "3",
+                "label": "countries of freight-finance reporting: US, UAE, Türkiye"
+            }
+        ],
         "bullets": [
-            "Prototyped an internal knowledge assistant with embeddings and Pinecone semantic retrieval, returning source context and confidence cues.",
-            "Used Python, SQL, and dashboards to support reporting, accounting, and workflow automation across logistics and professional services.",
-            "Worked with CargoWise-supported freight operations and later earned CargoWise professional certification."
+            "Built CargoWise-to-Power BI reporting for freight-forwarding finance across {{the US, UAE and Türkiye}}, using export-driven extracts.",
+            "Worked on job margin, receivables aging and revenue-by-mode reporting, with totals reconciled back to CargoWise.",
+            "Prototyped an internal knowledge assistant with embeddings and Pinecone that returned source context and confidence cues."
         ]
     },
     {
@@ -58,28 +101,34 @@
         "time": "Jun 2022 - Jul 2022",
         "location": "Gurugram, India",
         "bullets": [
-            "Built Qlik Sense sales dashboards and automated recurring reporting on regional sales and operational trends.",
-            "Prototyped Python and Flask tools for internal information retrieval and repetitive workflows."
+            "Built Qlik Sense sales dashboards and automated recurring reporting on regional sales performance and operational trends.",
+            "Prototyped Python and Flask NLP and workflow tools to improve internal information access and reduce repetitive manual work."
         ]
     },
     {
         "title": "Financial Analytics & BI Consultant",
         "org": "Freight Forwarding Clients",
         "time": "Project-based",
-        "location": "US / UAE / Turkiye",
+        "location": "US / UAE / Türkiye",
         "bullets": [
-            "Built SQL, Power BI, and Excel/VBA reporting for freight forwarding finance and operations, covering job profitability, receivables aging, and operational trends.",
-            "Defined job-margin, days-sales-outstanding, and revenue KPIs and tied reporting to source-data checks and P&L reconciliation."
+            "Built SQL, Power BI and Excel/VBA reporting for freight-forwarding finance and operations, covering job profitability, receivables aging and operational trends.",
+            "Defined job-margin, days-sales-outstanding and revenue KPIs and tied reporting to source-data checks and P&L reconciliation."
         ]
     },
     {
         "title": "M.S. in Data Science",
         "org": "University of Minnesota - Twin Cities",
-        "time": "Sep 2023 - May 2026",
+        "time": "Sep 2023 - Aug 2026",
         "location": "Minneapolis, MN",
+        "metrics": [
+            {
+                "value": "3.6",
+                "label": "GPA out of 4.0"
+            }
+        ],
         "bullets": [
-            "GPA 3.7/4.0. Selected coursework included machine learning, database systems, spatial data science, responsible AI, and sequential decision-making.",
-            "Graduate capstone: Evaluated whether neighborhood deprivation improved diabetes outcome prediction at six, twelve, and twenty-four months. Compared model calibration and subgroup performance and documented limited predictive gain from geography."
+            "GPA {{3.6/4.0}}. Coursework included machine learning, database systems, spatial data science, responsible AI and sequential decision-making.",
+            "Capstone: tested whether neighbourhood deprivation (ADI) improved diabetes outcome prediction at six, twelve and twenty-four months; compared calibration and subgroup performance and found no consistent predictive gain from geography."
         ]
     },
     {
@@ -87,8 +136,14 @@
         "org": "SRM Institute of Science and Technology",
         "time": "2019 - 2023",
         "location": "Chennai, India",
+        "metrics": [
+            {
+                "value": "8.98",
+                "label": "GPA out of 10"
+            }
+        ],
         "bullets": [
-            "GPA 8.98/10. Research and projects included face-mask detection, medical image segmentation, and university payment-system design.",
+            "GPA {{8.98/10}}. Research and projects included face-mask detection, medical image segmentation and university payment-system design.",
             "Led ReStub through Enactus SRM, exploring how cigarette waste could be used in construction materials with local brickmakers."
         ]
     }

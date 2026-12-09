@@ -27,8 +27,8 @@ const LIVE_SHOWCASE_PROJECTS = [
     { title: "Aegis AI Governance & Readiness Platform", tone: "governance", mark: "AEGIS", label: "Readiness / governance", embed: true },
     { title: "SKM Football Analytics", tone: "football", mark: "SKM", label: "Football / event intelligence", embed: false },
     { title: "Decision Intelligence", tone: "decision", mark: "DI", label: "Scenarios / decision systems", embed: true },
-    { title: "Wax Seal Trust Provenance", tone: "provenance", mark: "WAX", label: "Trust / provenance", embed: true },
-    { title: "TransferSignal", tone: "transfer", mark: "TS", label: "Football / source reliability", embed: false },
+    { title: "Severance-Style Segmentation Interface", tone: "provenance", mark: "MDR", label: "Interface / segmentation", embed: true },
+    { title: "SignalGraph", tone: "transfer", mark: "SG", label: "Diligence / trust signals", embed: false, image: "/assets/projects/previews/gh-signalgraph.jpg", status: "On GitHub", cta: "Open the repository" },
     { title: "PolyRAG: Multi-Model Governance RAG", tone: "retrieval", mark: "RAG", label: "Retrieval / model comparison", embed: true }
 ];
 
@@ -1156,7 +1156,7 @@ function renderLiveProjects(projects) {
         })
         .filter(Boolean);
 
-    grid.innerHTML = records.map(({ project, tone, mark, label, embed }, index) => {
+    grid.innerHTML = records.map(({ project, tone, mark, label, embed, image, status, cta }, index) => {
         const reason = compactProjectCopy(project.why || project.description, 150);
         const domain = projectDomain(project.link);
         return `
@@ -1174,6 +1174,7 @@ function renderLiveProjects(projects) {
                         <span class="live-project-mark">${escapeHtml(mark)}</span>
                         <span class="live-project-label">${escapeHtml(label)}</span>
                     </span>
+                    ${image ? `<img class="live-project-shot" src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async">` : ""}
                     ${embed ? `<iframe class="live-project-frame" data-live-preview-src="${escapeHtml(project.link)}" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer" title="${escapeHtml(project.title)} live application preview"></iframe>` : ""}
                     <span class="live-project-preview-shade"></span>
                 </span>
@@ -1182,13 +1183,13 @@ function renderLiveProjects(projects) {
                         <strong>${escapeHtml(project.title)}</strong>
                         <small>${escapeHtml(reason)}</small>
                     </span>
-                    <span class="live-project-status"><i aria-hidden="true"></i> Live build</span>
+                    <span class="live-project-status"><i aria-hidden="true"></i> ${escapeHtml(status || "Live build")}</span>
                 </span>
                 <span class="live-project-hover">
                     <span>${escapeHtml(reason)}</span>
-                    <strong>Open live application</strong>
+                    <strong>${escapeHtml(cta || "Open live application")}</strong>
                 </span>
-                <a class="live-project-hit" href="${escapeHtml(project.link)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(project.title)} live app"></a>
+                <a class="live-project-hit" href="${escapeHtml(project.link)}" target="_blank" rel="noopener" aria-label="${escapeHtml(cta || "Open live application")}: ${escapeHtml(project.title)}"></a>
             </article>
         `;
     }).join("");
@@ -1252,11 +1253,12 @@ async function loadExperience() {
         }
         if (wrap) {
             wrap.innerHTML = renderTimelineItems(items);
+            animateExperience(wrap);
         }
         if (workWrap || eduWrap) {
             const { workItems, eduItems } = splitExperience(items);
-            if (workWrap) workWrap.innerHTML = renderTimelineItems(workItems);
-            if (eduWrap) eduWrap.innerHTML = renderTimelineItems(eduItems);
+            if (workWrap) { workWrap.innerHTML = renderTimelineItems(workItems); animateExperience(workWrap); }
+            if (eduWrap) { eduWrap.innerHTML = renderTimelineItems(eduItems); animateExperience(eduWrap); }
         }
     } catch (e) {
         if (wrap) wrap.innerHTML = `<p class="text-danger small">Could not load experience.</p>`;
@@ -1271,16 +1273,69 @@ function renderTimelineItems(items) {
     return items.map(item => `
       <a ${item.org === "Luthra Corporate Advisors" ? 'id="luthra"' : item.org === "Freight Forwarding Clients" ? 'id="freight-finance"' : ""} class="timeline-item card text-decoration-none" href="${linkedInProfile}" target="_blank" rel="noopener">
         <div class="card-body text-white">
-          <h3 class="h5 mb-1">${item.title}</h3>
-          <p class="mb-1"><strong>${item.org}</strong> | ${item.time}</p>
-          ${item.location ? `<p class="mb-2 small text-muted">${item.location}</p>` : ""}
-          ${renderImpact(item.impact)}
-          <ul class="mb-0 small text-muted ps-3">
-            ${(item.bullets || []).map(b => `<li>${b}</li>`).join('')}
-          </ul>
+          <div class="xp-side">
+            <h3 class="h5 mb-1">${item.title}</h3>
+            ${item.location ? `<p class="mb-0 small text-muted">${item.location}</p>` : ""}
+          </div>
+          <div class="xp-main">
+            <p class="mb-1"><strong>${item.org}</strong> | ${item.time}</p>
+            ${renderMetrics(item.metrics)}
+            <ul class="mb-0 small text-muted ps-3">
+              ${(item.bullets || []).map(b => `<li>${metricText(b)}</li>`).join('')}
+            </ul>
+          </div>
         </div>
       </a>
     `).join("");
+}
+
+// {{figure}} in experience copy -> highlighted figure that sweeps in on scroll
+function metricText(text) {
+    return escapeHtml(text || "").replace(/\{\{(.+?)\}\}/g, '<mark class="xp-hl">$1</mark>');
+}
+
+// headline metrics: numbers count up from zero when the role scrolls into view
+function renderMetrics(metrics) {
+    if (!Array.isArray(metrics) || !metrics.length) return "";
+    return `<dl class="xp-metrics">${metrics.map(m => {
+        const match = String(m.value).match(/^([\d,.]+)(.*)$/);
+        const counted = match && !/\d/.test(match[2]) ? match : null;
+        const value = counted
+            ? `<span class="xp-num" data-count="${escapeHtml(counted[1])}">${escapeHtml(counted[1])}</span>${escapeHtml(counted[2])}`
+            : escapeHtml(m.value);
+        return `<div class="xp-metric"><dt>${value}</dt><dd>${escapeHtml(m.label)}</dd></div>`;
+    }).join("")}</dl>`;
+}
+
+function animateExperience(root) {
+    const items = root.querySelectorAll(".timeline-item");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const run = item => {
+        item.classList.add("xp-in");
+        if (reduce) return;
+        item.querySelectorAll(".xp-num").forEach(el => {
+            const raw = el.dataset.count;
+            const target = parseFloat(raw.replace(/,/g, ""));
+            const decimals = (raw.split(".")[1] || "").length;
+            const comma = raw.includes(",");
+            const start = performance.now();
+            const tick = now => {
+                const t = Math.min((now - start) / 1100, 1);
+                const v = target * (1 - Math.pow(1 - t, 3));
+                const txt = v.toFixed(decimals);
+                el.textContent = comma ? Number(txt).toLocaleString("en-US", { minimumFractionDigits: decimals }) : txt;
+                if (t < 1) requestAnimationFrame(tick); else el.textContent = raw;
+            };
+            requestAnimationFrame(tick);
+        });
+    };
+    if (reduce || !("IntersectionObserver" in window)) { items.forEach(run); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        run(e.target);
+        io.unobserve(e.target);
+    }), { threshold: 0.25 });
+    items.forEach(i => io.observe(i));
 }
 
 function splitExperience(items) {
@@ -1404,7 +1459,7 @@ async function loadHighlights() {
           <p class="mb-1"><strong>${current.org}</strong> | ${current.time}</p>
           ${current.location ? `<p class="small text-muted mb-2">${current.location}</p>` : ""}
           <ul class="mb-0 small text-muted ps-3">
-            ${(current.bullets || []).slice(0, 2).map(b => `<li>${b}</li>`).join('')}
+            ${(current.bullets || []).slice(0, 2).map(b => `<li>${metricText(b)}</li>`).join('')}
           </ul>
         </div>
       `;
@@ -1422,7 +1477,7 @@ async function loadHighlights() {
           <p class="mb-1"><strong>${latestEdu.org}</strong> | ${latestEdu.time}</p>
           ${latestEdu.location ? `<p class="small text-muted mb-2">${latestEdu.location}</p>` : ""}
           <ul class="mb-0 small text-muted ps-3">
-            ${(latestEdu.bullets || []).slice(0, 2).map(b => `<li>${b}</li>`).join('')}
+            ${(latestEdu.bullets || []).slice(0, 2).map(b => `<li>${metricText(b)}</li>`).join('')}
           </ul>
         </div>
       `;
