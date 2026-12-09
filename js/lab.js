@@ -282,7 +282,9 @@
 
     const data = items.map(li => ({
         title: li.querySelector("h3").textContent.trim(),
-        body: li.querySelector("p:not(.explore-links)").textContent.trim(),
+        image: li.querySelector(".explore-thumb") ? li.querySelector(".explore-thumb").getAttribute("src") : "",
+        problem: li.querySelector(".explore-problem") ? li.querySelector(".explore-problem").textContent.trim() : "",
+        body: li.querySelector("p:not(.explore-links):not(.explore-problem)").textContent.trim(),
         links: Array.from(li.querySelectorAll(".explore-links a")).map(a => ({
             href: a.getAttribute("href"),
             label: a.textContent.trim(),
@@ -299,15 +301,19 @@
         b.type = "button";
         b.className = "explore-tile";
         b.setAttribute("role", "listitem");
-        b.style.setProperty("--tile-l", (0.24 + (i % 4) * 0.018).toFixed(3));
+        if (d.image) {
+            const img = document.createElement("img");
+            img.className = "explore-tile-img";
+            img.src = d.image;
+            img.alt = "";
+            img.draggable = false;
+            img.decoding = "async";
+            b.appendChild(img);
+        }
         const h = document.createElement("span");
         h.className = "explore-tile-title";
         h.textContent = d.title;
-        const meta = document.createElement("span");
-        meta.className = "explore-tile-meta";
-        const kinds = d.links.map(l => l.label).filter(l => l !== "Request a walkthrough");
-        meta.textContent = kinds.length ? kinds.join(" and ") : "Notes only";
-        b.append(h, meta);
+        b.appendChild(h);
         b.addEventListener("click", () => { if (!dragMoved) open(i, b); });
         b.addEventListener("focus", () => bringIntoView(i));
         track.appendChild(b);
@@ -320,9 +326,12 @@
     overlay.innerHTML =
         '<div class="explore-backdrop" data-close></div>' +
         '<article class="explore-card" role="dialog" aria-modal="false" aria-labelledby="explore-card-title">' +
+        '<img class="explore-card-img" alt="" />' +
         '<button type="button" class="explore-close" data-close aria-label="Close"></button>' +
-        '<h3 id="explore-card-title"></h3><p class="explore-card-body"></p>' +
-        '<p class="explore-card-links"></p></article>';
+        '<div class="explore-card-text"><h3 id="explore-card-title"></h3>' +
+        '<p class="explore-card-problem"><span>Problem</span> <span class="explore-card-problem-text"></span></p>' +
+        '<p class="explore-card-body"></p>' +
+        '<p class="explore-card-links"></p></div></article>';
 
     marquee.append(track, overlay);
     marquee.classList.add("is-enhanced");
@@ -330,6 +339,9 @@
     const card = overlay.querySelector(".explore-card");
     const cardTitle = card.querySelector("h3");
     const cardBody = card.querySelector(".explore-card-body");
+    const cardImg = card.querySelector(".explore-card-img");
+    const cardProblem = card.querySelector(".explore-card-problem");
+    const cardProblemText = card.querySelector(".explore-card-problem-text");
     const cardLinks = card.querySelector(".explore-card-links");
 
     /* ---------- Layout ---------- */
@@ -463,6 +475,10 @@
         const d = data[i];
         cardTitle.textContent = d.title;
         cardBody.textContent = d.body;
+        cardProblemText.textContent = d.problem;
+        cardProblem.hidden = !d.problem;
+        cardImg.hidden = !d.image;
+        if (d.image) cardImg.src = d.image;
         cardLinks.replaceChildren(...d.links.map(l => {
             const a = document.createElement("a");
             a.href = l.href;

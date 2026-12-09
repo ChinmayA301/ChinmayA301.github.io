@@ -701,6 +701,7 @@ a.partner-chip:focus-visible { opacity: 1; }
 }
 
 .explore-item p { margin: 0; color: var(--lab-ink-2); font-size: .9rem; }
+.explore-thumb { display: block; width: 120px; height: auto; margin-bottom: .5rem; border-radius: 8px; }
 .explore-links a { color: var(--lab-accent); margin-right: 1rem; }
 
 .explore-marquee.is-enhanced .explore-list { display: none; }
@@ -727,47 +728,60 @@ a.partner-chip:focus-visible { opacity: 1; }
     position: absolute;
     top: 0;
     left: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: .8rem;
-    width: clamp(190px, 19vw, 250px);
+    display: grid;
+    place-items: center;
+    width: clamp(200px, 20vw, 270px);
     aspect-ratio: 4 / 3;
-    padding: 1rem 1.05rem;
-    border: 1px solid var(--lab-rule-strong);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid oklch(0.93 0.004 250 / 0.18);
     border-radius: 14px;
     color: var(--lab-ink);
-    background: oklch(var(--tile-l, 0.25) 0.012 65);
-    text-align: left;
+    background: var(--lab-surface-2);
     cursor: pointer;
     transform-origin: 50% 0;
     will-change: transform;
-    transition: background .2s, border-color .2s, opacity .3s;
+    transition: border-color .2s, opacity .3s;
+}
+
+.explore-tile-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
 }
 
 .explore-tile:hover,
 .explore-tile:focus-visible {
-    border-color: oklch(0.76 0.075 65 / 0.6);
-    background: oklch(calc(var(--tile-l, 0.25) + 0.03) 0.018 65);
+    border-color: oklch(0.93 0.004 250 / 0.55);
     outline: none;
 }
 
 .explore-tile.is-source { opacity: 0 !important; }
 
+/* Central bold heading on an ink label, hard offset for the retro print feel */
 .lab-stage .explore-tile-title {
+    position: relative;
+    z-index: 1;
+    max-width: 84%;
+    margin-top: 18%;
+    padding: .4rem .65rem .45rem;
+    border-radius: 6px;
+    color: oklch(0.95 0.02 85);
+    background: oklch(0.2 0.012 60 / 0.92);
+    box-shadow: 3px 3px 0 oklch(0.95 0.02 85 / 0.9);
     font-family: var(--lab-display) !important;
-    font-size: clamp(.92rem, 1.1vw, 1.08rem);
-    line-height: 1.2;
-    letter-spacing: -.01em;
+    font-size: clamp(.82rem, 1vw, 1rem);
+    line-height: 1.15;
+    letter-spacing: -.005em;
+    text-align: center;
+    text-wrap: balance;
     display: -webkit-box;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-}
-
-.explore-tile-meta {
-    color: var(--lab-faint);
-    font-size: .8rem;
 }
 
 /* Expanded tile */
@@ -789,18 +803,50 @@ a.partner-chip:focus-visible { opacity: 1; }
 
 .explore-card {
     position: relative;
-    width: min(520px, calc(100% - 2.5rem));
-    max-height: calc(100% - 1.5rem);
-    overflow: auto;
-    padding: 1.4rem 1.5rem 1.3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    width: min(720px, calc(100% - 2.5rem));
+    max-height: calc(100% - 1rem);
+    overflow: hidden;
+    padding: 0;
     border: 1px solid oklch(0.76 0.075 65 / 0.45);
     border-radius: 18px;
     background: oklch(0.29 0.014 65);
     transition: transform .45s var(--lab-ease), opacity .3s var(--lab-ease);
 }
 
+.explore-card-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+}
+
+.explore-card-img[hidden] { display: none; }
+
+.explore-card-text {
+    padding: 1.3rem 1.4rem 1.2rem;
+    overflow: auto;
+}
+
+.explore-card-problem {
+    margin: 0 0 .7rem;
+    color: var(--lab-ink);
+    font-size: 1.02rem;
+    line-height: 1.5;
+}
+
+.explore-card-problem > span:first-child {
+    display: block;
+    margin-bottom: .15rem;
+    color: var(--lab-accent);
+    font-size: .82rem;
+    font-weight: 700;
+}
+
 .lab-stage .explore-card h3 {
-    margin: 0 2.5rem .6rem 0;
+    margin: 0 2.5rem .7rem 0;
     color: var(--lab-ink);
     font-size: clamp(1.2rem, 2vw, 1.55rem) !important;
     letter-spacing: -.02em !important;
@@ -809,8 +855,8 @@ a.partner-chip:focus-visible { opacity: 1; }
 
 .explore-card-body {
     margin: 0;
-    color: var(--lab-ink-2);
-    font-size: 1rem;
+    color: var(--lab-faint);
+    font-size: .92rem;
     line-height: 1.55;
 }
 
@@ -875,7 +921,10 @@ a.partner-chip:focus-visible { opacity: 1; }
     .lab-intro-index { gap: .3rem 1.2rem; }
     .lab-intro-index a { font-size: .92rem; }
     .partner-chip { height: 3rem; padding: .3rem .4rem; }
-    .explore-tile { width: 168px; padding: .85rem .9rem; }
+    .explore-tile { width: 180px; }
+    .explore-card { grid-template-columns: 1fr; grid-template-rows: 110px auto; }
+    .explore-card-img { object-position: center 18%; }
+    .explore-card-text { padding: 1rem 1.1rem 1rem; }
     .explore-note { font-size: .85rem; }
     .spec-lines li, .spec-flow li { padding: .5rem 0; font-size: .9rem; }
     .feature-media-stack { grid-template-columns: 1fr; gap: .7rem; }
