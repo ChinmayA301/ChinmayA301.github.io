@@ -3335,17 +3335,6 @@ const TILE_SECTIONS = [
         y: 52,
         z: 44,
         cluster: "Academic"
-    },
-    {
-        title: "Project Reports",
-        description: "Long-form case studies with context, evaluation, and results.",
-        href: "/reports/",
-        metric: "Deep dives",
-        tone: "accent",
-        x: 78,
-        y: 66,
-        z: 62,
-        cluster: "Evidence"
     }
 ];
 

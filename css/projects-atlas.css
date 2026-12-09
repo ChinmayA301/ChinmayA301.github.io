@@ -33,6 +33,7 @@ body.atlas-page .bg-orb { display: none; }
 }
 
 /* topic tones */
+.t-dashboards { --tone: oklch(0.84 0.12 150); }
 .t-pipelines { --tone: oklch(0.86 0.1 190); }
 .t-bi { --tone: oklch(0.83 0.09 255); }
 .t-civic { --tone: oklch(0.86 0.11 75); }
@@ -588,6 +589,69 @@ body.atlas-page .bg-orb { display: none; }
     background: oklch(1 0 0 / 0.03);
     font-size: 14px;
 }
+
+/* group bubble */
+.atlas-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    color: oklch(0.2 0.03 30);
+    background: var(--tone);
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.atlas-node.is-group .atlas-face { border-width: 2px; border-style: double; border-color: var(--tone); }
+.atlas-members { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.atlas-members li {
+    padding: 12px 14px;
+    border: 1px solid color-mix(in oklch, var(--tone) 30%, transparent);
+    border-radius: 9px;
+    background: oklch(1 0 0 / 0.03);
+}
+
+.atlas-members strong { display: block; color: var(--at-ink); font-size: 16px; }
+.atlas-members p { margin: 4px 0 8px; color: var(--at-ink-2); font-size: 14px; line-height: 1.45; }
+.atlas-member-links { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.atlas-member-links a {
+    padding: 5px 10px;
+    border: 1px solid var(--at-line-strong);
+    border-radius: 6px;
+    color: var(--at-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.atlas-member-links a:hover { border-color: var(--at-ink-2); }
+
+/* intro button to Intelligence */
+.atlas-intro-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+.atlas-intro-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--at-line-strong);
+    border-radius: 8px;
+    color: var(--at-ink);
+    background: oklch(1 0 0 / 0.04);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.atlas-intro-links a:hover { border-color: var(--at-accent); color: var(--at-accent); }
 
 .atlas-noscript { padding: 1rem 0; color: var(--at-muted); }
 .atlas-noscript a { color: var(--at-accent); }

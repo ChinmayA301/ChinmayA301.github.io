@@ -5,17 +5,29 @@
     "use strict";
 
     const TOPICS = [
+        { key: "dashboards", label: "Dashboards" },
         { key: "pipelines", label: "Pipelines & MLOps" },
-        { key: "bi", label: "Dashboards & BI" },
+        { key: "bi", label: "BI & analytics" },
         { key: "civic", label: "Civic & spatial" },
         { key: "ai", label: "AI & agents" },
         { key: "research", label: "Models & research" },
         { key: "sports", label: "Sports & games" },
         { key: "coursework", label: "Coursework & small builds" }
     ];
-    const topicOf = key => TOPICS.find(t => t.key === key) || TOPICS[4];
+    const topicOf = key => TOPICS.find(t => t.key === key) || TOPICS[5];
+
+    // Projects that share a "group" in projects.json collapse into one bubble.
+    const GROUPS = {
+        skm: {
+            name: "SKM",
+            sub: "Football analytics",
+            text: "Football work in one place: the SKM metric for match moments, and the products built alongside it.",
+            topic: "sports"
+        }
+    };
 
     const GLYPHS = {
+        dashboards: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 20v-6m4 6v-8m4 8v-4"/>',
         pipelines: '<path d="M3 7h6a3 3 0 0 1 3 3v4a3 3 0 0 0 3 3h6M3 17h4M17 7h4"/><circle cx="9" cy="7" r="1.6"/><circle cx="15" cy="17" r="1.6"/>',
         bi: '<path d="M4 19h16M6 15v-4m4 4V6m4 9v-6m4 6v-9"/>',
         civic: '<path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>',
@@ -125,18 +137,35 @@
             .map(p => ({ ...p, actions: actions(p) }))
             .filter(p => p.actions.length)
             .sort((a, b) => (Boolean(b.featured) - Boolean(a.featured)) || ((a.featured_order || 99) - (b.featured_order || 99)));
-        const places = layout(items);
-        const projects = items.map((p, i) => {
+        const entries = [];
+        const groupAt = {};
+        items.forEach(p => {
             const [name, sub] = splitTitle(p.title);
-            const topic = (p.topics && p.topics[0]) || "research";
-            return { ...p, ...places[i], index: i, name, sub, topic, topics: p.topics || [topic] };
+            const member = { ...p, name, sub, topic: (p.topics && p.topics[0]) || "research", topics: p.topics || ["research"] };
+            const g = p.group && GROUPS[p.group];
+            if (!g) { entries.push(member); return; }
+            if (!groupAt[p.group]) {
+                groupAt[p.group] = { ...g, title: `${g.name} — ${g.sub}`, isGroup: true, members: [], topics: [], actions: [], featured: true };
+                entries.push(groupAt[p.group]);
+            }
+            const grp = groupAt[p.group];
+            grp.members.push(member);
+            member.topics.forEach(t => { if (!grp.topics.includes(t)) grp.topics.push(t); });
         });
+        Object.values(groupAt).forEach(g => {
+            g.members.sort((a, b) => (b.name === g.name) - (a.name === g.name) || (b.name.startsWith(g.name) - a.name.startsWith(g.name)));
+            g.status = `${g.members.length} projects`;
+            g.tags = g.members.flatMap(m => [m.title, m.summary, m.description, m.stack, ...(m.tags || [])]);
+        });
+        const places = layout(entries);
+        const projects = entries.map((p, i) => ({ ...p, ...places[i], index: i }));
         // cluster order groups each topic together
         const clusterOrder = [...projects].sort((a, b) => TOPICS.findIndex(t => t.key === a.topic) - TOPICS.findIndex(t => t.key === b.topic) || a.index - b.index);
         clusterOrder.forEach((p, i) => { p.slot = clusterSlot(i); });
 
         const usedTopics = TOPICS.filter(t => projects.some(p => p.topics.includes(t.key)));
-        document.querySelector("[data-stat-projects]").textContent = projects.length;
+        const total = projects.reduce((n, p) => n + (p.isGroup ? p.members.length : 1), 0);
+        document.querySelector("[data-stat-projects]").textContent = total;
         document.querySelector("[data-stat-topics]").textContent = String(usedTopics.length).padStart(2, "0");
 
         // neighbour links: 3 nearest per project
@@ -179,7 +208,9 @@
             const b = el("button", "atlas-bubble");
             b.type = "button";
             b.setAttribute("aria-label", `${p.title}, ${topicOf(p.topic).label}`);
-            b.innerHTML = `<span class="atlas-bubble-motion"><span class="atlas-face">${svg(GLYPHS[p.topic], 24, "atlas-glyph")}</span></span>`;
+            b.innerHTML = `<span class="atlas-bubble-motion"><span class="atlas-face">${svg(GLYPHS[p.topic], 24, "atlas-glyph")}</span></span>` +
+                (p.isGroup ? `<span class="atlas-count" aria-hidden="true">${p.members.length}</span>` : "");
+            if (p.isGroup) { node.classList.add("is-group"); b.setAttribute("aria-label", `${p.name} group, ${p.members.length} projects`); }
             const label = el("span", "atlas-label");
             label.setAttribute("aria-hidden", "true");
             label.appendChild(el("strong", null, p.name));
@@ -201,7 +232,7 @@
             b.type = "button";
             b.innerHTML = `<span class="atlas-num">${num(p.index)}</span><i class="atlas-dot"></i>`;
             const text = el("span", "atlas-row-text");
-            text.append(el("strong", null, p.name), el("span", null, topicOf(p.topic).label));
+            text.append(el("strong", null, p.name), el("span", null, p.isGroup ? `Group · ${p.members.map(m => m.name).join(", ")}` : topicOf(p.topic).label));
             b.appendChild(text);
             b.addEventListener("click", () => open(p.index, b));
             b.addEventListener("mouseenter", () => setHot(p.index));
@@ -395,7 +426,7 @@
             const sub = dialog.querySelector("[data-d-sub]");
             sub.textContent = p.sub;
             sub.hidden = !p.sub;
-            dialog.querySelector("[data-d-text]").textContent = p.summary || p.description || "";
+            dialog.querySelector("[data-d-text]").textContent = p.isGroup ? p.text : (p.summary || p.description || "");
             dialog.querySelector("[data-d-status]").textContent = p.status || "";
             const linksEl = dialog.querySelector("[data-d-links]");
             linksEl.innerHTML = "";
@@ -407,7 +438,26 @@
             });
             const media = dialog.querySelector("[data-d-media]");
             media.innerHTML = "";
-            if (p.preview && p.preview.src) {
+            if (p.isGroup) {
+                const head = el("div", "atlas-media-head");
+                head.append(el("span", null, "In this group"));
+                head.insertAdjacentHTML("beforeend", svg(GLYPHS[p.topic], 22, "atlas-glyph"));
+                const ul = el("ul", "atlas-members");
+                p.members.forEach(m => {
+                    const li = el("li");
+                    li.append(el("strong", null, m.name), el("p", null, m.summary || m.description || ""));
+                    const ls = el("div", "atlas-member-links");
+                    m.actions.slice(0, 3).forEach(a => {
+                        const link = el("a", null, a.label);
+                        link.href = a.url;
+                        if (/^https?:/.test(a.url)) { link.target = "_blank"; link.rel = "noopener"; }
+                        ls.appendChild(link);
+                    });
+                    li.appendChild(ls);
+                    ul.appendChild(li);
+                });
+                media.append(head, ul);
+            } else if (p.preview && p.preview.src) {
                 const img = el("img");
                 img.src = p.preview.src;
                 img.alt = p.preview.alt || "";

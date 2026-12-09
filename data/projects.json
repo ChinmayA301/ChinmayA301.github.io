@@ -243,6 +243,7 @@
         ],
         "summary": "USGS → DuckDB → validation → calibrated scoring, with a live observatory for report quality and pipeline execution.",
         "topics": [
+            "dashboards",
             "pipelines",
             "research"
         ],
@@ -601,7 +602,8 @@
         "topics": [
             "sports"
         ],
-        "featured": false
+        "featured": false,
+        "group": "skm"
     },
     {
         "title": "Stock Analyzer",
@@ -852,6 +854,7 @@
         ],
         "summary": "Five Looker Studio views turn marketplace orders into supplier, delivery, and product decisions.",
         "topics": [
+            "dashboards",
             "pipelines",
             "research",
             "bi"
@@ -970,7 +973,8 @@
         "summary": "Explore football event data, team styles, and tactical comparisons.",
         "topics": [
             "sports"
-        ]
+        ],
+        "group": "skm"
     },
     {
         "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
@@ -1103,10 +1107,6 @@
         "featured": false,
         "link": "/experience/#freight-finance",
         "links": [
-            {
-                "label": "Dashboard mock",
-                "url": "/dashboards/?view=freight"
-            },
             {
                 "label": "Experience",
                 "url": "/experience/#freight-finance"
@@ -1416,10 +1416,6 @@
         "link": "https://brainvomit.blog/segmentation/",
         "links": [
             {
-                "label": "Dashboard mock",
-                "url": "/dashboards/?view=county"
-            },
-            {
                 "label": "Research",
                 "url": "https://brainvomit.blog/segmentation/"
             }
@@ -1452,10 +1448,6 @@
         ],
         "link": "/experience/#luthra",
         "links": [
-            {
-                "label": "Dashboard mock",
-                "url": "/dashboards/?view=luthra"
-            },
             {
                 "label": "Experience",
                 "url": "/experience/#luthra"
@@ -1592,6 +1584,7 @@
             "analytics"
         ],
         "topics": [
+            "dashboards",
             "pipelines",
             "civic",
             "research"
