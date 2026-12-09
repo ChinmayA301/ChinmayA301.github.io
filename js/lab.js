@@ -89,6 +89,21 @@
         return b;
     });
 
+    /* Overflow-hidden containers can still be scrolled by the browser when it
+       jumps to a #hash or focuses an element; keep them pinned at 0. */
+    function pinScroll() {
+        stage.scrollTop = 0;
+        stage.scrollLeft = 0;
+        screens.forEach(screen => { screen.scrollTop = 0; screen.scrollLeft = 0; });
+        decks.forEach(deck => {
+            const vp = deck.track.parentElement;
+            vp.scrollTop = 0;
+            vp.scrollLeft = 0;
+        });
+    }
+
+    stage.addEventListener("scroll", pinScroll, true);
+
     function go(i, opts = {}) {
         const target = Math.max(0, Math.min(screens.length - 1, i));
         if (target === current && !opts.force) return false;
@@ -102,6 +117,7 @@
         dots.forEach((d, k) => d.setAttribute("aria-current", k === target ? "true" : "false"));
         const id = screens[target].id;
         if (!opts.fromHash) history.replaceState(null, "", target === 0 ? location.pathname : `#${id}`);
+        pinScroll();
         locked = true;
         window.setTimeout(() => { locked = false; }, opts.instant ? 0 : LOCK_MS);
         return true;
@@ -244,4 +260,6 @@
 
     const startIndex = Math.max(0, indexOfId(location.hash.slice(1)));
     go(startIndex, { force: true, instant: true, fromHash: true });
+    window.addEventListener("load", pinScroll);
+    requestAnimationFrame(pinScroll);
 })();
