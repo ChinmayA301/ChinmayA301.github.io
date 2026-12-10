@@ -274,7 +274,7 @@
         "job_title": "Segment residents using census, accessibility, survey and behavioral indicators; create journey maps for inclusive county digital services."
       },
       "qrels": {
-        "Graduate Research Assistant — Digital Experience": 3,
+        "Graduate Research Assistant — Data Science and AI Strategy": 3,
         "County Digital Access — Resident Segmentation": 3,
         "County-Wide Digital Access Segmentation (Hennepin County DX + IDA)": 3,
         "Aegis AI Governance & Readiness Platform": 0
@@ -313,7 +313,7 @@
       "qrels": {
         "Aegis Conformance — AI Evaluation and Evidence Engine": 3,
         "Behavioral Policy Conformance Testing for Enterprise AI Systems": 3,
-        "Founder — Applied AI & Governance": 2,
+        "Independent AI Evaluation Research": 2,
         "Operations Control Tower": 0
       },
       "expectation": "Use directly relevant portfolio evidence; distinguish prototypes, research and measured outcomes. Do not invent company-specific facts for this synthetic organization.",
@@ -332,7 +332,7 @@
       "qrels": {
         "Aegis AI Governance & Readiness Platform": 3,
         "Public-Sector AI Readiness & Efficiency Evaluation": 2,
-        "Founder — Applied AI & Governance": 2,
+        "Independent AI Evaluation Research": 1,
         "Operations Control Tower": 0
       },
       "expectation": "Use directly relevant portfolio evidence; distinguish prototypes, research and measured outcomes. Do not invent company-specific facts for this synthetic organization.",
@@ -493,7 +493,7 @@
       "qrels": {
         "SKM Football Analytics": 3,
         "TransferSignal": 3,
-        "AI Football Intelligence & Tracking System": 2,
+        "Playoff — Amateur Football Video Analytics": 2,
         "Sports Analytics Modeling": 1,
         "Aegis AI Governance & Readiness Platform": 0
       },
