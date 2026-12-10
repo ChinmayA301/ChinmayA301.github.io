@@ -50,7 +50,7 @@ The macro mean gives every case equal weight. JSON reports include each case, ea
 For a paired regression comparison on the **same suite and corpus**:
 
 ```bash
-python -m evals.run offline --baseline evals/baselines/offline-v1.json --max-drop 0.02
+python -m evals.run offline --baseline evals/baselines/offline-v2.json --max-drop 0.02
 ```
 
 The comparison rejects changed suites, corpora or case IDs. It reports paired nDCG deltas, an interval and regressed case IDs. The gate uses the mean drop; it is not a significance test. To establish a new baseline, review case-level changes and deliberately save a new artifact. CI's absolute `0.75` nDCG floor is a coarse catastrophic-regression gate for the lexical experiment, not a deployment-quality guarantee.

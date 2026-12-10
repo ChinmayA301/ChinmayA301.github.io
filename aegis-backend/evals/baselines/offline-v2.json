@@ -1,0 +1,4032 @@
+{
+  "schema_version": 1,
+  "mode": "offline_lexical_surrogate",
+  "created_at": "2026-12-10T05:16:43.401392+00:00",
+  "suite_hash": "9ffaadda90d8ba84e5d2de1d5c6ae7fee13e540e884a51347f2b9aebcc4e4556",
+  "revision": "a77f44fe1258a7a1a4a25ce6efb0889984b6e8a4",
+  "dependency_versions": {
+    "httpx": "0.29.0",
+    "pinecone": "10.3.0",
+    "pinecone-text": "0.11.0",
+    "PyYAML": "6.0.4"
+  },
+  "pipeline_hash": "bdfb080b71e2644a3a79490a85013d609275848443a1d7421755725683f7ac69",
+  "evaluator_hash": "2d027d45c5d15454a6e8822b0d9e9c2022583b307fe44c3d86e3c56af82cf560",
+  "python": "3.12.13",
+  "corpus_hash": "02be1b0f2b6a508909bfbff59e6acf52e74afe3fd817bedda32b563cd58ab4d0",
+  "candidate_limit": 24,
+  "k": 5,
+  "limitations": [
+    "Lexical candidate generation with synthetic scores; not production vector retrieval.",
+    "Author-authored development labels are incomplete, not independently adjudicated.",
+    "Bootstrap intervals describe this fixed suite, not population generalization.",
+    "No generated answers, external services, or workerd runtime are exercised."
+  ],
+  "corpus": {
+    "raw_chunks": 690,
+    "indexed_chunks": 230,
+    "unique_titles": 171,
+    "sources": {
+      "project": 55,
+      "experience": 10,
+      "report": 13,
+      "blog": 93,
+      "page": 20,
+      "lab": 21,
+      "coursework": 13,
+      "skills": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "ops-delivery",
+      "slice": "operations",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.8609101556836468,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.8609101556836468,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 0.6666666666666666,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-operations-control-tower-0",
+          "title": "Operations Control Tower",
+          "source": "project",
+          "score": 0.804
+        },
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.676319
+        },
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.632454
+        },
+        {
+          "id": "page-ideas-aegis-ai-strategy-index-1",
+          "title": "Aegis AI Governance & Readiness - Chinmay Arora",
+          "source": "page",
+          "score": 0.601619
+        },
+        {
+          "id": "projects-financial-document-intelligence-finbizinfo-0",
+          "title": "Financial Document Intelligence (FinBizInfo)",
+          "source": "project",
+          "score": 0.589713
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-operations-control-tower-0",
+          "title": "Operations Control Tower",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "page-ideas-aegis-ai-strategy-index-1",
+          "title": "Aegis AI Governance & Readiness - Chinmay Arora",
+          "source": "page",
+          "score": 0.5754191314313325
+        },
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.534318898697985
+        },
+        {
+          "id": "project_reports-financial-balance-sheet-rag-system-finbizinfo-0",
+          "title": "Financial Balance-Sheet RAG System (FinBizInfo)",
+          "source": "report",
+          "score": 0.5097495647444217
+        },
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.5054536989290846
+        }
+      ]
+    },
+    {
+      "id": "ops-inventory",
+      "slice": "operations",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.7871546029909718,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9176601606601069,
+        "mrr@5": 1.0,
+        "map@5": 0.7,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-operations-control-tower-0",
+          "title": "Operations Control Tower",
+          "source": "project",
+          "score": 0.8094
+        },
+        {
+          "id": "project_reports-customer-service-experience-dashboard-0",
+          "title": "Customer Service Experience Dashboard",
+          "source": "report",
+          "score": 0.663181
+        },
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.619532
+        },
+        {
+          "id": "projects-decision-intelligence-0",
+          "title": "Decision Intelligence",
+          "source": "project",
+          "score": 0.616277
+        },
+        {
+          "id": "project_reports-sales-analytics-automation-kpmg-collaboration-0",
+          "title": "Sales Analytics Automation (KPMG Collaboration)",
+          "source": "report",
+          "score": 0.580203
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-operations-control-tower-0",
+          "title": "Operations Control Tower",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "project_reports-customer-service-experience-dashboard-0",
+          "title": "Customer Service Experience Dashboard",
+          "source": "report",
+          "score": 0.548781039321287
+        },
+        {
+          "id": "projects-decision-intelligence-0",
+          "title": "Decision Intelligence",
+          "source": "project",
+          "score": 0.49487722302560166
+        },
+        {
+          "id": "projects-freight-forwarding-finance-bi-0",
+          "title": "Freight Forwarding Finance BI",
+          "source": "project",
+          "score": 0.4942599686442447
+        },
+        {
+          "id": "projects-visual-operations-os-workflow-simulation-0",
+          "title": "Visual Operations OS — Workflow Simulation",
+          "source": "project",
+          "score": 0.4840074526409047
+        }
+      ]
+    },
+    {
+      "id": "finance-reconciliation",
+      "slice": "finance",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.847228
+        },
+        {
+          "id": "projects-freight-forwarding-finance-bi-0",
+          "title": "Freight Forwarding Finance BI",
+          "source": "project",
+          "score": 0.816
+        },
+        {
+          "id": "experience-data-ai-solutions-intern-0",
+          "title": "Data & AI Solutions Intern",
+          "source": "experience",
+          "score": 0.724111
+        },
+        {
+          "id": "project_reports-customer-service-experience-dashboard-0",
+          "title": "Customer Service Experience Dashboard",
+          "source": "report",
+          "score": 0.619357
+        },
+        {
+          "id": "projects-luthra-internal-search-reporting-0",
+          "title": "Luthra — Internal Search & Reporting",
+          "source": "project",
+          "score": 0.593772
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-freight-forwarding-finance-bi-0",
+          "title": "Freight Forwarding Finance BI",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.6722279994297613
+        },
+        {
+          "id": "experience-data-ai-solutions-intern-0",
+          "title": "Data & AI Solutions Intern",
+          "source": "experience",
+          "score": 0.5951111743964357
+        },
+        {
+          "id": "lab_ideas-freight-and-logistics-tracking-intelligence-0",
+          "title": "Freight and Logistics Tracking Intelligence",
+          "source": "lab",
+          "score": 0.5395824882392942
+        },
+        {
+          "id": "project_reports-customer-service-experience-dashboard-0",
+          "title": "Customer Service Experience Dashboard",
+          "source": "report",
+          "score": 0.5223566680675241
+        }
+      ]
+    },
+    {
+      "id": "finance-documents",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.8,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9811350423502985,
+        "mrr@5": 1.0,
+        "map@5": 0.8875,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 0.75,
+        "ndcg@5": 0.9521511920423338,
+        "mrr@5": 1.0,
+        "map@5": 0.6875,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-financial-document-intelligence-finbizinfo-0",
+          "title": "Financial Document Intelligence (FinBizInfo)",
+          "source": "project",
+          "score": 0.828
+        },
+        {
+          "id": "project_reports-financial-balance-sheet-rag-system-finbizinfo-0",
+          "title": "Financial Balance-Sheet RAG System (FinBizInfo)",
+          "source": "report",
+          "score": 0.727652
+        },
+        {
+          "id": "blog-financial-balance-sheet-rag-4",
+          "title": "Financial Balance-Sheet RAG: Building Citation-Grounded Document Intelligence",
+          "source": "blog",
+          "score": 0.640927
+        },
+        {
+          "id": "coursework_projects-ocr-nlp-document-parsing-0",
+          "title": "OCR + NLP Document Parsing",
+          "source": "coursework",
+          "score": 0.62324
+        },
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.603638
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-financial-document-intelligence-finbizinfo-0",
+          "title": "Financial Document Intelligence (FinBizInfo)",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "project_reports-financial-balance-sheet-rag-system-finbizinfo-0",
+          "title": "Financial Balance-Sheet RAG System (FinBizInfo)",
+          "source": "report",
+          "score": 0.643651718849108
+        },
+        {
+          "id": "blog-financial-balance-sheet-rag-4",
+          "title": "Financial Balance-Sheet RAG: Building Citation-Grounded Document Intelligence",
+          "source": "blog",
+          "score": 0.5379269962225377
+        },
+        {
+          "id": "coursework_projects-ocr-nlp-document-parsing-0",
+          "title": "OCR + NLP Document Parsing",
+          "source": "coursework",
+          "score": 0.532240155723314
+        },
+        {
+          "id": "blog-AI-Governance-and-Privacy-18",
+          "title": "AI Governance and Privacy: Building the Trust Layer for High-Risk AI Adoption",
+          "source": "blog",
+          "score": 0.517524498993993
+        }
+      ]
+    },
+    {
+      "id": "rag-comparison",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.7852134991855584,
+        "mrr@5": 1.0,
+        "map@5": 0.4666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.6735439182299785,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.829
+        },
+        {
+          "id": "experience-independent-ai-evaluation-research-0",
+          "title": "Independent AI Evaluation Research",
+          "source": "experience",
+          "score": 0.597646
+        },
+        {
+          "id": "projects-financial-document-intelligence-finbizinfo-0",
+          "title": "Financial Document Intelligence (FinBizInfo)",
+          "source": "project",
+          "score": 0.586709
+        },
+        {
+          "id": "blog-aegis-periodic-conformance-six-frontier-models-0",
+          "title": "Aegis Technical Report 002: Does the Policy Do Anything? Periodic Conformance Testing Across Six Frontier Models",
+          "source": "blog",
+          "score": 0.56196
+        },
+        {
+          "id": "experience-graduate-research-volunteer-0",
+          "title": "Graduate Research Volunteer",
+          "source": "experience",
+          "score": 0.561056
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "projects-financial-document-intelligence-finbizinfo-0",
+          "title": "Financial Document Intelligence (FinBizInfo)",
+          "source": "project",
+          "score": 0.49470892147009005
+        },
+        {
+          "id": "coursework_projects-ocr-nlp-document-parsing-0",
+          "title": "OCR + NLP Document Parsing",
+          "source": "coursework",
+          "score": 0.4827194625648932
+        },
+        {
+          "id": "blog-aegis-periodic-conformance-six-frontier-models-0",
+          "title": "Aegis Technical Report 002: Does the Policy Do Anything? Periodic Conformance Testing Across Six Frontier Models",
+          "source": "blog",
+          "score": 0.4799596379461626
+        },
+        {
+          "id": "blog-the-impact-of-ai-on-local-government-digital-experience-1",
+          "title": "AI in Local Government DX: A Technical Deep Dive into Governance, Auditing, and Operationalization",
+          "source": "blog",
+          "score": 0.47902912610290616
+        }
+      ]
+    },
+    {
+      "id": "rag-research",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "experience-graduate-research-volunteer-0",
+          "title": "Graduate Research Volunteer",
+          "source": "experience",
+          "score": 0.853
+        },
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.629506
+        },
+        {
+          "id": "experience-independent-ai-evaluation-research-0",
+          "title": "Independent AI Evaluation Research",
+          "source": "experience",
+          "score": 0.593553
+        },
+        {
+          "id": "projects-algorithmic-trust-lab-regime-benchmarking-0",
+          "title": "Algorithmic Trust Lab — Regime Benchmarking",
+          "source": "project",
+          "score": 0.578501
+        },
+        {
+          "id": "blog-aegis-periodic-conformance-six-frontier-models-0",
+          "title": "Aegis Technical Report 002: Does the Policy Do Anything? Periodic Conformance Testing Across Six Frontier Models",
+          "source": "blog",
+          "score": 0.562221
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "experience-graduate-research-volunteer-0",
+          "title": "Graduate Research Volunteer",
+          "source": "experience",
+          "score": 0.7
+        },
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.5125060482724858
+        },
+        {
+          "id": "blog-indian-media-shift-4",
+          "title": "Indian Media Strategy Shift: Why the Next Growth Curve May Depend on Genre, Structure, and Cultural Repackaging",
+          "source": "blog",
+          "score": 0.4749646953911896
+        },
+        {
+          "id": "blog-aegis-periodic-conformance-six-frontier-models-0",
+          "title": "Aegis Technical Report 002: Does the Policy Do Anything? Periodic Conformance Testing Across Six Frontier Models",
+          "source": "blog",
+          "score": 0.4682208470789704
+        },
+        {
+          "id": "blog-everyone-is-building-ai-agents-3",
+          "title": "Everyone Is Building AI Agents. Is Anyone Keeping Their Customers?",
+          "source": "blog",
+          "score": 0.4662744056818995
+        }
+      ]
+    },
+    {
+      "id": "rag-microservices",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "project_reports-distributed-rag-microservices-mlops-ready-0",
+          "title": "Distributed RAG Microservices (MLOps-Ready)",
+          "source": "report",
+          "score": 0.796
+        },
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.745935
+        },
+        {
+          "id": "projects-aegis-conformance-ai-evaluation-and-evidence-engine-0",
+          "title": "Aegis Conformance — AI Evaluation and Evidence Engine",
+          "source": "project",
+          "score": 0.600215
+        },
+        {
+          "id": "coursework_projects-stock-market-prediction-pipeline-0",
+          "title": "Stock Market Prediction Pipeline",
+          "source": "coursework",
+          "score": 0.575176
+        },
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.571722
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "project_reports-distributed-rag-microservices-mlops-ready-0",
+          "title": "Distributed RAG Microservices (MLOps-Ready)",
+          "source": "report",
+          "score": 0.7
+        },
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.6049346984358848
+        },
+        {
+          "id": "coursework_projects-stock-market-prediction-pipeline-0",
+          "title": "Stock Market Prediction Pipeline",
+          "source": "coursework",
+          "score": 0.5081764543702851
+        },
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.48772181102691475
+        },
+        {
+          "id": "projects-financial-document-intelligence-finbizinfo-0",
+          "title": "Financial Document Intelligence (FinBizInfo)",
+          "source": "project",
+          "score": 0.4824788700667569
+        }
+      ]
+    },
+    {
+      "id": "health-fairness",
+      "slice": "healthcare",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9828422279067397,
+        "mrr@5": 1.0,
+        "map@5": 0.8333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9680147827042069,
+        "mrr@5": 1.0,
+        "map@5": 0.7,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-healthcare-readmission-risk-with-fairness-calibration-0",
+          "title": "Healthcare Readmission Risk with Fairness & Calibration",
+          "source": "project",
+          "score": 0.841
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.729312
+        },
+        {
+          "id": "projects-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "project",
+          "score": 0.598973
+        },
+        {
+          "id": "experience-m-s-in-data-science-0",
+          "title": "M.S. in Data Science",
+          "source": "experience",
+          "score": 0.562028
+        },
+        {
+          "id": "blog-human-capability-tournament-9",
+          "title": "The Best Human in the World Does Not Exist",
+          "source": "blog",
+          "score": 0.561079
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-healthcare-readmission-risk-with-fairness-calibration-0",
+          "title": "Healthcare Readmission Risk with Fairness & Calibration",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.596312183319397
+        },
+        {
+          "id": "page-index-1",
+          "title": "Chinmay Arora | Data Scientist, Applied AI Engineer & Enterprise AI Solutions",
+          "source": "page",
+          "score": 0.5237816791959762
+        },
+        {
+          "id": "blog-end-programming-primary-interface-22",
+          "title": "The End of Programming as the Primary Interface",
+          "source": "blog",
+          "score": 0.48890313615493264
+        },
+        {
+          "id": "projects-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "project",
+          "score": 0.48197329380601367
+        }
+      ]
+    },
+    {
+      "id": "health-longitudinal",
+      "slice": "healthcare",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9838988741111756,
+        "mrr@5": 1.0,
+        "map@5": 0.9166666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.8451593915771352,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "coursework_projects-longitudinal-diabetes-risk-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk & Neighborhood Deprivation",
+          "source": "coursework",
+          "score": 0.854035
+        },
+        {
+          "id": "projects-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "project",
+          "score": 0.85243
+        },
+        {
+          "id": "project_reports-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "report",
+          "score": 0.800976
+        },
+        {
+          "id": "project_reports-health-informatics-diabetes-sdoh-0",
+          "title": "Health Informatics: Diabetes & SDOH",
+          "source": "report",
+          "score": 0.784
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.645998
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "project_reports-health-informatics-diabetes-sdoh-0",
+          "title": "Health Informatics: Diabetes & SDOH",
+          "source": "report",
+          "score": 0.7
+        },
+        {
+          "id": "coursework_projects-longitudinal-diabetes-risk-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk & Neighborhood Deprivation",
+          "source": "coursework",
+          "score": 0.6978352483553739
+        },
+        {
+          "id": "projects-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "project",
+          "score": 0.6832297245367218
+        },
+        {
+          "id": "project_reports-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "report",
+          "score": 0.6767760346131755
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.5489977592305946
+        }
+      ]
+    },
+    {
+      "id": "health-calibration",
+      "slice": "healthcare",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-healthcare-readmission-risk-with-fairness-calibration-0",
+          "title": "Healthcare Readmission Risk with Fairness & Calibration",
+          "source": "project",
+          "score": 0.8572
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.719673
+        },
+        {
+          "id": "projects-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "project",
+          "score": 0.589767
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.587397
+        },
+        {
+          "id": "experience-m-s-in-data-science-0",
+          "title": "M.S. in Data Science",
+          "source": "experience",
+          "score": 0.57379
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-healthcare-readmission-risk-with-fairness-calibration-0",
+          "title": "Healthcare Readmission Risk with Fairness & Calibration",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.6106730574666949
+        },
+        {
+          "id": "page-index-1",
+          "title": "Chinmay Arora | Data Scientist, Applied AI Engineer & Enterprise AI Solutions",
+          "source": "page",
+          "score": 0.505046319979803
+        },
+        {
+          "id": "page-ideas-aegis-ai-strategy-index-1",
+          "title": "Aegis AI Governance & Readiness - Chinmay Arora",
+          "source": "page",
+          "score": 0.4915184294080112
+        },
+        {
+          "id": "blog-the-impact-of-ai-on-local-government-digital-experience-4",
+          "title": "AI in Local Government DX: A Technical Deep Dive into Governance, Auditing, and Operationalization",
+          "source": "blog",
+          "score": 0.4871780965972888
+        }
+      ]
+    },
+    {
+      "id": "marketing-experiments",
+      "slice": "marketing",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9721212198129313,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "experience-data-analyst-intern-0",
+          "title": "Data Analyst Intern",
+          "source": "experience",
+          "score": 0.8822
+        },
+        {
+          "id": "project_reports-business-optimization-via-social-data-0",
+          "title": "Business Optimization via Social Data",
+          "source": "report",
+          "score": 0.702807
+        },
+        {
+          "id": "project_reports-trend-forecasting-influence-optimization-0",
+          "title": "Trend Forecasting & Influence Optimization",
+          "source": "report",
+          "score": 0.694552
+        },
+        {
+          "id": "projects-text-to-visual-breakdown-0",
+          "title": "Text to Visual Breakdown",
+          "source": "project",
+          "score": 0.656324
+        },
+        {
+          "id": "projects-transfersignal-0",
+          "title": "TransferSignal",
+          "source": "project",
+          "score": 0.59894
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "experience-data-analyst-intern-0",
+          "title": "Data Analyst Intern",
+          "source": "experience",
+          "score": 0.7
+        },
+        {
+          "id": "project_reports-trend-forecasting-influence-optimization-0",
+          "title": "Trend Forecasting & Influence Optimization",
+          "source": "report",
+          "score": 0.6051523507179098
+        },
+        {
+          "id": "project_reports-business-optimization-via-social-data-0",
+          "title": "Business Optimization via Social Data",
+          "source": "report",
+          "score": 0.588407024050362
+        },
+        {
+          "id": "projects-text-to-visual-breakdown-0",
+          "title": "Text to Visual Breakdown",
+          "source": "project",
+          "score": 0.5481236542442929
+        },
+        {
+          "id": "blog-AI-Governance-and-Privacy-3",
+          "title": "AI Governance and Privacy: Building the Trust Layer for High-Risk AI Adoption",
+          "source": "blog",
+          "score": 0.5315890919503482
+        }
+      ]
+    },
+    {
+      "id": "marketing-sales",
+      "slice": "marketing",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.902
+        },
+        {
+          "id": "project_reports-sales-analytics-automation-kpmg-collaboration-0",
+          "title": "Sales Analytics Automation (KPMG Collaboration)",
+          "source": "report",
+          "score": 0.646279
+        },
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.606705
+        },
+        {
+          "id": "projects-luthra-internal-search-reporting-0",
+          "title": "Luthra — Internal Search & Reporting",
+          "source": "project",
+          "score": 0.592064
+        },
+        {
+          "id": "project_reports-customer-service-experience-dashboard-0",
+          "title": "Customer Service Experience Dashboard",
+          "source": "report",
+          "score": 0.565462
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.7
+        },
+        {
+          "id": "project_reports-sales-analytics-automation-kpmg-collaboration-0",
+          "title": "Sales Analytics Automation (KPMG Collaboration)",
+          "source": "report",
+          "score": 0.5372789731187116
+        },
+        {
+          "id": "projects-luthra-internal-search-reporting-0",
+          "title": "Luthra — Internal Search & Reporting",
+          "source": "project",
+          "score": 0.48806431449249765
+        },
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.47970547840495076
+        },
+        {
+          "id": "project_reports-customer-service-experience-dashboard-0",
+          "title": "Customer Service Experience Dashboard",
+          "source": "report",
+          "score": 0.4684615452773479
+        }
+      ]
+    },
+    {
+      "id": "property-etl",
+      "slice": "data-engineering",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "project_reports-commercial-real-estate-data-pipeline-on-azure-0",
+          "title": "Commercial Real Estate Data Pipeline on Azure",
+          "source": "report",
+          "score": 0.832
+        },
+        {
+          "id": "experience-data-science-intern-0",
+          "title": "Data Science Intern",
+          "source": "experience",
+          "score": 0.807239
+        },
+        {
+          "id": "projects-commercial-real-estate-data-pipeline-0",
+          "title": "Commercial Real Estate — Data Pipeline",
+          "source": "project",
+          "score": 0.742041
+        },
+        {
+          "id": "experience-independent-ai-evaluation-research-0",
+          "title": "Independent AI Evaluation Research",
+          "source": "experience",
+          "score": 0.568214
+        },
+        {
+          "id": "projects-stock-analyzer-0",
+          "title": "Stock Analyzer",
+          "source": "project",
+          "score": 0.552462
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "project_reports-commercial-real-estate-data-pipeline-on-azure-0",
+          "title": "Commercial Real Estate Data Pipeline on Azure",
+          "source": "report",
+          "score": 0.7
+        },
+        {
+          "id": "experience-data-science-intern-0",
+          "title": "Data Science Intern",
+          "source": "experience",
+          "score": 0.6292389371432832
+        },
+        {
+          "id": "projects-commercial-real-estate-data-pipeline-0",
+          "title": "Commercial Real Estate — Data Pipeline",
+          "source": "project",
+          "score": 0.5900411476040117
+        },
+        {
+          "id": "projects-when-harvey-met-mike-event-matchmaking-0",
+          "title": "When Harvey Met Mike — Event Matchmaking",
+          "source": "project",
+          "score": 0.4534180174945594
+        },
+        {
+          "id": "blog-bo-graph-2",
+          "title": "Bayesian Optimization Meets Graphs",
+          "source": "blog",
+          "score": 0.4434835884606958
+        }
+      ]
+    },
+    {
+      "id": "internal-search",
+      "slice": "data-engineering",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 0.6666666666666666,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "experience-data-ai-solutions-intern-0",
+          "title": "Data & AI Solutions Intern",
+          "source": "experience",
+          "score": 0.841
+        },
+        {
+          "id": "projects-luthra-internal-search-reporting-0",
+          "title": "Luthra — Internal Search & Reporting",
+          "source": "project",
+          "score": 0.822571
+        },
+        {
+          "id": "projects-cai-architect-portfolio-rag-assistant-0",
+          "title": "CAI Architect — Portfolio RAG Assistant",
+          "source": "project",
+          "score": 0.656764
+        },
+        {
+          "id": "project_reports-sales-analytics-automation-kpmg-collaboration-0",
+          "title": "Sales Analytics Automation (KPMG Collaboration)",
+          "source": "report",
+          "score": 0.626151
+        },
+        {
+          "id": "blog-welcome-to-the-blog-0",
+          "title": "Welcome to the Blog",
+          "source": "blog",
+          "score": 0.621681
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "experience-data-ai-solutions-intern-0",
+          "title": "Data & AI Solutions Intern",
+          "source": "experience",
+          "score": 0.7
+        },
+        {
+          "id": "projects-luthra-internal-search-reporting-0",
+          "title": "Luthra — Internal Search & Reporting",
+          "source": "project",
+          "score": 0.6783705662526966
+        },
+        {
+          "id": "blog-welcome-to-the-blog-0",
+          "title": "Welcome to the Blog",
+          "source": "blog",
+          "score": 0.5676810517542799
+        },
+        {
+          "id": "projects-cai-architect-portfolio-rag-assistant-0",
+          "title": "CAI Architect — Portfolio RAG Assistant",
+          "source": "project",
+          "score": 0.5397636712338063
+        },
+        {
+          "id": "blog-sim-engineering-ai-4",
+          "title": "Simulation Engineering AI: Testing Decisions Before Reality Gets Expensive",
+          "source": "blog",
+          "score": 0.5392997556377652
+        }
+      ]
+    },
+    {
+      "id": "public-access",
+      "slice": "public-sector",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9060254355346823,
+        "mrr@5": 1.0,
+        "map@5": 0.8055555555555555,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.7653606369886218,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "experience-graduate-research-assistant-data-science-and-ai-strategy-0",
+          "title": "Graduate Research Assistant — Data Science and AI Strategy",
+          "source": "experience",
+          "score": 0.829
+        },
+        {
+          "id": "projects-public-sector-ai-readiness-efficiency-evaluation-0",
+          "title": "Public-Sector AI Readiness & Efficiency Evaluation",
+          "source": "project",
+          "score": 0.630432
+        },
+        {
+          "id": "project_reports-county-wide-digital-access-segmentation-hennepin-county-dx-ida-0",
+          "title": "County-Wide Digital Access Segmentation (Hennepin County DX + IDA)",
+          "source": "report",
+          "score": 0.620267
+        },
+        {
+          "id": "projects-county-digital-access-resident-segmentation-0",
+          "title": "County Digital Access — Resident Segmentation",
+          "source": "project",
+          "score": 0.575812
+        },
+        {
+          "id": "blog-segmentation-3",
+          "title": "Segmentation for Public Sector DX: From Lived Experience Signals to Safer AI Deployment",
+          "source": "blog",
+          "score": 0.566154
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "experience-graduate-research-assistant-data-science-and-ai-strategy-0",
+          "title": "Graduate Research Assistant — Data Science and AI Strategy",
+          "source": "experience",
+          "score": 0.7
+        },
+        {
+          "id": "project_reports-county-wide-digital-access-segmentation-hennepin-county-dx-ida-0",
+          "title": "County-Wide Digital Access Segmentation (Hennepin County DX + IDA)",
+          "source": "report",
+          "score": 0.5242665590438373
+        },
+        {
+          "id": "blog-segmentation-3",
+          "title": "Segmentation for Public Sector DX: From Lived Experience Signals to Safer AI Deployment",
+          "source": "blog",
+          "score": 0.5241538517817017
+        },
+        {
+          "id": "blog-segmentation-0",
+          "title": "Segmentation for Public Sector DX: From Lived Experience Signals to Safer AI Deployment",
+          "source": "blog",
+          "score": 0.5210684369066405
+        },
+        {
+          "id": "projects-public-sector-ai-readiness-efficiency-evaluation-0",
+          "title": "Public-Sector AI Readiness & Efficiency Evaluation",
+          "source": "project",
+          "score": 0.5134324756720899
+        }
+      ]
+    },
+    {
+      "id": "public-intake",
+      "slice": "public-sector",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9197207891481876,
+        "mrr@5": 1.0,
+        "map@5": 0.8333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-minneapolis-311-service-demand-segmentation-0",
+          "title": "Minneapolis 311 — Service Demand Segmentation",
+          "source": "project",
+          "score": 0.855
+        },
+        {
+          "id": "projects-document-triage-public-intake-benchmarks-0",
+          "title": "Document Triage — Public Intake Benchmarks",
+          "source": "project",
+          "score": 0.738283
+        },
+        {
+          "id": "experience-graduate-research-assistant-data-science-and-ai-strategy-0",
+          "title": "Graduate Research Assistant — Data Science and AI Strategy",
+          "source": "experience",
+          "score": 0.728998
+        },
+        {
+          "id": "experience-graduate-research-volunteer-0",
+          "title": "Graduate Research Volunteer",
+          "source": "experience",
+          "score": 0.559907
+        },
+        {
+          "id": "lab_ideas-public-infrastructure-copilot-0",
+          "title": "Public Infrastructure Copilot",
+          "source": "lab",
+          "score": 0.55773
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-minneapolis-311-service-demand-segmentation-0",
+          "title": "Minneapolis 311 — Service Demand Segmentation",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "experience-graduate-research-assistant-data-science-and-ai-strategy-0",
+          "title": "Graduate Research Assistant — Data Science and AI Strategy",
+          "source": "experience",
+          "score": 0.6119983710960526
+        },
+        {
+          "id": "projects-document-triage-public-intake-benchmarks-0",
+          "title": "Document Triage — Public Intake Benchmarks",
+          "source": "project",
+          "score": 0.5852830298648355
+        },
+        {
+          "id": "blog-sim-engineering-ai-6",
+          "title": "Simulation Engineering AI: Testing Decisions Before Reality Gets Expensive",
+          "source": "blog",
+          "score": 0.5125411158042564
+        },
+        {
+          "id": "blog-sim-engineering-ai-4",
+          "title": "Simulation Engineering AI: Testing Decisions Before Reality Gets Expensive",
+          "source": "blog",
+          "score": 0.5038597451015855
+        }
+      ]
+    },
+    {
+      "id": "governance-evaluation",
+      "slice": "governance",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9594535145926796,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9594535145926796,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-aegis-conformance-ai-evaluation-and-evidence-engine-0",
+          "title": "Aegis Conformance — AI Evaluation and Evidence Engine",
+          "source": "project",
+          "score": 0.895
+        },
+        {
+          "id": "experience-independent-ai-evaluation-research-0",
+          "title": "Independent AI Evaluation Research",
+          "source": "experience",
+          "score": 0.722697
+        },
+        {
+          "id": "project_reports-behavioral-policy-conformance-testing-for-enterprise-ai-systems-0",
+          "title": "Behavioral Policy Conformance Testing for Enterprise AI Systems",
+          "source": "report",
+          "score": 0.658413
+        },
+        {
+          "id": "projects-polyrag-multi-model-governance-rag-0",
+          "title": "PolyRAG: Multi-Model Governance RAG",
+          "source": "project",
+          "score": 0.639602
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.625461
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-aegis-conformance-ai-evaluation-and-evidence-engine-0",
+          "title": "Aegis Conformance — AI Evaluation and Evidence Engine",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "experience-independent-ai-evaluation-research-0",
+          "title": "Independent AI Evaluation Research",
+          "source": "experience",
+          "score": 0.5806970505609648
+        },
+        {
+          "id": "project_reports-behavioral-policy-conformance-testing-for-enterprise-ai-systems-0",
+          "title": "Behavioral Policy Conformance Testing for Enterprise AI Systems",
+          "source": "report",
+          "score": 0.5374134608883082
+        },
+        {
+          "id": "blog-behavioral-policy-conformance-enterprise-ai-13",
+          "title": "Aegis Technical Report 001: Behavioral Policy Conformance Testing for Enterprise AI Systems",
+          "source": "blog",
+          "score": 0.5215873669692745
+        },
+        {
+          "id": "projects-tabular-ml-benchmark-human-fe-vs-automl-0",
+          "title": "Tabular ML Benchmark: Human FE vs AutoML",
+          "source": "project",
+          "score": 0.5180743633807849
+        }
+      ]
+    },
+    {
+      "id": "governance-readiness",
+      "slice": "governance",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.7452525342261976,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.47020199776783905,
+        "mrr@5": 0.5,
+        "map@5": 0.16666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 0.6666666666666666,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-aegis-ai-governance-readiness-platform-0",
+          "title": "Aegis AI Governance & Readiness Platform",
+          "source": "project",
+          "score": 0.835366
+        },
+        {
+          "id": "projects-ai-governance-setup-for-regulated-teams-0",
+          "title": "AI Governance Setup for Regulated Teams",
+          "source": "project",
+          "score": 0.795695
+        },
+        {
+          "id": "page-ideas-aegis-ai-strategy-index-0",
+          "title": "Aegis AI Governance & Readiness - Chinmay Arora",
+          "source": "page",
+          "score": 0.7742
+        },
+        {
+          "id": "lab_ventures-aegis-ai-governance-readiness-0",
+          "title": "Aegis AI Governance & Readiness",
+          "source": "lab",
+          "score": 0.755243
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.741288
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "page-ideas-aegis-ai-strategy-index-0",
+          "title": "Aegis AI Governance & Readiness - Chinmay Arora",
+          "source": "page",
+          "score": 0.7
+        },
+        {
+          "id": "projects-aegis-ai-governance-readiness-platform-0",
+          "title": "Aegis AI Governance & Readiness Platform",
+          "source": "project",
+          "score": 0.6791663171673116
+        },
+        {
+          "id": "lab_ventures-aegis-ai-governance-readiness-0",
+          "title": "Aegis AI Governance & Readiness",
+          "source": "lab",
+          "score": 0.671043433878423
+        },
+        {
+          "id": "projects-ai-governance-setup-for-regulated-teams-0",
+          "title": "AI Governance Setup for Regulated Teams",
+          "source": "project",
+          "score": 0.6394947299849307
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.6040877906598203
+        }
+      ]
+    },
+    {
+      "id": "trust-provenance",
+      "slice": "governance",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.45865970635647857,
+        "mrr@5": 0.3333333333333333,
+        "map@5": 0.16666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.3950679673211227,
+        "mrr@5": 0.25,
+        "map@5": 0.125,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.4,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 0.5,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "blog-waxseal-cybersec-6",
+          "title": "Wax Seal Cybersecurity: Designing Trust, Provenance, and Tamper Evidence from an Old Idea",
+          "source": "blog",
+          "score": 0.766
+        },
+        {
+          "id": "blog-AI-content-tracking-0",
+          "title": "Tracking AI-Generated Content: Simple, Practical Systems for Text, Images, Code, and Execution Patterns",
+          "source": "blog",
+          "score": 0.723849
+        },
+        {
+          "id": "projects-wax-seal-trust-provenance-0",
+          "title": "Wax Seal Trust Provenance",
+          "source": "project",
+          "score": 0.716142
+        },
+        {
+          "id": "projects-contentos-evidence-and-editorial-workflows-0",
+          "title": "ContentOS — Evidence and Editorial Workflows",
+          "source": "project",
+          "score": 0.636579
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.587039
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "blog-waxseal-cybersec-6",
+          "title": "Wax Seal Cybersecurity: Designing Trust, Provenance, and Tamper Evidence from an Old Idea",
+          "source": "blog",
+          "score": 0.7
+        },
+        {
+          "id": "blog-AI-content-tracking-0",
+          "title": "Tracking AI-Generated Content: Simple, Practical Systems for Text, Images, Code, and Execution Patterns",
+          "source": "blog",
+          "score": 0.6698487399024272
+        },
+        {
+          "id": "blog-AI-content-tracking-8",
+          "title": "Tracking AI-Generated Content: Simple, Practical Systems for Text, Images, Code, and Execution Patterns",
+          "source": "blog",
+          "score": 0.6511041481407953
+        },
+        {
+          "id": "projects-wax-seal-trust-provenance-0",
+          "title": "Wax Seal Trust Provenance",
+          "source": "project",
+          "score": 0.6121424592248342
+        },
+        {
+          "id": "blog-waxseal-cybersec-5",
+          "title": "Wax Seal Cybersecurity: Designing Trust, Provenance, and Tamper Evidence from an Old Idea",
+          "source": "blog",
+          "score": 0.5871297123103882
+        }
+      ]
+    },
+    {
+      "id": "agent-workflows",
+      "slice": "agents",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.5043728357394366,
+        "mrr@5": 0.3333333333333333,
+        "map@5": 0.27777777777777773,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.5043728357394366,
+        "mrr@5": 0.3333333333333333,
+        "map@5": 0.27777777777777773,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.844
+        },
+        {
+          "id": "blog-engineering-agent-workflows-0",
+          "title": "Engineering Agent Workflows with Persistent State and Human Review",
+          "source": "blog",
+          "score": 0.809042
+        },
+        {
+          "id": "projects-venture-command-agent-workflow-workstation-0",
+          "title": "Venture Command — Agent Workflow Workstation",
+          "source": "project",
+          "score": 0.760082
+        },
+        {
+          "id": "projects-contentos-evidence-and-editorial-workflows-0",
+          "title": "ContentOS — Evidence and Editorial Workflows",
+          "source": "project",
+          "score": 0.670179
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.644287
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.7
+        },
+        {
+          "id": "blog-engineering-agent-workflows-0",
+          "title": "Engineering Agent Workflows with Persistent State and Human Review",
+          "source": "blog",
+          "score": 0.6700419929712598
+        },
+        {
+          "id": "projects-venture-command-agent-workflow-workstation-0",
+          "title": "Venture Command — Agent Workflow Workstation",
+          "source": "project",
+          "score": 0.6200818078811193
+        },
+        {
+          "id": "projects-contentos-evidence-and-editorial-workflows-0",
+          "title": "ContentOS — Evidence and Editorial Workflows",
+          "source": "project",
+          "score": 0.5541789225614489
+        },
+        {
+          "id": "blog-rea-software-becomes-next-8",
+          "title": "REA Is Not Really About Reverse Engineering",
+          "source": "blog",
+          "score": 0.5429033550551512
+        }
+      ]
+    },
+    {
+      "id": "workflow-compilation",
+      "slice": "agents",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-semantic-studio-executable-workflow-workspace-0",
+          "title": "Semantic Studio — Executable Workflow Workspace",
+          "source": "project",
+          "score": 0.828
+        },
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.585401
+        },
+        {
+          "id": "projects-multi-agent-ai-native-erp-for-compliance-mapping-0",
+          "title": "Multi-Agent AI-Native ERP for Compliance Mapping",
+          "source": "project",
+          "score": 0.582916
+        },
+        {
+          "id": "experience-data-ai-solutions-intern-0",
+          "title": "Data & AI Solutions Intern",
+          "source": "experience",
+          "score": 0.537477
+        },
+        {
+          "id": "blog-engineering-agent-workflows-0",
+          "title": "Engineering Agent Workflows with Persistent State and Human Review",
+          "source": "blog",
+          "score": 0.533486
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-semantic-studio-executable-workflow-workspace-0",
+          "title": "Semantic Studio — Executable Workflow Workspace",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.501400537956262
+        },
+        {
+          "id": "projects-multi-agent-ai-native-erp-for-compliance-mapping-0",
+          "title": "Multi-Agent AI-Native ERP for Compliance Mapping",
+          "source": "project",
+          "score": 0.4909162571787331
+        },
+        {
+          "id": "blog-rea-software-becomes-next-8",
+          "title": "REA Is Not Really About Reverse Engineering",
+          "source": "blog",
+          "score": 0.4835632550026775
+        },
+        {
+          "id": "projects-wax-seal-trust-provenance-0",
+          "title": "Wax Seal Trust Provenance",
+          "source": "project",
+          "score": 0.4817554687636439
+        }
+      ]
+    },
+    {
+      "id": "content-editorial",
+      "slice": "agents",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9737576937588317,
+        "mrr@5": 1.0,
+        "map@5": 0.75,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-contentos-evidence-and-editorial-workflows-0",
+          "title": "ContentOS — Evidence and Editorial Workflows",
+          "source": "project",
+          "score": 0.816
+        },
+        {
+          "id": "blog-engineering-agent-workflows-0",
+          "title": "Engineering Agent Workflows with Persistent State and Human Review",
+          "source": "blog",
+          "score": 0.729692
+        },
+        {
+          "id": "projects-transfersignal-0",
+          "title": "TransferSignal",
+          "source": "project",
+          "score": 0.698196
+        },
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.617649
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.574958
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-contentos-evidence-and-editorial-workflows-0",
+          "title": "ContentOS — Evidence and Editorial Workflows",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "blog-engineering-agent-workflows-0",
+          "title": "Engineering Agent Workflows with Persistent State and Human Review",
+          "source": "blog",
+          "score": 0.6266918679953289
+        },
+        {
+          "id": "projects-transfersignal-0",
+          "title": "TransferSignal",
+          "source": "project",
+          "score": 0.5821961077583628
+        },
+        {
+          "id": "projects-venture-command-agent-workflow-workstation-0",
+          "title": "Venture Command — Agent Workflow Workstation",
+          "source": "project",
+          "score": 0.5504256366877428
+        },
+        {
+          "id": "skills-applied-ai-engineering-0",
+          "title": "Applied AI Engineering",
+          "source": "skills",
+          "score": 0.545648858576798
+        }
+      ]
+    },
+    {
+      "id": "seismic-uncertainty",
+      "slice": "ml-systems",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-live-seismic-ml-pipeline-0",
+          "title": "Live Seismic ML Pipeline",
+          "source": "project",
+          "score": 0.84
+        },
+        {
+          "id": "experience-data-analyst-intern-0",
+          "title": "Data Analyst Intern",
+          "source": "experience",
+          "score": 0.606702
+        },
+        {
+          "id": "projects-twin-cities-transit-reliability-lab-0",
+          "title": "Twin Cities Transit Reliability Lab",
+          "source": "project",
+          "score": 0.574563
+        },
+        {
+          "id": "coursework_projects-stock-market-prediction-pipeline-0",
+          "title": "Stock Market Prediction Pipeline",
+          "source": "coursework",
+          "score": 0.553095
+        },
+        {
+          "id": "project_reports-behavioral-policy-conformance-testing-for-enterprise-ai-systems-0",
+          "title": "Behavioral Policy Conformance Testing for Enterprise AI Systems",
+          "source": "report",
+          "score": 0.540971
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-live-seismic-ml-pipeline-0",
+          "title": "Live Seismic ML Pipeline",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "coursework_projects-stock-market-prediction-pipeline-0",
+          "title": "Stock Market Prediction Pipeline",
+          "source": "coursework",
+          "score": 0.4740950903065086
+        },
+        {
+          "id": "experience-data-analyst-intern-0",
+          "title": "Data Analyst Intern",
+          "source": "experience",
+          "score": 0.4647022725741
+        },
+        {
+          "id": "projects-twin-cities-transit-reliability-lab-0",
+          "title": "Twin Cities Transit Reliability Lab",
+          "source": "project",
+          "score": 0.4575628799631198
+        },
+        {
+          "id": "project_reports-longitudinal-diabetes-risk-modeling-with-neighborhood-deprivation-0",
+          "title": "Longitudinal Diabetes Risk Modeling with Neighborhood Deprivation",
+          "source": "report",
+          "score": 0.4557386331826904
+        }
+      ]
+    },
+    {
+      "id": "imaging-noise",
+      "slice": "ml-systems",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.9709505944546686,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-photon-limited-imaging-signal-quality-audit-0",
+          "title": "Photon-Limited Imaging — Signal Quality Audit",
+          "source": "project",
+          "score": 0.853
+        },
+        {
+          "id": "projects-algorithmic-trust-lab-regime-benchmarking-0",
+          "title": "Algorithmic Trust Lab — Regime Benchmarking",
+          "source": "project",
+          "score": 0.60336
+        },
+        {
+          "id": "blog-CV-for-UPE-12",
+          "title": "Computer Vision for Ultra-weak Photon Emission: A Signal-First Pipeline for Biomedical AI",
+          "source": "blog",
+          "score": 0.595208
+        },
+        {
+          "id": "blog-fake-star-6",
+          "title": "SignalGraph: Replacing GitHub’s Fake Star Economy with Credibility-Adjusted OSS Signals",
+          "source": "blog",
+          "score": 0.542046
+        },
+        {
+          "id": "project_reports-financial-balance-sheet-rag-system-finbizinfo-0",
+          "title": "Financial Balance-Sheet RAG System (FinBizInfo)",
+          "source": "report",
+          "score": 0.520825
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-photon-limited-imaging-signal-quality-audit-0",
+          "title": "Photon-Limited Imaging — Signal Quality Audit",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "blog-CV-for-UPE-12",
+          "title": "Computer Vision for Ultra-weak Photon Emission: A Signal-First Pipeline for Biomedical AI",
+          "source": "blog",
+          "score": 0.5412083617414444
+        },
+        {
+          "id": "blog-personal-intelligence-authority-4",
+          "title": "Personal Intelligence Arrives as Permission, Not AGI",
+          "source": "blog",
+          "score": 0.49693091090371216
+        },
+        {
+          "id": "projects-algorithmic-trust-lab-regime-benchmarking-0",
+          "title": "Algorithmic Trust Lab — Regime Benchmarking",
+          "source": "project",
+          "score": 0.486360027748184
+        },
+        {
+          "id": "blog-fake-star-6",
+          "title": "SignalGraph: Replacing GitHub’s Fake Star Economy with Credibility-Adjusted OSS Signals",
+          "source": "blog",
+          "score": 0.4850457454559981
+        }
+      ]
+    },
+    {
+      "id": "tabular-benchmark",
+      "slice": "ml-systems",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-tabular-ml-benchmark-human-fe-vs-automl-0",
+          "title": "Tabular ML Benchmark: Human FE vs AutoML",
+          "source": "project",
+          "score": 0.877
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.643697
+        },
+        {
+          "id": "coursework_projects-sports-analytics-modeling-0",
+          "title": "Sports Analytics Modeling",
+          "source": "coursework",
+          "score": 0.636681
+        },
+        {
+          "id": "projects-algorithmic-trust-lab-regime-benchmarking-0",
+          "title": "Algorithmic Trust Lab — Regime Benchmarking",
+          "source": "project",
+          "score": 0.63271
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.62215
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-tabular-ml-benchmark-human-fe-vs-automl-0",
+          "title": "Tabular ML Benchmark: Human FE vs AutoML",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "skills-machine-learning-and-evaluation-0",
+          "title": "Machine Learning and Evaluation",
+          "source": "skills",
+          "score": 0.5346971121171882
+        },
+        {
+          "id": "coursework_projects-sports-analytics-modeling-0",
+          "title": "Sports Analytics Modeling",
+          "source": "coursework",
+          "score": 0.5336808131687659
+        },
+        {
+          "id": "coursework_projects-stock-market-prediction-pipeline-0",
+          "title": "Stock Market Prediction Pipeline",
+          "source": "coursework",
+          "score": 0.5202900730961233
+        },
+        {
+          "id": "page-index-1",
+          "title": "Chinmay Arora | Data Scientist, Applied AI Engineer & Enterprise AI Solutions",
+          "source": "page",
+          "score": 0.5108668627619399
+        }
+      ]
+    },
+    {
+      "id": "transit-coverage",
+      "slice": "mobility",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-twin-cities-transit-reliability-lab-0",
+          "title": "Twin Cities Transit Reliability Lab",
+          "source": "project",
+          "score": 0.877
+        },
+        {
+          "id": "projects-twin-cities-transit-access-replication-0",
+          "title": "Twin Cities Transit Access — Replication",
+          "source": "project",
+          "score": 0.702282
+        },
+        {
+          "id": "experience-m-s-in-data-science-0",
+          "title": "M.S. in Data Science",
+          "source": "experience",
+          "score": 0.603627
+        },
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.568506
+        },
+        {
+          "id": "project_reports-sales-analytics-automation-kpmg-collaboration-0",
+          "title": "Sales Analytics Automation (KPMG Collaboration)",
+          "source": "report",
+          "score": 0.515024
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-twin-cities-transit-reliability-lab-0",
+          "title": "Twin Cities Transit Reliability Lab",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "projects-twin-cities-transit-access-replication-0",
+          "title": "Twin Cities Transit Access — Replication",
+          "source": "project",
+          "score": 0.5862821741413624
+        },
+        {
+          "id": "experience-m-s-in-data-science-0",
+          "title": "M.S. in Data Science",
+          "source": "experience",
+          "score": 0.4746270843316716
+        },
+        {
+          "id": "page-ideas-compliance-twin-index-0",
+          "title": "Compliance Twin - Chinmay Arora",
+          "source": "page",
+          "score": 0.4566957607732425
+        },
+        {
+          "id": "blog-segmentation-3",
+          "title": "Segmentation for Public Sector DX: From Lived Experience Signals to Safer AI Deployment",
+          "source": "blog",
+          "score": 0.455574198643528
+        }
+      ]
+    },
+    {
+      "id": "football-analytics",
+      "slice": "sports",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.5,
+        "ndcg@5": 0.3683554499685479,
+        "mrr@5": 0.5,
+        "map@5": 0.29166666666666663,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 0.75,
+        "ndcg@5": 0.39644975636832896,
+        "mrr@5": 0.5,
+        "map@5": 0.44166666666666665,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "lab_ideas-sports-intelligence-and-transfer-market-media-products-0",
+          "title": "Sports Intelligence and Transfer Market Media Products",
+          "source": "lab",
+          "score": 0.7854
+        },
+        {
+          "id": "projects-skm-football-analytics-0",
+          "title": "SKM Football Analytics",
+          "source": "project",
+          "score": 0.784707
+        },
+        {
+          "id": "coursework_projects-sports-analytics-modeling-0",
+          "title": "Sports Analytics Modeling",
+          "source": "coursework",
+          "score": 0.775445
+        },
+        {
+          "id": "projects-ipl-dash-0",
+          "title": "IPL Dash",
+          "source": "project",
+          "score": 0.76181
+        },
+        {
+          "id": "experience-business-analytics-intern-0",
+          "title": "Business Analytics Intern",
+          "source": "experience",
+          "score": 0.650367
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "lab_ideas-sports-intelligence-and-transfer-market-media-products-0",
+          "title": "Sports Intelligence and Transfer Market Media Products",
+          "source": "lab",
+          "score": 0.7
+        },
+        {
+          "id": "coursework_projects-sports-analytics-modeling-0",
+          "title": "Sports Analytics Modeling",
+          "source": "coursework",
+          "score": 0.679044950064051
+        },
+        {
+          "id": "projects-skm-football-analytics-0",
+          "title": "SKM Football Analytics",
+          "source": "project",
+          "score": 0.6633072613647073
+        },
+        {
+          "id": "projects-ipl-dash-0",
+          "title": "IPL Dash",
+          "source": "project",
+          "score": 0.603410012746303
+        },
+        {
+          "id": "projects-playoff-amateur-football-video-analytics-0",
+          "title": "Playoff — Amateur Football Video Analytics",
+          "source": "project",
+          "score": 0.5824382404359797
+        }
+      ]
+    },
+    {
+      "id": "cricket-dashboard",
+      "slice": "sports",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9828422279067397,
+        "mrr@5": 1.0,
+        "map@5": 0.8333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9737576937588317,
+        "mrr@5": 1.0,
+        "map@5": 0.75,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-ipl-dash-0",
+          "title": "IPL Dash",
+          "source": "project",
+          "score": 0.8824
+        },
+        {
+          "id": "projects-skm-football-analytics-0",
+          "title": "SKM Football Analytics",
+          "source": "project",
+          "score": 0.646631
+        },
+        {
+          "id": "coursework_projects-sports-analytics-modeling-0",
+          "title": "Sports Analytics Modeling",
+          "source": "coursework",
+          "score": 0.593472
+        },
+        {
+          "id": "project_reports-interactive-pac-man-using-mobilenet-0",
+          "title": "Interactive PAC-MAN using MobileNet",
+          "source": "report",
+          "score": 0.547439
+        },
+        {
+          "id": "project_reports-geoai-for-environmental-analysis-0",
+          "title": "GeoAI for Environmental Analysis",
+          "source": "report",
+          "score": 0.544344
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-ipl-dash-0",
+          "title": "IPL Dash",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "projects-successful-india-companion-data-lab-0",
+          "title": "Successful India — Companion Data Lab",
+          "source": "project",
+          "score": 0.5299785993537166
+        },
+        {
+          "id": "projects-skm-football-analytics-0",
+          "title": "SKM Football Analytics",
+          "source": "project",
+          "score": 0.5252307554702461
+        },
+        {
+          "id": "coursework_projects-sports-analytics-modeling-0",
+          "title": "Sports Analytics Modeling",
+          "source": "coursework",
+          "score": 0.5090717806411607
+        },
+        {
+          "id": "blog-ronaldo-impact-13",
+          "title": "Cristiano Ronaldo and Portugal: Impact, Tradeoffs, and the Context Problem in Football Data",
+          "source": "blog",
+          "score": 0.48828787247548955
+        }
+      ]
+    },
+    {
+      "id": "media-localisation",
+      "slice": "media",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-locstack-media-and-lyrics-localisation-0",
+          "title": "Locstack — Media and Lyrics Localisation",
+          "source": "project",
+          "score": 0.828
+        },
+        {
+          "id": "projects-ai-survey-interviewing-tool-0",
+          "title": "AI Survey & Interviewing Tool",
+          "source": "project",
+          "score": 0.535094
+        },
+        {
+          "id": "blog-ai-media-localisation-7",
+          "title": "AI Localisation for Media: Building Culturally Intelligent Global Content Pipelines",
+          "source": "blog",
+          "score": 0.524604
+        },
+        {
+          "id": "project_reports-interactive-pac-man-using-mobilenet-0",
+          "title": "Interactive PAC-MAN using MobileNet",
+          "source": "report",
+          "score": 0.508068
+        },
+        {
+          "id": "project_reports-county-wide-digital-access-segmentation-hennepin-county-dx-ida-0",
+          "title": "County-Wide Digital Access Segmentation (Hennepin County DX + IDA)",
+          "source": "report",
+          "score": 0.488382
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-locstack-media-and-lyrics-localisation-0",
+          "title": "Locstack — Media and Lyrics Localisation",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "blog-ai-media-localisation-7",
+          "title": "AI Localisation for Media: Building Culturally Intelligent Global Content Pipelines",
+          "source": "blog",
+          "score": 0.47060426770881136
+        },
+        {
+          "id": "blog-visualiser_ideas-0",
+          "title": "From Severance-Style Segmentation to a Subcontinent Geo-Visualizer: Designing Richer Human and Spatial Intelligence Systems",
+          "source": "blog",
+          "score": 0.44518303529087344
+        },
+        {
+          "id": "projects-intermission-video-attention-switch-0",
+          "title": "Intermission — Video Attention Switch",
+          "source": "project",
+          "score": 0.4408912490274365
+        },
+        {
+          "id": "page-ideas-operator-memory-cloud-index-0",
+          "title": "Operator Memory Cloud - Chinmay Arora",
+          "source": "page",
+          "score": 0.4348227906614276
+        }
+      ]
+    },
+    {
+      "id": "visual-guidance",
+      "slice": "vision",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.2
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-steplens-camera-guided-task-assistance-0",
+          "title": "StepLens — Camera-Guided Task Assistance",
+          "source": "project",
+          "score": 0.84
+        },
+        {
+          "id": "projects-text-to-visual-breakdown-0",
+          "title": "Text to Visual Breakdown",
+          "source": "project",
+          "score": 0.557577
+        },
+        {
+          "id": "skills-responsible-ai-and-decision-governance-0",
+          "title": "Responsible AI and Decision Governance",
+          "source": "skills",
+          "score": 0.540307
+        },
+        {
+          "id": "coursework_projects-face-mask-detection-using-cnns-0",
+          "title": "Face Mask Detection using CNNs",
+          "source": "coursework",
+          "score": 0.517279
+        },
+        {
+          "id": "blog-engineering-agent-workflows-3",
+          "title": "Engineering Agent Workflows with Persistent State and Human Review",
+          "source": "blog",
+          "score": 0.507554
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-steplens-camera-guided-task-assistance-0",
+          "title": "StepLens — Camera-Guided Task Assistance",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "page-ideas-index-4",
+          "title": "The Lab | Chinmay Arora",
+          "source": "page",
+          "score": 0.46353324740690893
+        },
+        {
+          "id": "blog-CV-for-UPE-2",
+          "title": "Computer Vision for Ultra-weak Photon Emission: A Signal-First Pipeline for Biomedical AI",
+          "source": "blog",
+          "score": 0.4459407748558733
+        },
+        {
+          "id": "projects-text-to-visual-breakdown-0",
+          "title": "Text to Visual Breakdown",
+          "source": "project",
+          "score": 0.4415766490355264
+        },
+        {
+          "id": "projects-aegis-ai-governance-readiness-platform-0",
+          "title": "Aegis AI Governance & Readiness Platform",
+          "source": "project",
+          "score": 0.4409369656231427
+        }
+      ]
+    },
+    {
+      "id": "reciprocal-matching",
+      "slice": "recommendations",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-when-harvey-met-mike-event-matchmaking-0",
+          "title": "When Harvey Met Mike — Event Matchmaking",
+          "source": "project",
+          "score": 0.84
+        },
+        {
+          "id": "projects-stock-analyzer-0",
+          "title": "Stock Analyzer",
+          "source": "project",
+          "score": 0.562245
+        },
+        {
+          "id": "experience-independent-ai-evaluation-research-0",
+          "title": "Independent AI Evaluation Research",
+          "source": "experience",
+          "score": 0.55162
+        },
+        {
+          "id": "experience-m-s-in-data-science-0",
+          "title": "M.S. in Data Science",
+          "source": "experience",
+          "score": 0.532459
+        },
+        {
+          "id": "project_reports-distributed-rag-microservices-mlops-ready-0",
+          "title": "Distributed RAG Microservices (MLOps-Ready)",
+          "source": "report",
+          "score": 0.497077
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-when-harvey-met-mike-event-matchmaking-0",
+          "title": "When Harvey Met Mike — Event Matchmaking",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "projects-stock-analyzer-0",
+          "title": "Stock Analyzer",
+          "source": "project",
+          "score": 0.4452449551067311
+        },
+        {
+          "id": "projects-signalgraph-0",
+          "title": "SignalGraph",
+          "source": "project",
+          "score": 0.4398087066954658
+        },
+        {
+          "id": "projects-skm-football-analytics-0",
+          "title": "SKM Football Analytics",
+          "source": "project",
+          "score": 0.4372425761493462
+        },
+        {
+          "id": "project_reports-distributed-rag-microservices-mlops-ready-0",
+          "title": "Distributed RAG Microservices (MLOps-Ready)",
+          "source": "report",
+          "score": 0.43707741516628795
+        }
+      ]
+    },
+    {
+      "id": "career-research",
+      "slice": "research",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 0.9709505944546686,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0,
+      "missing_label_titles": [],
+      "ranked": [
+        {
+          "id": "projects-data-science-career-audit-0",
+          "title": "Data Science Career Audit",
+          "source": "project",
+          "score": 0.816
+        },
+        {
+          "id": "blog-data-science-career-audit-3",
+          "title": "Data Science as a Career Was Made Up. The Work Was Not.",
+          "source": "blog",
+          "score": 0.671775
+        },
+        {
+          "id": "projects-manufactured-virality-attacker-vs-detector-study-0",
+          "title": "Manufactured Virality — Attacker vs Detector Study",
+          "source": "project",
+          "score": 0.651473
+        },
+        {
+          "id": "experience-financial-analytics-bi-consultant-0",
+          "title": "Financial Analytics & BI Consultant",
+          "source": "experience",
+          "score": 0.58052
+        },
+        {
+          "id": "experience-data-ai-solutions-intern-0",
+          "title": "Data & AI Solutions Intern",
+          "source": "experience",
+          "score": 0.563874
+        }
+      ],
+      "baseline_ranked": [
+        {
+          "id": "projects-data-science-career-audit-0",
+          "title": "Data Science Career Audit",
+          "source": "project",
+          "score": 0.7
+        },
+        {
+          "id": "blog-data-science-career-audit-3",
+          "title": "Data Science as a Career Was Made Up. The Work Was Not.",
+          "source": "blog",
+          "score": 0.5787748403455579
+        },
+        {
+          "id": "projects-manufactured-virality-attacker-vs-detector-study-0",
+          "title": "Manufactured Virality — Attacker vs Detector Study",
+          "source": "project",
+          "score": 0.5104725348531034
+        },
+        {
+          "id": "blog-everyone-is-building-ai-agents-3",
+          "title": "Everyone Is Building AI Agents. Is Anyone Keeping Their Customers?",
+          "source": "blog",
+          "score": 0.5056404839554726
+        },
+        {
+          "id": "blog-data-science-career-audit-17",
+          "title": "Data Science as a Career Was Made Up. The Work Was Not.",
+          "source": "blog",
+          "score": 0.5003825636232033
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "duplicate_rate@5": {
+      "mean": 0.006249999999999999,
+      "low": 0.0,
+      "high": 0.024999999999999994,
+      "n": 32
+    },
+    "explicit_negative_rate@5": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 32
+    },
+    "hit@5": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 32
+    },
+    "map@5": {
+      "mean": 0.7337239583333334,
+      "low": 0.6398437499999999,
+      "high": 0.8315538194444444,
+      "n": 32
+    },
+    "mrr@5": {
+      "mean": 0.9427083333333334,
+      "low": 0.8802083333333334,
+      "high": 1.0,
+      "n": 32
+    },
+    "ndcg@5": {
+      "mean": 0.8994036622068824,
+      "low": 0.8428074817722825,
+      "high": 0.949599930633774,
+      "n": 32
+    },
+    "precision@5": {
+      "mean": 0.35000000000000003,
+      "low": 0.3,
+      "high": 0.40625,
+      "n": 32
+    },
+    "recall@5": {
+      "mean": 0.7916666666666666,
+      "low": 0.703125,
+      "high": 0.8802083333333334,
+      "n": 32
+    },
+    "source_entropy@5": {
+      "mean": 1.6719280948873623,
+      "low": 1.6094280948873623,
+      "high": 1.7344280948873623,
+      "n": 32
+    }
+  },
+  "lexical_baseline_summary": {
+    "duplicate_rate@5": {
+      "mean": 0.03749999999999999,
+      "low": 0.006249999999999999,
+      "high": 0.075,
+      "n": 32
+    },
+    "explicit_negative_rate@5": {
+      "mean": 0.00625,
+      "low": 0.0,
+      "high": 0.018750000000000003,
+      "n": 32
+    },
+    "hit@5": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 32
+    },
+    "map@5": {
+      "mean": 0.7218315972222222,
+      "low": 0.6255208333333333,
+      "high": 0.8166666666666667,
+      "n": 32
+    },
+    "mrr@5": {
+      "mean": 0.9244791666666666,
+      "low": 0.8489583333333334,
+      "high": 0.984375,
+      "n": 32
+    },
+    "ndcg@5": {
+      "mean": 0.8800294668088275,
+      "low": 0.8162705597094007,
+      "high": 0.9359458508173047,
+      "n": 32
+    },
+    "precision@5": {
+      "mean": 0.35000000000000003,
+      "low": 0.3,
+      "high": 0.4,
+      "n": 32
+    },
+    "recall@5": {
+      "mean": 0.8020833333333334,
+      "low": 0.7135416666666666,
+      "high": 0.890625,
+      "n": 32
+    },
+    "source_entropy@5": {
+      "mean": 1.5716837197791889,
+      "low": 1.4405559073332757,
+      "high": 1.7108378604447538,
+      "n": 32
+    }
+  },
+  "slices": {
+    "agents": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 3
+      },
+      "map@5": {
+        "mean": 0.42592592592592593,
+        "low": 0.27777777777777773,
+        "high": 0.5,
+        "n": 3
+      },
+      "mrr@5": {
+        "mean": 0.7777777777777778,
+        "low": 0.3333333333333333,
+        "high": 1.0,
+        "n": 3
+      },
+      "ndcg@5": {
+        "mean": 0.7796705537217836,
+        "low": 0.5043728357394366,
+        "high": 0.9173194127129571,
+        "n": 3
+      },
+      "precision@5": {
+        "mean": 0.26666666666666666,
+        "low": 0.2,
+        "high": 0.4,
+        "n": 3
+      },
+      "recall@5": {
+        "mean": 0.5555555555555556,
+        "low": 0.5,
+        "high": 0.6666666666666666,
+        "n": 3
+      },
+      "source_entropy@5": {
+        "mean": 1.6552614282206954,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 3
+      }
+    },
+    "data-engineering": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "map@5": {
+        "mean": 0.8333333333333333,
+        "low": 0.6666666666666666,
+        "high": 1.0,
+        "n": 2
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "ndcg@5": {
+        "mean": 0.9790207001723417,
+        "low": 0.9580414003446834,
+        "high": 1.0,
+        "n": 2
+      },
+      "precision@5": {
+        "mean": 0.5,
+        "low": 0.4,
+        "high": 0.6,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 0.8333333333333333,
+        "low": 0.6666666666666666,
+        "high": 1.0,
+        "n": 2
+      },
+      "source_entropy@5": {
+        "mean": 1.721928094887362,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 2
+      }
+    },
+    "finance": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "map@5": {
+        "mean": 0.6666666666666666,
+        "low": 0.6666666666666666,
+        "high": 0.6666666666666666,
+        "n": 1
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "ndcg@5": {
+        "mean": 0.9580414003446834,
+        "low": 0.9580414003446834,
+        "high": 0.9580414003446834,
+        "n": 1
+      },
+      "precision@5": {
+        "mean": 0.4,
+        "low": 0.4,
+        "high": 0.4,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 0.6666666666666666,
+        "low": 0.6666666666666666,
+        "high": 0.6666666666666666,
+        "n": 1
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 1
+      }
+    },
+    "governance": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 3
+      },
+      "map@5": {
+        "mean": 0.5,
+        "low": 0.16666666666666666,
+        "high": 1.0,
+        "n": 3
+      },
+      "mrr@5": {
+        "mean": 0.7777777777777778,
+        "low": 0.3333333333333333,
+        "high": 1.0,
+        "n": 3
+      },
+      "ndcg@5": {
+        "mean": 0.7211219183917853,
+        "low": 0.45865970635647857,
+        "high": 0.9594535145926796,
+        "n": 3
+      },
+      "precision@5": {
+        "mean": 0.3333333333333333,
+        "low": 0.2,
+        "high": 0.6,
+        "n": 3
+      },
+      "recall@5": {
+        "mean": 0.6111111111111112,
+        "low": 0.3333333333333333,
+        "high": 1.0,
+        "n": 3
+      },
+      "source_entropy@5": {
+        "mean": 1.788594761554029,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 3
+      }
+    },
+    "healthcare": {
+      "duplicate_rate@5": {
+        "mean": 0.06666666666666665,
+        "low": 0.0,
+        "high": 0.19999999999999996,
+        "n": 3
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 3
+      },
+      "map@5": {
+        "mean": 0.75,
+        "low": 0.5,
+        "high": 0.9166666666666666,
+        "n": 3
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 3
+      },
+      "ndcg@5": {
+        "mean": 0.9613535049102908,
+        "low": 0.9173194127129571,
+        "high": 0.9838988741111756,
+        "n": 3
+      },
+      "precision@5": {
+        "mean": 0.4,
+        "low": 0.2,
+        "high": 0.6,
+        "n": 3
+      },
+      "recall@5": {
+        "mean": 0.8333333333333334,
+        "low": 0.5,
+        "high": 1.0,
+        "n": 3
+      },
+      "source_entropy@5": {
+        "mean": 1.788594761554029,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 3
+      }
+    },
+    "marketing": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "map@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "ndcg@5": {
+        "mean": 0.9860606099064657,
+        "low": 0.9721212198129313,
+        "high": 1.0,
+        "n": 2
+      },
+      "precision@5": {
+        "mean": 0.5,
+        "low": 0.4,
+        "high": 0.6,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 2
+      }
+    },
+    "media": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "map@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "ndcg@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 1
+      }
+    },
+    "ml-systems": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 3
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 3
+      },
+      "map@5": {
+        "mean": 0.8333333333333334,
+        "low": 0.5,
+        "high": 1.0,
+        "n": 3
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 3
+      },
+      "ndcg@5": {
+        "mean": 0.9724398042376524,
+        "low": 0.9173194127129571,
+        "high": 1.0,
+        "n": 3
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 3
+      },
+      "recall@5": {
+        "mean": 0.8333333333333334,
+        "low": 0.5,
+        "high": 1.0,
+        "n": 3
+      },
+      "source_entropy@5": {
+        "mean": 1.6552614282206954,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 3
+      }
+    },
+    "mobility": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "map@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "ndcg@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 1
+      }
+    },
+    "operations": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "map@5": {
+        "mean": 0.41666666666666663,
+        "low": 0.3333333333333333,
+        "high": 0.5,
+        "n": 2
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "ndcg@5": {
+        "mean": 0.8240323793373093,
+        "low": 0.7871546029909718,
+        "high": 0.8609101556836468,
+        "n": 2
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 0.41666666666666663,
+        "low": 0.3333333333333333,
+        "high": 0.5,
+        "n": 2
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 2
+      }
+    },
+    "public-sector": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "map@5": {
+        "mean": 0.9027777777777777,
+        "low": 0.8055555555555555,
+        "high": 1.0,
+        "n": 2
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "ndcg@5": {
+        "mean": 0.9530127177673411,
+        "low": 0.9060254355346823,
+        "high": 1.0,
+        "n": 2
+      },
+      "precision@5": {
+        "mean": 0.5,
+        "low": 0.4,
+        "high": 0.6,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "source_entropy@5": {
+        "mean": 1.721928094887362,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 2
+      }
+    },
+    "rag": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 4
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 4
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 4
+      },
+      "map@5": {
+        "mean": 0.8385416666666666,
+        "low": 0.6,
+        "high": 1.0,
+        "n": 4
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 4
+      },
+      "ndcg@5": {
+        "mean": 0.9415871353839642,
+        "low": 0.8389101243891688,
+        "high": 1.0,
+        "n": 4
+      },
+      "precision@5": {
+        "mean": 0.5,
+        "low": 0.4,
+        "high": 0.7000000000000001,
+        "n": 4
+      },
+      "recall@5": {
+        "mean": 0.9166666666666666,
+        "low": 0.75,
+        "high": 1.0,
+        "n": 4
+      },
+      "source_entropy@5": {
+        "mean": 1.721928094887362,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 4
+      }
+    },
+    "recommendations": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "map@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "ndcg@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 1
+      }
+    },
+    "research": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "map@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "ndcg@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "source_entropy@5": {
+        "mean": 1.5219280948873621,
+        "low": 1.5219280948873621,
+        "high": 1.5219280948873621,
+        "n": 1
+      }
+    },
+    "sports": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 2
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 2
+      },
+      "map@5": {
+        "mean": 0.5625,
+        "low": 0.29166666666666663,
+        "high": 0.8333333333333333,
+        "n": 2
+      },
+      "mrr@5": {
+        "mean": 0.75,
+        "low": 0.5,
+        "high": 1.0,
+        "n": 2
+      },
+      "ndcg@5": {
+        "mean": 0.6755988389376438,
+        "low": 0.3683554499685479,
+        "high": 0.9828422279067397,
+        "n": 2
+      },
+      "precision@5": {
+        "mean": 0.4,
+        "low": 0.4,
+        "high": 0.4,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 0.75,
+        "low": 0.5,
+        "high": 1.0,
+        "n": 2
+      },
+      "source_entropy@5": {
+        "mean": 1.721928094887362,
+        "low": 1.5219280948873621,
+        "high": 1.9219280948873623,
+        "n": 2
+      }
+    },
+    "vision": {
+      "duplicate_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "explicit_negative_rate@5": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "n": 1
+      },
+      "hit@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "map@5": {
+        "mean": 0.5,
+        "low": 0.5,
+        "high": 0.5,
+        "n": 1
+      },
+      "mrr@5": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": 1
+      },
+      "ndcg@5": {
+        "mean": 0.9173194127129571,
+        "low": 0.9173194127129571,
+        "high": 0.9173194127129571,
+        "n": 1
+      },
+      "precision@5": {
+        "mean": 0.2,
+        "low": 0.2,
+        "high": 0.2,
+        "n": 1
+      },
+      "recall@5": {
+        "mean": 0.5,
+        "low": 0.5,
+        "high": 0.5,
+        "n": 1
+      },
+      "source_entropy@5": {
+        "mean": 1.9219280948873623,
+        "low": 1.9219280948873623,
+        "high": 1.9219280948873623,
+        "n": 1
+      }
+    }
+  },
+  "candidate_recall@24": 0.953125,
+  "gates": {
+    "min_ndcg": true
+  }
+}

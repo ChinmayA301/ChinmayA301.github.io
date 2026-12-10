@@ -48,3 +48,9 @@ Two small edge-case fixes accompany the suite: non-object JSON or non-string req
 3. Align query/document sparse encoders and measure the actual production candidate pool with secure traces and fixed index versions.
 4. Preserve retrieved evidence and its limitations through synthesis; align generated and publicly returned evidence sets.
 5. Expand independently adjudicated held-out coverage, including paraphrases, ambiguous company names, multiple prompt-injection positions, provider outages and repeated stochastic generations.
+
+## Baseline v2 — December 10, 2026
+
+The portfolio content changed after the run above (new projects, renamed experience titles), so the corpus hash in `offline-v1.json` no longer matches and paired comparisons against it are refused. Four labels were updated to the renamed titles (commit a77f44f): the Hennepin graduate research role, Independent AI Evaluation Research (formerly the founder role; grade 2 for evaluation, 1 for readiness) and Playoff (formerly AI Football Intelligence & Tracking System).
+
+[baselines/offline-v2.json](baselines/offline-v2.json) is the reference for the current corpus: nDCG@5 0.8994, recall@5 0.7917, MRR@5 0.9427 (lexical surrogate + production reranker, n=32). `offline-v1.json` is kept as the record of the December 9 run. The same caveats apply: development labels, not deployed vector-search accuracy.
