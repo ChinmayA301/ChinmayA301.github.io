@@ -175,9 +175,16 @@
             "Product Prototyping"
         ],
         "topics": [
-            "ai"
+            "ai",
+            "fun"
         ],
-        "featured": false
+        "featured": false,
+        "category": "ai",
+        "repo_note": "Private repository",
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/previews/text-to-visual.jpg"
+        }
     },
     {
         "title": "Known / India — Cultural Discovery",
@@ -476,8 +483,8 @@
         ],
         "category": "ai",
         "shot": {
-            "from": "blog",
-            "src": "/assets/projects/previews/blog-agent-workflows.jpg"
+            "from": "image",
+            "src": "/assets/projects/previews/venture-command.jpg"
         }
     },
     {
@@ -686,7 +693,6 @@
             "ai"
         ],
         "featured": false,
-        "group": "skm",
         "category": "sports",
         "shot": {
             "from": "live",
@@ -836,7 +842,7 @@
         "title": "Job Agents — Application Prep and Contact Research",
         "description": "AI-assisted workflows for job discovery, contact research, venture mapping, application preparation, outreach drafting, and prospect research. Related venture-ops tooling provides daily briefings, project tracking, and draft-and-approve communications.",
         "role": "AI Automation Consultant / Product Builder",
-        "result": "Organized opportunity research and communications into reviewable stages. Application preparation and outreach drafts are distinguished from verified submission or sending; adoption and productivity improvements have not been measured.",
+        "result": "Built an eval harness on 2026-12-07: 155 golden cases across 8 suites (contact safety, role family, gates, parsing, prefilter, region, resume pick, validator), a trace audit that checks every generated application packet against standing rules, and an LLM-drift check that re-scores frozen match cases. The first run passed 89% and caught 17 pipeline bugs; after fixes the golden suites pass 100%, with regressions tracked against a saved baseline. Nothing is submitted or sent without a person clicking.",
         "why": "Keeps opportunity evidence, prior context, and consequential communications available for human review.",
         "stack": "Python, workflow automation, opportunity research, evidence logging, human approval",
         "status": "Research prototype",
@@ -846,10 +852,10 @@
         ],
         "privacy": "Capability described without exposing customer lists, prompts, workflows, or private code.",
         "tags": [
-            "AI Agents",
-            "Lead Discovery",
-            "Opportunity Research",
-            "Workflow Automation"
+            "Agent Orchestration",
+            "Eval Harness",
+            "Regression Testing",
+            "Human Approval"
         ],
         "topics": [
             "ai"
@@ -857,11 +863,11 @@
         "featured": false,
         "category": "ai",
         "shot": {
-            "from": "repo",
-            "repo": "ChinmayA301/job-agents",
-            "desc": "Personal job-search agents: application prep and form filling, plus a verified contact finder. Nothing is sent without a person clicking Submit."
+            "from": "image",
+            "src": "/assets/projects/previews/job-agents-architecture.jpg"
         },
-        "repo_note": "Private repository"
+        "repo_note": "Private repository",
+        "summary": "Agents for sourcing, prep, contacts and outreach, run from one command center and checked by an eval harness."
     },
     {
         "title": "AI Governance Setup for Regulated Teams",
@@ -1099,7 +1105,6 @@
             "ds",
             "ml"
         ],
-        "group": "skm",
         "category": "sports",
         "shot": {
             "from": "image",
@@ -1887,6 +1892,76 @@
             "from": "image",
             "src": "/assets/projects/previews/manufactured-virality.jpg",
             "url": "https://github.com/ChinmayA301/manufactured-virality"
+        }
+    },
+    {
+        "title": "Twin Cities Transit Access — Replication",
+        "description": "Scaled-down rerun of the Accessibility Observatory's Access Across America method: how many jobs each block group can reach by walking plus scheduled transit, averaged over every departure minute from 7:00 to 8:59 AM.",
+        "summary": "How many jobs can you reach by transit in the Twin Cities? A replication exercise, not original research.",
+        "stack": "Python, GTFS, r5py, census LODES, interactive map",
+        "status": "Live interactive",
+        "link": "https://app.chinmayarora.com/blog-artifacts/twin-cities-transit-access/",
+        "links": [
+            {
+                "label": "Live map",
+                "url": "https://app.chinmayarora.com/blog-artifacts/twin-cities-transit-access/"
+            },
+            {
+                "label": "GitHub",
+                "url": "https://github.com/ChinmayA301/blog-artifacts/tree/main/twin-cities-transit-access"
+            }
+        ],
+        "tags": [
+            "Accessibility",
+            "Transit",
+            "Geospatial"
+        ],
+        "category": "geo",
+        "topics": [
+            "geo",
+            "civic",
+            "dashboards",
+            "de"
+        ],
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/transit-access.jpg",
+            "url": "https://app.chinmayarora.com/blog-artifacts/twin-cities-transit-access/"
+        }
+    },
+    {
+        "title": "AEGIS-R-003 — The AI Agent Paradox",
+        "description": "Exploratory data study of AI agent adoption, retention and workflow suitability: an 18-source evidence registry, a 54-product market map, 360 coded reviews and controlled synthetic workflow trials.",
+        "summary": "Is anyone keeping their AI-agent customers? Retention evidence, a market map and workflow trials.",
+        "result": "In 60 synthetic workflow fixtures, deterministic rules scored 60/60 while an on-device model scored 15/60 (direct prompt) and 18/60 (worked examples).",
+        "stack": "Python, pandas, bootstrap intervals, review coding, Swift on-device model",
+        "status": "Release 0.2 · public data and code",
+        "link": "https://brainvomit.blog/everyone-is-building-ai-agents/",
+        "links": [
+            {
+                "label": "Write-up",
+                "url": "https://brainvomit.blog/everyone-is-building-ai-agents/"
+            },
+            {
+                "label": "GitHub",
+                "url": "https://github.com/ChinmayA301/blog-artifacts/tree/main/aegis-r-003"
+            }
+        ],
+        "tags": [
+            "AI Agents",
+            "Retention",
+            "Market Research"
+        ],
+        "category": "eval",
+        "topics": [
+            "eval",
+            "ds",
+            "ai"
+        ],
+        "shot": {
+            "from": "image",
+            "src": "/assets/projects/previews/aegis-r-003.jpg",
+            "url": "https://brainvomit.blog/everyone-is-building-ai-agents/"
         }
     }
 ]
