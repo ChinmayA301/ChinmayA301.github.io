@@ -17,6 +17,11 @@ sitemap: false
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>{{ '/contact/' | absolute_url }}</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
   {% for post in site.posts %}
   <url>
     <loc>{{ post.url | absolute_url }}</loc>

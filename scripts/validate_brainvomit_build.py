@@ -15,6 +15,7 @@ def fail(message: str) -> None:
 output = Path(sys.argv[1] if len(sys.argv) > 1 else "_site_brainvomit")
 required = [
     output / "index.html",
+    output / "contact" / "index.html",
     output / "privacy" / "index.html",
     output / "robots.txt",
     output / "sitemap.xml",
@@ -65,8 +66,18 @@ if "https://brainvomit.blog/" not in sitemap:
     fail("sitemap does not contain the new domain")
 if "app.chinmayarora.com/blog" in sitemap:
     fail("sitemap still contains legacy blog URLs")
-if sitemap.count("<loc>") != len(list(Path("_posts").glob("*.md"))) + 2:
-    fail("sitemap must contain only the publication home, privacy page, and posts")
+if sitemap.count("<loc>") != len(list(Path("_posts").glob("*.md"))) + 3:
+    fail("sitemap must contain only the publication home, contact page, privacy page, and posts")
+
+if '<a href="/contact/">Contact</a>' not in (output / "index.html").read_text(encoding="utf-8"):
+    fail("publication home must link to the contact page")
+
+contact = (output / "contact" / "index.html").read_text(encoding="utf-8")
+if not re.search(
+    r'<!--email_off-->\s*<a href="mailto:contact@brainvomit\.blog">contact@brainvomit\.blog</a>\s*<!--/email_off-->',
+    contact,
+):
+    fail("contact page must expose the email address without Cloudflare's decoder")
 
 robots = (output / "robots.txt").read_text(encoding="utf-8")
 if "Sitemap: https://brainvomit.blog/sitemap.xml" not in robots:

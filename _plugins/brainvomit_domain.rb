@@ -34,6 +34,8 @@ module BrainVomit
           rewrite_page(site, page, "/newsletter/confirmed/", "/blog/newsletter/confirmed/")
         when "blog/privacy.md"
           rewrite_page(site, page, "/privacy/", "/blog/privacy/")
+        when "blog/contact.html"
+          rewrite_page(site, page, "/contact/", "/blog/contact/")
         end
       end
     end
