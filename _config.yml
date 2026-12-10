@@ -3,7 +3,7 @@ email: chinmayarora2001@gmail.com
 description: >-
   Chinmay Arora's portfolio and research notes on AI engineering, stateful agent workflows, data science, AI governance, retrieval, evaluation, and analytics engineering.
 baseurl: ""
-url: "https://app.chinmayarora.com"
+url: "https://chinmayarora.com"
 blog_root: "https://brainvomit.blog/"
 default_og_image: "/assets/images/default-og.png"
 lang: en_US
@@ -49,7 +49,7 @@ seo:
   links:
     - https://www.linkedin.com/in/chinmay-arora-27682211b/
     - https://github.com/ChinmayA301
-    - https://app.chinmayarora.com/
+    - https://chinmayarora.com/
     - https://aegisai-5wz.pages.dev
 
 social:

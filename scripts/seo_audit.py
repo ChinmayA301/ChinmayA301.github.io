@@ -18,9 +18,9 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 
-DEFAULT_SITEMAP = "https://app.chinmayarora.com/sitemap.xml"
+DEFAULT_SITEMAP = "https://chinmayarora.com/sitemap.xml"
 DEFAULT_OUTDIR = Path("audit_output")
-USER_AGENT = "SEO-Self-Audit/2.0 (+https://app.chinmayarora.com)"
+USER_AGENT = "SEO-Self-Audit/2.0 (+https://chinmayarora.com)"
 REQUEST_TIMEOUT = 20
 POLITE_DELAY_SEC = 0.35
 MIN_DESCRIPTION_CHARS = 80
@@ -235,7 +235,7 @@ def write_csv(audits: list[PageAudit], path: Path) -> None:
 def write_report(audits: list[PageAudit], path: Path) -> None:
     total = len(audits)
     lines = [
-        "# SEO Audit Report - app.chinmayarora.com", "", f"**Total pages audited:** {total}", "",
+        "# SEO Audit Report - chinmayarora.com", "", f"**Total pages audited:** {total}", "",
         "## Aggregate view", "",
         f"- Missing meta description: **{sum(not item.description for item in audits)}/{total}**",
         f"- Missing og:image: **{sum(not item.has_og_image for item in audits)}/{total}**",

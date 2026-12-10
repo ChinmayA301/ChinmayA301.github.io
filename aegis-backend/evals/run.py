@@ -319,7 +319,7 @@ def main():
     live_parser = sub.add_parser("live", help="Explicitly make quota-consuming HTTP calls to a deployed or local Worker")
     live_parser.add_argument("--suite", type=Path, default=SUITE_PATH)
     live_parser.add_argument("--endpoint", required=True)
-    live_parser.add_argument("--origin", default="https://app.chinmayarora.com")
+    live_parser.add_argument("--origin", default="https://chinmayarora.com")
     live_parser.add_argument("--case", action="append")
     live_parser.add_argument("--limit", type=bounded_int(1, 38), default=3)
     live_parser.add_argument("--repeat", type=bounded_int(1, 3), default=1)

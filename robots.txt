@@ -1,5 +1,5 @@
 # =============================================================================
-# robots.txt for app.chinmayarora.com
+# robots.txt for chinmayarora.com
 #
 # Intent:
 #   - Allow all search engines and AI crawlers to index and reference this site.
@@ -23,4 +23,4 @@ Disallow: /aegis-backend/
 Disallow: /cdn-cgi/
 
 # -- Sitemap ------------------------------------------------------------------
-Sitemap: https://app.chinmayarora.com/sitemap.xml
+Sitemap: https://chinmayarora.com/sitemap.xml

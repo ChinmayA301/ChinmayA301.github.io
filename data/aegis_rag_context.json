@@ -10,7 +10,7 @@
     {
         "title": "Aegis Strategy Page",
         "type": "aegis",
-        "url": "https://app.chinmayarora.com/ideas/aegis-ai-strategy/",
+        "url": "https://chinmayarora.com/ideas/aegis-ai-strategy/",
         "summary": "Portfolio strategy page for the Aegis governance workstream.",
         "description": "The Aegis strategy page frames Chinmay's governance work as a practical operating layer for regulated AI adoption: policy-to-control mapping, readiness scoring, risk ownership, review gates, evidence trails, and deployment-readiness artifacts. It should be treated as a key source when visitors ask about AI governance, public-sector AI, regulated AI deployment, audit preparation, or strategy leadership.",
         "tags": ["Aegis", "AI Strategy", "Governance", "Risk", "Readiness"]
@@ -26,7 +26,7 @@
     {
         "title": "Chinmay Arora Role Fit: AI Engineering, Data Science, Analytics, and Governance",
         "type": "profile",
-        "url": "https://app.chinmayarora.com/",
+        "url": "https://chinmayarora.com/",
         "summary": "Core positioning for Chinmay's portfolio assistant.",
         "description": "Chinmay Arora works across AI engineering, data science, data analysis, analytics engineering, and AI governance strategy. Relevant experience includes building AI and analytics systems, responsible ML evaluation, BI dashboards, compliance-aware AI strategy, RAG and retrieval systems, venture exploration, and privacy-safe presentation of private product work.",
         "tags": ["Data Scientist", "Data Analyst", "AI Engineer", "AI Governance", "Analytics Engineering"]

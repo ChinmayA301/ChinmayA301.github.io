@@ -4,17 +4,17 @@
 
 ## Canonical Entry Points
 
-- [Portfolio Home](https://app.chinmayarora.com/): Main portfolio landing page for professional profile, selected projects, experience, and technical writing.
-- [Projects](https://app.chinmayarora.com/projects/): Public and privacy-safe project index. Public repos are linked; private work is described at product/outcome level only.
-- [Experience](https://app.chinmayarora.com/experience/): Work and education timeline.
-- [The Lab](https://app.chinmayarora.com/ideas/): Venture and product concept showcase.
+- [Portfolio Home](https://chinmayarora.com/): Main portfolio landing page for professional profile, selected projects, experience, and technical writing.
+- [Projects](https://chinmayarora.com/projects/): Public and privacy-safe project index. Public repos are linked; private work is described at product/outcome level only.
+- [Experience](https://chinmayarora.com/experience/): Work and education timeline.
+- [The Lab](https://chinmayarora.com/ideas/): Venture and product concept showcase.
 - [Blog](https://brainvomit.blog/): Technical essays on AI systems, governance, retrieval, evaluation, and strategy.
-- [Coursework](https://app.chinmayarora.com/coursework/): MS and B.Tech academic project work linked to public repositories where available.
+- [Coursework](https://chinmayarora.com/coursework/): MS and B.Tech academic project work linked to public repositories where available.
 
 ## Highlighted Work
 
 - [Technical Report 001: Behavioral Policy Conformance Testing for Enterprise AI Systems](https://brainvomit.blog/behavioral-policy-conformance-enterprise-ai/): A synthetic end-to-end validation of the Aegis evidence protocol, connecting atomic policy claims, repeated trials, a control condition, confidence bounds, human authorization thresholds, and a sealed deployment evidence bundle. It does not claim real-model conformance or regulatory compliance.
-- [Aegis AI Governance & Readiness](https://app.chinmayarora.com/ideas/aegis-ai-strategy/): Highlighted governance workstream covering readiness scorecards, risk registers, human-review gates, audit evidence, monitoring, and executive-ready AI adoption artifacts. Live surfaces: [Aegis app](https://aegisai-5wz.pages.dev) and [readiness survey](https://aegis-survey.vercel.app).
+- [Aegis AI Governance & Readiness](https://chinmayarora.com/ideas/aegis-ai-strategy/): Highlighted governance workstream covering readiness scorecards, risk registers, human-review gates, audit evidence, monitoring, and executive-ready AI adoption artifacts. Live surfaces: [Aegis app](https://aegisai-5wz.pages.dev) and [readiness survey](https://aegis-survey.vercel.app).
 - [PolyRAG](https://github.com/ChinmayA301/PolyRAG): Multi-model RAG over public AI-governance documents with citation-grounded answers, FAISS retrieval, OCR fallback, FastAPI, Docker, and a hosted Hugging Face demo at https://chinmaya301-polyrag.hf.space.
 - [Operations Control Tower](https://github.com/ChinmayA301/Operations-Control-Tower): Operations analytics on real Olist data with SQL star schema, supplier risk score, Great Expectations checks, and Looker Studio-ready marts.
 - [Healthcare Readmission Risk with Fairness & Calibration](https://github.com/ChinmayA301/Risk-Prediction-with-Fairness-Geography): Responsible-AI risk-modeling prototype with leakage control, calibration, Fairlearn subgroup checks, SHAP, and model-card limitations.
@@ -51,7 +51,7 @@ The Lab is Chinmay Arora's founder exploration dossier. It connects the work thr
 
 Relevant public writing and surfaces:
 
-- [Aegis AI Strategy](https://app.chinmayarora.com/ideas/aegis-ai-strategy/): AI governance and readiness workstream.
+- [Aegis AI Strategy](https://chinmayarora.com/ideas/aegis-ai-strategy/): AI governance and readiness workstream.
 - [Text-to-AR Utility Systems](https://brainvomit.blog/text-to-ar-human-centered-standard/): Human-centered AR and spatial interface framing.
 - [Simulation Engineering for AI](https://brainvomit.blog/simulation-engineering-ai/): Proxy data, simulation, and decision systems under imperfect information.
 - [Successful Key Moment Metric](https://brainvomit.blog/successful-key-moment-metric/): Football intelligence and sports analytics framing.

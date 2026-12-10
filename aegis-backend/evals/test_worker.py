@@ -237,8 +237,8 @@ class RankingBehaviorTests(unittest.TestCase):
         self.assertEqual(entry.sparse_vector_from_text(""), {"indices": [], "values": []})
 
     def test_normalized_evidence_links_preserve_path_and_fragment(self):
-        self.assertEqual(entry.normalize_match_url("Report", "https://chinmayarora.com/reports/?q=1#demo"),
-                         "https://app.chinmayarora.com/reports/?q=1#demo")
+        self.assertEqual(entry.normalize_match_url("Report", "https://app.chinmayarora.com/reports/?q=1#demo"),
+                         "https://chinmayarora.com/reports/?q=1#demo")
         self.assertEqual(entry.normalize_match_url("Aegis", "https://example.org"), entry.AEGIS_LIVE_URL)
 
 

@@ -122,7 +122,7 @@
         try {
             const u = new URL(url, location.origin);
             if (u.hostname === "github.com") return `github.com${u.pathname.replace(/\/$/, "")}`;
-            if (u.origin === location.origin) return `app.chinmayarora.com${u.pathname}`;
+            if (u.origin === location.origin) return `${location.hostname}${u.pathname}`;
             return u.hostname.replace(/^www\./, "") + (u.pathname.length > 1 ? u.pathname.replace(/\/$/, "") : "");
         } catch (e) { return url; }
     }

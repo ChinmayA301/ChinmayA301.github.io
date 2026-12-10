@@ -5,7 +5,7 @@ url: "https://brainvomit.blog"
 baseurl: ""
 brainvomit_mode: true
 blog_root: "/"
-portfolio_url: "https://app.chinmayarora.com"
+portfolio_url: "https://chinmayarora.com"
 permalink: /:title/
 plugins: []
 
@@ -69,7 +69,7 @@ seo:
   links:
     - https://www.linkedin.com/in/chinmay-arora-27682211b/
     - https://github.com/ChinmayA301
-    - https://app.chinmayarora.com/
+    - https://chinmayarora.com/
 
 social:
   name: Chinmay Arora

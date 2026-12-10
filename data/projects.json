@@ -273,7 +273,7 @@
             },
             {
                 "label": "Live observatory",
-                "url": "https://app.chinmayarora.com/live-data-lab/observatories/seismic/"
+                "url": "https://chinmayarora.com/live-data-lab/observatories/seismic/"
             },
             {
                 "label": "Live pipeline status",
@@ -1812,7 +1812,7 @@
             "Data Quality"
         ],
         "stack": "GitHub Actions, GitHub Pages, Node.js, SQLite, TypeScript, GTFS Realtime, D3, Leaflet",
-        "link": "https://app.chinmayarora.com/live-data-lab/observatories/transit/",
+        "link": "https://chinmayarora.com/live-data-lab/observatories/transit/",
         "links": [
             {
                 "label": "GitHub",
@@ -1820,7 +1820,7 @@
             },
             {
                 "label": "Live lab",
-                "url": "https://app.chinmayarora.com/live-data-lab/observatories/transit/"
+                "url": "https://chinmayarora.com/live-data-lab/observatories/transit/"
             }
         ],
         "featured": true,
@@ -1903,11 +1903,11 @@
         "summary": "How many jobs can you reach by transit in the Twin Cities? A replication exercise, not original research.",
         "stack": "Python, GTFS, r5py, census LODES, interactive map",
         "status": "Live interactive",
-        "link": "https://app.chinmayarora.com/blog-artifacts/twin-cities-transit-access/",
+        "link": "https://chinmayarora.com/blog-artifacts/twin-cities-transit-access/",
         "links": [
             {
                 "label": "Live map",
-                "url": "https://app.chinmayarora.com/blog-artifacts/twin-cities-transit-access/"
+                "url": "https://chinmayarora.com/blog-artifacts/twin-cities-transit-access/"
             },
             {
                 "label": "GitHub",
@@ -1929,7 +1929,7 @@
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/transit-access.jpg",
-            "url": "https://app.chinmayarora.com/blog-artifacts/twin-cities-transit-access/"
+            "url": "https://chinmayarora.com/blog-artifacts/twin-cities-transit-access/"
         }
     },
     {
@@ -1994,13 +1994,13 @@
             },
             {
                 "label": "Try it on the homepage",
-                "url": "https://app.chinmayarora.com/"
+                "url": "https://chinmayarora.com/"
             }
         ],
         "shot": {
             "from": "live",
             "src": "/assets/projects/previews/cai-architect.jpg",
-            "url": "https://app.chinmayarora.com/"
+            "url": "https://chinmayarora.com/"
         }
     }
 ]

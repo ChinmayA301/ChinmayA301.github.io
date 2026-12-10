@@ -5,7 +5,7 @@ seo_title: "Ad Delivery and Entertainment Economies"
 description: "A research exploration into how recommendation systems, modular entertainment, and platform-controlled ad delivery could reshape creator and media economics."
 summary: "This lab entry investigates a possible shift from creator-led attention capture toward platform-led attention architecture, where recommendation, sequencing, personalization, and ad orchestration become the main control layer."
 permalink: /ideas/ad-delivery-systems/
-canonical_url: "https://app.chinmayarora.com/ideas/ad-delivery-systems/"
+canonical_url: "https://chinmayarora.com/ideas/ad-delivery-systems/"
 stage: "Research Exploration"
 methods: "Platform Strategy + Recommendation Systems"
 domain: "Media Systems, Advertising, Attention Economics"

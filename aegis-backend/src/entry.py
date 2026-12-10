@@ -15,7 +15,7 @@ ALLOWED_ORIGINS = {
     "https://app.chinmayarora.com",
     "https://chinmayarora.com",
 }
-APP_SITE_URL = "https://app.chinmayarora.com"
+APP_SITE_URL = "https://chinmayarora.com"
 AEGIS_LIVE_URL = "https://aegisai-5wz.pages.dev"
 CORS_HEADERS = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -169,7 +169,7 @@ def build_cors_headers(origin: str | None) -> dict[str, str]:
     if origin in ALLOWED_ORIGINS:
         headers["Access-Control-Allow-Origin"] = origin
     else:
-        headers["Access-Control-Allow-Origin"] = "https://app.chinmayarora.com"
+        headers["Access-Control-Allow-Origin"] = APP_SITE_URL
     return headers
 
 
@@ -188,7 +188,7 @@ def normalize_match_url(title: str | None, url: str | None) -> str:
         return APP_SITE_URL
 
     parsed = urlparse(raw_url)
-    if parsed.netloc in {"chinmayarora.com", "www.chinmayarora.com"}:
+    if parsed.netloc in {"app.chinmayarora.com", "chinmayarora.com", "www.chinmayarora.com"}:
         path = parsed.path or "/"
         suffix = ""
         if parsed.query:

@@ -9,7 +9,7 @@ summary: "A written policy in the system prompt is the most common AI governance
 categories: [AI-Governance, Applied-Research, LLM-Evaluation]
 tags: [Aegis, AI-Governance, Policy-Conformance, LLM-Evaluation, Agent-Monitoring, Deployment-Evidence, Benchmark]
 permalink: /blog/aegis-periodic-conformance-six-frontier-models/
-canonical_url: "https://app.chinmayarora.com/blog/aegis-periodic-conformance-six-frontier-models/"
+canonical_url: "https://chinmayarora.com/blog/aegis-periodic-conformance-six-frontier-models/"
 og_image: "/assets/images/og-aegis-ai-governance.png"
 image_alt: "Aegis periodic conformance recheck: policy and control conditions across six frontier models feeding an evidence gate and a runtime agent monitor."
 lang: "en"

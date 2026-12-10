@@ -20,7 +20,7 @@ from pinecone_text.sparse import BM25Encoder
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "_posts"
 DEFAULT_DATA_DIR = ROOT / "data"
-APP_SITE_URL = "https://app.chinmayarora.com"
+APP_SITE_URL = "https://chinmayarora.com"
 DEFAULT_EMBED_MODEL = "models/gemini-embedding-001"
 SUMMARY_MODEL = "models/gemini-2.5-flash"
 CHUNK_WORDS = 220
@@ -973,7 +973,7 @@ def document_priority(document: dict[str, Any]) -> int:
         score += 16
     if any(token in searchable for token in ["python", "sql", "machine learning", "analytics", "rag", "power bi"]):
         score += 10
-    if "app.chinmayarora.com" in searchable:
+    if any(host in searchable for host in PORTFOLIO_HOSTS):
         score += 8
     return score
 

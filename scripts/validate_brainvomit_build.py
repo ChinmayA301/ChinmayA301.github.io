@@ -64,7 +64,7 @@ if broken_internal_links:
 sitemap = (output / "sitemap.xml").read_text(encoding="utf-8")
 if "https://brainvomit.blog/" not in sitemap:
     fail("sitemap does not contain the new domain")
-if "app.chinmayarora.com/blog" in sitemap:
+if any(f"{host}/blog/" in sitemap for host in ("app.chinmayarora.com", "chinmayarora.com")):
     fail("sitemap still contains legacy blog URLs")
 if sitemap.count("<loc>") != len(list(Path("_posts").glob("*.md"))) + 3:
     fail("sitemap must contain only the publication home, contact page, privacy page, and posts")

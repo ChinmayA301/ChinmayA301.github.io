@@ -60,7 +60,7 @@ def assert(condition, message)
 end
 
 site = {
-  "url" => "https://app.chinmayarora.com",
+  "url" => "https://chinmayarora.com",
   "title" => "Chinmay Arora",
   "lang" => "en_US",
   "description" => "AI engineering and data science portfolio",

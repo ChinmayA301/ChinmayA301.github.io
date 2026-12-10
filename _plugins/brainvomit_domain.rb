@@ -83,10 +83,11 @@ Jekyll::Hooks.register %i[pages documents], :post_render do |item|
   site = item.site
   next unless item.output.is_a?(String)
 
-  portfolio_url = site.config.fetch("portfolio_url", "https://app.chinmayarora.com").sub(%r{/\z}, "")
+  portfolio_url = site.config.fetch("portfolio_url", "https://chinmayarora.com").sub(%r{/\z}, "")
   output = item.output
 
   output.gsub!("https://app.chinmayarora.com/blog/", "https://brainvomit.blog/")
+  output.gsub!("#{portfolio_url}/blog/", "https://brainvomit.blog/")
   if site.config["brainvomit_mode"]
     output.gsub!(/(href|src|data-share-url)=(['"])\/blog\//, '\\1=\\2/')
   else
