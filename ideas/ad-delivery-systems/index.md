@@ -1,6 +1,7 @@
 ---
 layout: lab
 title: "Ad Delivery Systems, Attention Capture, and Platform-Controlled Entertainment Economies"
+seo_title: "Ad Delivery and Entertainment Economies"
 description: "A research exploration into how recommendation systems, modular entertainment, and platform-controlled ad delivery could reshape creator and media economics."
 summary: "This lab entry investigates a possible shift from creator-led attention capture toward platform-led attention architecture, where recommendation, sequencing, personalization, and ad orchestration become the main control layer."
 permalink: /ideas/ad-delivery-systems/

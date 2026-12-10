@@ -7683,3 +7683,9 @@ html[data-theme="light"] .giscus-frame {
 #skills.is-return-compact .capability-sticky-stage {
     position: relative;
 }
+
+/* Tap targets: at least 24px for standalone links (WCAG 2.5.8) */
+.work-links a,
+.work-topic-links a { display: inline-flex; align-items: center; min-height: 24px; }
+.projects-header .editorial-link { display: flex; align-items: center; min-height: 24px; }
+.navbar-brand { min-width: 24px; padding-inline: 4px; margin-inline-start: -4px; }

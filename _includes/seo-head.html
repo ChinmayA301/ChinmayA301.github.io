@@ -1,4 +1,4 @@
-{%- assign seo_title = page.title | default: site.title -%}
+{%- assign seo_title = page.seo_title | default: page.title | default: site.title -%}
 {%- assign seo_description = page.description
   | default: page.summary
   | default: page.excerpt

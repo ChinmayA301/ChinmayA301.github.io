@@ -18,6 +18,7 @@ plugins:
   - jekyll-sitemap
 
 exclude:
+  - aegis-backend
   - live-data
   - docs/FOOTBALL_MATCH_PULSE_PLAN.md
   - docs/LIVE_DATA_AUDIT.md

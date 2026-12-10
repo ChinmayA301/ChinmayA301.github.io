@@ -1,6 +1,7 @@
 ---
 layout: lab
 title: "Visual Overlay AI for Shopping, Grooming, and Guided Personal Interfaces"
+seo_title: "Visual Overlay AI for Try-On and Grooming"
 description: "A lab-stage exploration of personal visual overlay interfaces for try-on, grooming guidance, and mirror-like AI coaching."
 summary: "This concept explores a reusable personal visual model that could support product try-on, grooming previews, and guided instruction through AI-powered overlays. It is framed as an R&D direction, not a shipped product."
 permalink: /ideas/visual-overlay-ai/
