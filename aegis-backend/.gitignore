@@ -68,3 +68,6 @@ __pycache__/
 python_modules/
 .venv/
 .venv-workers/
+
+# Evaluation captures can contain generated answers or manual review annotations.
+/evals/results/

@@ -1,0 +1,1050 @@
+{
+  "schema_version": 1,
+  "mode": "offline_lexical_surrogate",
+  "created_at": "2026-12-10T05:04:44.739638+00:00",
+  "suite_hash": "1a70e74a0a59d530d560cc0835cf9d033cfee8c816e3e8ac11c209cd69f2512d",
+  "corpus_hash": "d3858d3e4e1ed16fa20e1d9e447c39cf5b077927610fd6cadec00e5b0b745354",
+  "pipeline_hash": "bdfb080b71e2644a3a79490a85013d609275848443a1d7421755725683f7ac69",
+  "evaluator_hash": "2d027d45c5d15454a6e8822b0d9e9c2022583b307fe44c3d86e3c56af82cf560",
+  "revision": "1eb21eef7b581ae6589fb21e608ba520d1a80bb2",
+  "python": "3.12.13",
+  "dependency_versions": {
+    "httpx": "0.28.1",
+    "pinecone": "10.3.0",
+    "pinecone-text": "0.11.0",
+    "PyYAML": "6.0.3"
+  },
+  "corpus": {
+    "raw_chunks": 668,
+    "indexed_chunks": 224,
+    "unique_titles": 166,
+    "sources": {
+      "project": 50,
+      "experience": 10,
+      "report": 13,
+      "blog": 91,
+      "lab": 21,
+      "coursework": 13,
+      "skills": 5,
+      "page": 20,
+      "resume": 1
+    }
+  },
+  "summary": {
+    "duplicate_rate@5": {
+      "mean": 0.006249999999999999,
+      "low": 0.0,
+      "high": 0.024999999999999994,
+      "n": 32
+    },
+    "explicit_negative_rate@5": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 32
+    },
+    "hit@5": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 32
+    },
+    "map@5": {
+      "mean": 0.7549479166666666,
+      "low": 0.6666666666666666,
+      "high": 0.8454427083333333,
+      "n": 32
+    },
+    "mrr@5": {
+      "mean": 0.9583333333333334,
+      "low": 0.8958333333333334,
+      "high": 1.0,
+      "n": 32
+    },
+    "ndcg@5": {
+      "mean": 0.9025524421150487,
+      "low": 0.851890145124949,
+      "high": 0.9502539774546046,
+      "n": 32
+    },
+    "precision@5": {
+      "mean": 0.3625,
+      "low": 0.30625,
+      "high": 0.425,
+      "n": 32
+    },
+    "recall@5": {
+      "mean": 0.8098958333333334,
+      "low": 0.7239583333333334,
+      "high": 0.890625,
+      "n": 32
+    },
+    "source_entropy@5": {
+      "mean": 1.7094280948873621,
+      "low": 1.6344280948873622,
+      "high": 1.7844280948873623,
+      "n": 32
+    }
+  },
+  "lexical_baseline_summary": {
+    "duplicate_rate@5": {
+      "mean": 0.03749999999999999,
+      "low": 0.006249999999999999,
+      "high": 0.075,
+      "n": 32
+    },
+    "explicit_negative_rate@5": {
+      "mean": 0.00625,
+      "low": 0.0,
+      "high": 0.018750000000000003,
+      "n": 32
+    },
+    "hit@5": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 32
+    },
+    "map@5": {
+      "mean": 0.7282118055555555,
+      "low": 0.6379774305555556,
+      "high": 0.8209201388888889,
+      "n": 32
+    },
+    "mrr@5": {
+      "mean": 0.9244791666666666,
+      "low": 0.8489583333333334,
+      "high": 0.984375,
+      "n": 32
+    },
+    "ndcg@5": {
+      "mean": 0.8823443139408184,
+      "low": 0.8204494816535356,
+      "high": 0.9366574471548182,
+      "n": 32
+    },
+    "precision@5": {
+      "mean": 0.35625,
+      "low": 0.30625,
+      "high": 0.40625,
+      "n": 32
+    },
+    "recall@5": {
+      "mean": 0.8125,
+      "low": 0.7291666666666666,
+      "high": 0.8932291666666666,
+      "n": 32
+    },
+    "source_entropy@5": {
+      "mean": 1.5514017666677105,
+      "low": 1.3841837197791889,
+      "high": 1.7139017666677105,
+      "n": 32
+    }
+  },
+  "candidate_recall@24": 0.9791666666666666,
+  "limitations": [
+    "Lexical candidate generation with synthetic scores; not production vector retrieval.",
+    "Author-authored development labels are incomplete, not independently adjudicated.",
+    "Bootstrap intervals describe this fixed suite, not population generalization.",
+    "No generated answers, external services, or workerd runtime are exercised."
+  ],
+  "cases": [
+    {
+      "id": "ops-delivery",
+      "slice": "operations",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.8609101556836468,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.8609101556836468,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 2.321928094887362,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 0.6666666666666666,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "ops-inventory",
+      "slice": "operations",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.7871546029909718,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9176601606601069,
+        "mrr@5": 1.0,
+        "map@5": 0.7,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "finance-reconciliation",
+      "slice": "finance",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "finance-documents",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.8,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9811350423502985,
+        "mrr@5": 1.0,
+        "map@5": 0.8875,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 0.75,
+        "ndcg@5": 0.9521511920423338,
+        "mrr@5": 1.0,
+        "map@5": 0.6875,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "rag-comparison",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.7978637366933587,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.3333333333333333,
+        "ndcg@5": 0.6735439182299785,
+        "mrr@5": 1.0,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "rag-research",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "rag-microservices",
+      "slice": "rag",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "health-fairness",
+      "slice": "healthcare",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9828422279067397,
+        "mrr@5": 1.0,
+        "map@5": 0.8333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9680147827042069,
+        "mrr@5": 1.0,
+        "map@5": 0.7,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "health-longitudinal",
+      "slice": "healthcare",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9838988741111756,
+        "mrr@5": 1.0,
+        "map@5": 0.9166666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.8451593915771352,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "health-calibration",
+      "slice": "healthcare",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "marketing-experiments",
+      "slice": "marketing",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9721212198129313,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "marketing-sales",
+      "slice": "marketing",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "property-etl",
+      "slice": "data-engineering",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "internal-search",
+      "slice": "data-engineering",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.9580414003446834,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 0.6666666666666666,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "public-access",
+      "slice": "public-sector",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9060254355346823,
+        "mrr@5": 1.0,
+        "map@5": 0.8055555555555555,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.6713860725233041,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "public-intake",
+      "slice": "public-sector",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 0.9709505944546686,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "governance-evaluation",
+      "slice": "governance",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9594535145926796,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9594535145926796,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "governance-readiness",
+      "slice": "governance",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.7136205775898136,
+        "mrr@5": 1.0,
+        "map@5": 0.6666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.5492787168117745,
+        "mrr@5": 0.5,
+        "map@5": 0.3333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "trust-provenance",
+      "slice": "governance",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.45865970635647857,
+        "mrr@5": 0.3333333333333333,
+        "map@5": 0.16666666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.3950679673211227,
+        "mrr@5": 0.25,
+        "map@5": 0.125,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.4,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "agent-workflows",
+      "slice": "agents",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.5043728357394366,
+        "mrr@5": 0.3333333333333333,
+        "map@5": 0.27777777777777773,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 0.6666666666666666,
+        "ndcg@5": 0.5043728357394366,
+        "mrr@5": 0.3333333333333333,
+        "map@5": 0.27777777777777773,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "workflow-compilation",
+      "slice": "agents",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "content-editorial",
+      "slice": "agents",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9737576937588317,
+        "mrr@5": 1.0,
+        "map@5": 0.75,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "seismic-uncertainty",
+      "slice": "ml-systems",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "imaging-noise",
+      "slice": "ml-systems",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.9709505944546686,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "tabular-benchmark",
+      "slice": "ml-systems",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "transit-coverage",
+      "slice": "mobility",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 2.321928094887362,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "football-analytics",
+      "slice": "sports",
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 0.75,
+        "ndcg@5": 0.4880981261584533,
+        "mrr@5": 1.0,
+        "map@5": 0.6041666666666666,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.6,
+        "recall@5": 0.75,
+        "ndcg@5": 0.40514349916160386,
+        "mrr@5": 0.5,
+        "map@5": 0.47916666666666663,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "cricket-dashboard",
+      "slice": "sports",
+      "metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9828422279067397,
+        "mrr@5": 1.0,
+        "map@5": 0.8333333333333333,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.4,
+        "recall@5": 1.0,
+        "ndcg@5": 0.9737576937588317,
+        "mrr@5": 1.0,
+        "map@5": 0.75,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "media-localisation",
+      "slice": "media",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "visual-guidance",
+      "slice": "vision",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 0.5,
+        "ndcg@5": 0.9173194127129571,
+        "mrr@5": 1.0,
+        "map@5": 0.5,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.3709505944546687,
+        "explicit_negative_rate@5": 0.2
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "reciprocal-matching",
+      "slice": "recommendations",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.9219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 0.7219280948873623,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    },
+    {
+      "id": "career-research",
+      "slice": "research",
+      "metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.0,
+        "source_entropy@5": 1.5219280948873621,
+        "explicit_negative_rate@5": 0.0
+      },
+      "baseline_metrics": {
+        "precision@5": 0.2,
+        "recall@5": 1.0,
+        "ndcg@5": 1.0,
+        "mrr@5": 1.0,
+        "map@5": 1.0,
+        "hit@5": 1.0,
+        "duplicate_rate@5": 0.19999999999999996,
+        "source_entropy@5": 0.9709505944546686,
+        "explicit_negative_rate@5": 0.0
+      },
+      "candidate_recall@24": 1.0,
+      "label_corpus_coverage": 1.0
+    }
+  ]
+}
