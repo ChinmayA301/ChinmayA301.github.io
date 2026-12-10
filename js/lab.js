@@ -147,6 +147,8 @@
         const dy = event.deltaY;
         if (Math.abs(dy) >= Math.abs(dx) && innerCanScroll(event.target, dy)) return;
         event.preventDefault();
+        // the explorations row scrolls itself with the wheel
+        if (event.target.closest && event.target.closest("[data-marquee]")) return;
         if (locked) return;
         wheelAccX += dx;
         wheelAccY += dy;
@@ -193,6 +195,7 @@
         touchStart = null;
         if (locked) return;
         if (Math.abs(dx) > Math.abs(dy) * 1.2 && Math.abs(dx) > 45) {
+            if (start.target.closest && start.target.closest("[data-marquee]")) return;
             stepDeck(dx > 0 ? 1 : -1);
             return;
         }
@@ -315,7 +318,7 @@
         h.textContent = d.title;
         b.appendChild(h);
         b.addEventListener("click", () => { if (!dragMoved) open(i, b); });
-        b.addEventListener("focus", () => bringIntoView(i));
+        b.addEventListener("focus", () => { if (b.matches(":focus-visible")) bringIntoView(i); });
         track.appendChild(b);
         return b;
     });
@@ -384,6 +387,8 @@
     let isOpen = false;
     let last = 0;
     let glideTo = null;
+    let velocity = 0;      // px/s, carried after a drag is released
+    let pausedUntil = 0;   // auto-scroll waits a moment after wheel/drag
 
     function running() {
         return screen.classList.contains("is-active") && !document.hidden;
@@ -393,14 +398,22 @@
         const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
         last = now;
         if (running()) {
-            if (glideTo !== null) {
+            if (dragging) {
+                // the pointer sets the offset directly
+            } else if (glideTo !== null) {
                 const diff = glideTo - offset;
-                offset += diff * Math.min(1, dt * 8);
+                offset += diff * Math.min(1, dt * 10);
                 if (Math.abs(diff) < 0.5) { offset = glideTo; glideTo = null; }
-            } else if (!hovering && !focused && !dragging && !isOpen) {
+            } else if (Math.abs(velocity) > 4) {
+                offset += velocity * dt;
+                velocity *= Math.exp(-dt * 4);
+            } else if (!hovering && !focused && !isOpen && now > pausedUntil) {
+                velocity = 0;
                 offset += SPEED * dt;
             }
-            offset = ((offset % total) + total) % total;
+            const wrapped = ((offset % total) + total) % total;
+            if (glideTo !== null) glideTo += wrapped - offset;
+            offset = wrapped;
             layout();
         }
         requestAnimationFrame(frame);
@@ -429,13 +442,17 @@
     let dragStartX = 0;
     let dragStartOffset = 0;
     let dragMoved = false;
+    let lastX = 0;
+    let lastT = 0;
 
     track.addEventListener("pointerdown", event => {
         if (event.button !== 0) return;
         dragging = true;
         dragMoved = false;
         glideTo = null;
-        dragStartX = event.clientX;
+        velocity = 0;
+        dragStartX = lastX = event.clientX;
+        lastT = performance.now();
         dragStartOffset = offset;
     });
 
@@ -443,12 +460,22 @@
         if (!dragging) return;
         const dx = event.clientX - dragStartX;
         if (Math.abs(dx) > 6) dragMoved = true;
-        if (dragMoved) offset = dragStartOffset - dx;
+        if (!dragMoved) return;
+        offset = dragStartOffset - dx;
+        const now = performance.now();
+        const dt = (now - lastT) / 1000;
+        if (dt > 0) velocity = 0.8 * (-(event.clientX - lastX) / dt) + 0.2 * velocity;
+        lastX = event.clientX;
+        lastT = now;
     });
 
     function endDrag() {
         if (!dragging) return;
         dragging = false;
+        // a pause before release means no fling
+        if (performance.now() - lastT > 80) velocity = 0;
+        velocity = Math.max(-2500, Math.min(2500, velocity));
+        pausedUntil = performance.now() + 1200;
         // keep the click from firing as "open" right after a drag
         if (dragMoved) setTimeout(() => { dragMoved = false; }, 0);
     }
@@ -456,10 +483,12 @@
     window.addEventListener("pointercancel", endDrag);
 
     marquee.addEventListener("wheel", event => {
-        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-            glideTo = null;
-            offset += event.deltaX;
-        }
+        if (isOpen) return;
+        const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? viewW : 1;
+        const delta = (Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY) * unit;
+        velocity = 0;
+        glideTo = (glideTo === null ? offset : glideTo) + delta;
+        pausedUntil = performance.now() + 1200;
     }, { passive: true });
 
     /* ---------- Expand / close ---------- */
