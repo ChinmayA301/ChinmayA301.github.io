@@ -783,28 +783,31 @@
         "featured": false
     },
     {
-        "title": "AI Football Intelligence & Tracking System",
-        "description": "Active football intelligence workstream spanning transfer signals, source reliability, player/team tracking, tactical context, and editorial-grade dashboards. TransferSignal is one product surface inside the broader sports intelligence direction.",
-        "role": "Sports Data Scientist / Product Architect",
-        "result": "Connected source reliability, player and team tracking, tactical context, and editorial presentation into a shared intelligence direction with TransferSignal as a live product surface.",
-        "why": "Football data becomes more useful when events, sources, roles, and tactical context are evaluated together rather than as isolated metrics.",
-        "stack": "Sports data pipelines, confidence scoring, source ledgers, tactical analytics, editorial dashboards",
+        "title": "Playoff — Amateur Football Video Analytics",
+        "description": "Match analytics for amateur football in India from a single GoPro or phone camera: detect and track players and the ball, recognise shots, tackles and saves, cut goal clips automatically, and give every player SofaScore-style stats and a match timeline.",
+        "summary": "SofaScore-style stats and auto goal clips for amateur football, from one GoPro.",
+        "result": "Planned as a low-cost batch pipeline on local hardware with cloud burst for tournament weekends. A goal-highlight detection prototype for action-camera footage is built; player tracking, re-identification and the stats app are in development.",
+        "stack": "Python, OpenCV, YOLO, vision-language tracking, pitch homography, FFmpeg, PostgreSQL, React Native",
         "status": "In development",
-        "paths": [
-            "data-science",
-            "analytics"
-        ],
-        "privacy": "No private repo linked; public-facing deployment links can be added when each surface is ready.",
         "tags": [
+            "Computer Vision",
             "Sports Analytics",
-            "Football Intelligence",
-            "Tracking Systems",
-            "Editorial Product"
+            "Player Tracking",
+            "India-first"
         ],
+        "category": "sports",
         "topics": [
-            "sports"
+            "sports",
+            "ml",
+            "ai"
         ],
-        "featured": false
+        "featured": false,
+        "shot": {
+            "from": "repo",
+            "repo": "Playoff",
+            "desc": "GoPro footage in, goal clips, player stats and a match timeline out. Built for amateur leagues in India."
+        },
+        "repo_note": "Plan and private prototype"
     },
     {
         "title": "IPL Dash",
