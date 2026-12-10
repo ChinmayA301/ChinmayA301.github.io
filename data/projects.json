@@ -1966,5 +1966,41 @@
             "src": "/assets/projects/previews/aegis-r-003.jpg",
             "url": "https://brainvomit.blog/everyone-is-building-ai-agents/"
         }
+    },
+    {
+        "title": "CAI Architect — Portfolio RAG Assistant",
+        "description": "The assistant on this site: name a company and it researches the company's priorities, retrieves the strongest matching evidence from the whole portfolio, and writes a short pitch with linked sources. A Cloudflare Python Worker with Gemini embeddings and generation, Pinecone retrieval, and a reranker that limits repeated sources and project families.",
+        "summary": "Name a company; it researches its priorities and maps them to matching portfolio evidence. Evaluated, failures included.",
+        "result": "Evaluated on 2026-12-09 with 38 development cases (32 graded retrieval, 6 behavior). Offline, the production reranker over a lexical stand-in reached nDCG@5 0.903 against 0.882 for lexical order, with recall@5 0.81 and MRR@5 0.96. A six-request live smoke check returned valid responses every time (p50 4.9 s, p95 8.8 s) but surfaced real failures: an unverified company name was treated as real, and an unsupported accuracy guarantee was accepted. Company-identity checks and claim-evidence checks are the next fixes. These are development results, not a production accuracy claim.",
+        "stack": "Python, Cloudflare Workers, Gemini embeddings, Gemini 2.5 Flash, Pinecone hybrid search, Serper, reranking, nDCG/MRR eval harness",
+        "status": "Live on this site · evaluated",
+        "tags": [
+            "RAG",
+            "Retrieval Evaluation",
+            "LLM Evaluation",
+            "Cloudflare Workers"
+        ],
+        "category": "ai",
+        "topics": [
+            "ai",
+            "eval"
+        ],
+        "featured": false,
+        "link": "https://github.com/ChinmayA301/ChinmayA301.github.io/blob/810e8cb/aegis-backend/evals/BASELINE.md",
+        "links": [
+            {
+                "label": "Evaluation results",
+                "url": "https://github.com/ChinmayA301/ChinmayA301.github.io/blob/810e8cb/aegis-backend/evals/BASELINE.md"
+            },
+            {
+                "label": "Try it on the homepage",
+                "url": "https://app.chinmayarora.com/"
+            }
+        ],
+        "shot": {
+            "from": "live",
+            "src": "/assets/projects/previews/cai-architect.jpg",
+            "url": "https://app.chinmayarora.com/"
+        }
     }
 ]
