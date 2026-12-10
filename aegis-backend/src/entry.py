@@ -230,6 +230,8 @@ def rerank_and_diversify_matches(
     query_text: str,
     limit: int = 8,
 ) -> list[dict[str, Any]]:
+    if limit <= 0:
+        return []
     query_tokens = meaningful_tokens(query_text)
     ranked: list[dict[str, Any]] = []
     evidence_terms = {
@@ -502,9 +504,15 @@ class Default(WorkerEntrypoint):
         except Exception:
             return json_response({"error": "Invalid JSON body."}, status=400, origin=origin)
 
+        if not isinstance(body, dict):
+            return json_response({"error": "JSON body must be an object."}, status=400, origin=origin)
+        if any(body.get(key) is not None and not isinstance(body[key], str)
+               for key in ("visitor_name", "company_name", "job_title")):
+            return json_response({"error": "visitor_name, company_name and job_title must be strings."}, status=400, origin=origin)
+
         visitor_name = (body.get("visitor_name") or "").strip()
         company_name = (body.get("company_name") or "").strip()
-        job_title = (body.get("job_title") or "technical leader").strip()
+        job_title = (body.get("job_title") or "technical leader").strip() or "technical leader"
 
         if not visitor_name or not company_name:
             return json_response(
